@@ -15,10 +15,11 @@
 	},
 	"scripts": {
 		"build": "vite build",
+		"fix:prettier": "npx prettier --config node_modules/@jlbelanger/ci/.prettierrc . --write",
 		"lint": "npm run lint:css && npm run lint:js && npm run lint:prettier",
 		"lint:css": "npx stylelint 'src/css/**/*.css'",
 		"lint:js": "npx eslint .",
-		"lint:prettier": "npx prettier . --check",
+		"lint:prettier": "npx prettier --config node_modules/@jlbelanger/ci/.prettierrc . --check",
 		"start": "npx update-browserslist-db && vite build --watch",
 		"test:js": "npx jest",
 		"test:watch": "npx jest --watch"
@@ -36,24 +37,15 @@
 	},
 	"devDependencies": {
 		"@babel/plugin-transform-modules-commonjs": "^7.28.6",
-		"@eslint/js": "^9.39.2",
-		"@stylistic/eslint-plugin": "^5.6.1",
-		"@stylistic/stylelint-plugin": "^4.0.0",
+		"@jlbelanger/ci": "jlbelanger/ci#f6a26256b316bab34236580b0ee78648062249a3",
 		"@vitejs/plugin-react": "^5.1.2",
-		"eslint": "^9.39.2",
-		"eslint-plugin-import": "^2.32.0",
-		"eslint-plugin-jsx-a11y": "^6.10.2",
-		"eslint-plugin-react": "^7.37.5",
-		"eslint-plugin-react-hooks": "^7.0.1",
-		"globals": "^16.5.0",
+		"eslint": "^10.15.0",
 		"jest": "^30.2.0",
 		"postcss": "^8.5.6",
-		"prettier": "^3.7.4",
+		"prettier": "^3.10.1",
 		"react": "^19.2.3",
 		"react-dom": "^19.2.3",
-		"stylelint": "^16.26.1",
-		"stylelint-config-standard": "^39.0.1",
-		"stylelint-order": "^7.0.0"
+		"stylelint": "^18.1.0"
 	},
 	"peerDependencies": {
 		"react": "^19.0.0",

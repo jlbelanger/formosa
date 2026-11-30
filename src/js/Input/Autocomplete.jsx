@@ -1,7 +1,7 @@
 import { filterByKey, normalizeOptions } from '../Helpers/Options.js';
 import { useContext, useEffect, useRef, useState } from 'react';
 import Api from '../Helpers/Api.js';
-import CloseIcon from '../../svg/x.svg?react'; // eslint-disable-line import/no-unresolved
+import CloseIcon from '../../svg/x.svg?react';
 import FormContext from '../FormContext.jsx';
 import get from 'get-value';
 import PropTypes from 'prop-types';

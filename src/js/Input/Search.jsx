@@ -1,6 +1,6 @@
 import Input from '../Input.jsx';
 import PropTypes from 'prop-types';
-import SearchIcon from '../../svg/search.svg?react'; // eslint-disable-line import/no-unresolved
+import SearchIcon from '../../svg/search.svg?react';
 
 export default function Search({
 	className = '',

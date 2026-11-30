@@ -5,7 +5,7 @@ import FormosaContext from './FormosaContext.jsx';
 import { getBody } from './Helpers/JsonApi.js';
 import PropTypes from 'prop-types';
 import { useContext } from 'react';
-import { v4 as uuidv4 } from 'uuid'; // eslint-disable-line import/no-unresolved
+import { v4 as uuidv4 } from 'uuid';
 
 // eslint-disable-next-line complexity
 export default function FormInner({

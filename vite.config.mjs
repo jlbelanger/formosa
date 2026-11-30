@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import path from 'path';
 import postcssMixins from 'postcss-mixins';
 import postcssPresetEnv from 'postcss-preset-env';
-import react from '@vitejs/plugin-react'; // eslint-disable-line import/no-unresolved
+import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 
 export default defineConfig({

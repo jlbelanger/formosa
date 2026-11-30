@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import Api from '../Helpers/Api.js';
-import CaretIcon from '../../svg/caret.svg?react'; // eslint-disable-line import/no-unresolved
+import CaretIcon from '../../svg/caret.svg?react';
 import FormContext from '../FormContext.jsx';
 import get from 'get-value';
 import { normalizeOptions } from '../Helpers/Options.js';

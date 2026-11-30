@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import Api from '../Helpers/Api.js';
-import CheckIcon from '../../svg/check.svg?react'; // eslint-disable-line import/no-unresolved
+import CheckIcon from '../../svg/check.svg?react';
 import FormContext from '../FormContext.jsx';
 import get from 'get-value';
 import { normalizeOptions } from '../Helpers/Options.js';

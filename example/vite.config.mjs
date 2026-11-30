@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import path from 'path';
 import postcssPresetEnv from 'postcss-preset-env';
-import react from '@vitejs/plugin-react'; // eslint-disable-line import/no-unresolved
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
 	build: {

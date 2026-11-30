@@ -7,7 +7,7 @@ import './style.css';
 
 export { default as Alert } from './js/Alert.jsx';
 export { default as Api } from './js/Helpers/Api.js';
-export { default as CheckIcon } from './svg/check.svg?react'; // eslint-disable-line import/no-unresolved
+export { default as CheckIcon } from './svg/check.svg?react';
 export { default as Error } from './js/Error.jsx';
 export { default as Input } from './js/ExportableInput.jsx';
 export { default as Field } from './js/Field.jsx';
