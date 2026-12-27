@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, esmExternalRequirePlugin } from 'vite';
 import path from 'path';
 import postcssMixins from 'postcss-mixins';
 import postcssPresetEnv from 'postcss-preset-env';
@@ -8,12 +8,16 @@ import svgr from 'vite-plugin-svgr';
 export default defineConfig({
 	build: {
 		lib: {
-			entry: path.resolve(__dirname, 'src/index.jsx'),
+			entry: path.resolve(import.meta.dirname, 'src/index.jsx'),
 			name: 'formosa',
 			formats: ['es'],
 		},
-		rollupOptions: {
-			external: ['react', 'react-dom'],
+		rolldownOptions: {
+			plugins: [
+				esmExternalRequirePlugin({
+					external: ['react', 'react-dom'],
+				}),
+			],
 			output: {
 				globals: {
 					react: 'React',

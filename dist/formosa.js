@@ -1,2947 +1,2843 @@
-import * as be from "react";
-import pe, { useContext as ae, useRef as Re, useState as ne, useEffect as le, useMemo as Jt } from "react";
-function Ut(t) {
-  return t && t.__esModule && Object.prototype.hasOwnProperty.call(t, "default") ? t.default : t;
+import * as p from "react";
+import e, { useContext as h, useEffect as T, useMemo as i, useRef as a, useState as o } from "react";
+// \0rolldown/runtime.js
+var s = Object.create, c = Object.defineProperty, l = Object.getOwnPropertyDescriptor, u = Object.getOwnPropertyNames, d = Object.getPrototypeOf, f = Object.prototype.hasOwnProperty, t = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), m = (e, t, n, r) => {
+	if (t && typeof t == "object" || typeof t == "function") for (let i of u(t)) !f.call(e, i) && i !== n && (r = l(t, i), c(e, i, {
+		get: r && r.get && !r.configurable ? r.get : () => t[i],
+		enumerable: !r || r.enumerable
+	}));
+	return e;
+}, n = (e, t, n) => (n = e == null ? {} : s(d(e)), m(t || !e || !e.__esModule || !f.call(e, "default") ? c(n, "default", {
+	value: e,
+	enumerable: !0
+}) : n, e)), 
+// node_modules/react-is/cjs/react-is.production.min.js
+g = /* @__PURE__ */ t(((e) => {
+	var t = typeof Symbol == "function" && Symbol.for, n = t ? Symbol.for("react.element") : 60103, r = t ? Symbol.for("react.portal") : 60106, i = t ? Symbol.for("react.fragment") : 60107, a = t ? Symbol.for("react.strict_mode") : 60108, o = t ? Symbol.for("react.profiler") : 60114, s = t ? Symbol.for("react.provider") : 60109, c = t ? Symbol.for("react.context") : 60110, l = t ? Symbol.for("react.async_mode") : 60111, u = t ? Symbol.for("react.concurrent_mode") : 60111, d = t ? Symbol.for("react.forward_ref") : 60112, f = t ? Symbol.for("react.suspense") : 60113, p = t ? Symbol.for("react.suspense_list") : 60120, m = t ? Symbol.for("react.memo") : 60115, h = t ? Symbol.for("react.lazy") : 60116, g = t ? Symbol.for("react.block") : 60121, _ = t ? Symbol.for("react.fundamental") : 60117, v = t ? Symbol.for("react.responder") : 60118, y = t ? Symbol.for("react.scope") : 60119;
+	function b(e) {
+		if (typeof e == "object" && e) {
+			var t = e.$$typeof;
+			switch (t) {
+				case n: switch (e = e.type) {
+					case l:
+					case u:
+					case i:
+					case o:
+					case a:
+					case f: return e;
+					default: switch (e &&= e.$$typeof) {
+						case c:
+						case d:
+						case h:
+						case m:
+						case s: return e;
+						default: return t;
+					}
+				}
+				case r: return t;
+			}
+		}
+	}
+	function x(e) {
+		return b(e) === u;
+	}
+	e.AsyncMode = l, e.ConcurrentMode = u, e.ContextConsumer = c, e.ContextProvider = s, e.Element = n, e.ForwardRef = d, e.Fragment = i, e.Lazy = h, e.Memo = m, e.Portal = r, e.Profiler = o, e.StrictMode = a, e.Suspense = f, e.isAsyncMode = function(e) {
+		return x(e) || b(e) === l;
+	}, e.isConcurrentMode = x, e.isContextConsumer = function(e) {
+		return b(e) === c;
+	}, e.isContextProvider = function(e) {
+		return b(e) === s;
+	}, e.isElement = function(e) {
+		return typeof e == "object" && !!e && e.$$typeof === n;
+	}, e.isForwardRef = function(e) {
+		return b(e) === d;
+	}, e.isFragment = function(e) {
+		return b(e) === i;
+	}, e.isLazy = function(e) {
+		return b(e) === h;
+	}, e.isMemo = function(e) {
+		return b(e) === m;
+	}, e.isPortal = function(e) {
+		return b(e) === r;
+	}, e.isProfiler = function(e) {
+		return b(e) === o;
+	}, e.isStrictMode = function(e) {
+		return b(e) === a;
+	}, e.isSuspense = function(e) {
+		return b(e) === f;
+	}, e.isValidElementType = function(e) {
+		return typeof e == "string" || typeof e == "function" || e === i || e === u || e === o || e === a || e === f || e === p || typeof e == "object" && !!e && (e.$$typeof === h || e.$$typeof === m || e.$$typeof === s || e.$$typeof === c || e.$$typeof === d || e.$$typeof === _ || e.$$typeof === v || e.$$typeof === y || e.$$typeof === g);
+	}, e.typeOf = b;
+})), 
+// node_modules/react-is/cjs/react-is.development.js
+_ = /* @__PURE__ */ t(((e) => {
+	process.env.NODE_ENV !== "production" && (function() {
+		var t = typeof Symbol == "function" && Symbol.for, n = t ? Symbol.for("react.element") : 60103, r = t ? Symbol.for("react.portal") : 60106, i = t ? Symbol.for("react.fragment") : 60107, a = t ? Symbol.for("react.strict_mode") : 60108, o = t ? Symbol.for("react.profiler") : 60114, s = t ? Symbol.for("react.provider") : 60109, c = t ? Symbol.for("react.context") : 60110, l = t ? Symbol.for("react.async_mode") : 60111, u = t ? Symbol.for("react.concurrent_mode") : 60111, d = t ? Symbol.for("react.forward_ref") : 60112, f = t ? Symbol.for("react.suspense") : 60113, p = t ? Symbol.for("react.suspense_list") : 60120, m = t ? Symbol.for("react.memo") : 60115, h = t ? Symbol.for("react.lazy") : 60116, g = t ? Symbol.for("react.block") : 60121, _ = t ? Symbol.for("react.fundamental") : 60117, v = t ? Symbol.for("react.responder") : 60118, y = t ? Symbol.for("react.scope") : 60119;
+		function b(e) {
+			if (typeof e == "object" && e) {
+				var t = e.$$typeof;
+				switch (t) {
+					case n:
+						var p = e.type;
+						switch (p) {
+							case l:
+							case u:
+							case i:
+							case o:
+							case a:
+							case f: return p;
+							default:
+								var g = p && p.$$typeof;
+								switch (g) {
+									case c:
+									case d:
+									case h:
+									case m:
+									case s: return g;
+									default: return t;
+								}
+						}
+					case r: return t;
+				}
+			}
+		}
+		var x = !1;
+		function S(e) {
+			return b(e) === u;
+		}
+		e.AsyncMode = l, e.ConcurrentMode = u, e.ContextConsumer = c, e.ContextProvider = s, e.Element = n, e.ForwardRef = d, e.Fragment = i, e.Lazy = h, e.Memo = m, e.Portal = r, e.Profiler = o, e.StrictMode = a, e.Suspense = f, e.isAsyncMode = function(e) {
+			return x || (x = !0, console.warn("The ReactIs.isAsyncMode() alias has been deprecated, and will be removed in React 17+. Update your code to use ReactIs.isConcurrentMode() instead. It has the exact same API.")), S(e) || b(e) === l;
+		}, e.isConcurrentMode = S, e.isContextConsumer = function(e) {
+			return b(e) === c;
+		}, e.isContextProvider = function(e) {
+			return b(e) === s;
+		}, e.isElement = function(e) {
+			return typeof e == "object" && !!e && e.$$typeof === n;
+		}, e.isForwardRef = function(e) {
+			return b(e) === d;
+		}, e.isFragment = function(e) {
+			return b(e) === i;
+		}, e.isLazy = function(e) {
+			return b(e) === h;
+		}, e.isMemo = function(e) {
+			return b(e) === m;
+		}, e.isPortal = function(e) {
+			return b(e) === r;
+		}, e.isProfiler = function(e) {
+			return b(e) === o;
+		}, e.isStrictMode = function(e) {
+			return b(e) === a;
+		}, e.isSuspense = function(e) {
+			return b(e) === f;
+		}, e.isValidElementType = function(e) {
+			return typeof e == "string" || typeof e == "function" || e === i || e === u || e === o || e === a || e === f || e === p || typeof e == "object" && !!e && (e.$$typeof === h || e.$$typeof === m || e.$$typeof === s || e.$$typeof === c || e.$$typeof === d || e.$$typeof === _ || e.$$typeof === v || e.$$typeof === y || e.$$typeof === g);
+		}, e.typeOf = b;
+	})();
+})), 
+// node_modules/react-is/index.js
+v = /* @__PURE__ */ t(((e, t) => {
+	t.exports = process.env.NODE_ENV === "production" ? g() : _();
+})), 
+// node_modules/object-assign/index.js
+y = /* @__PURE__ */ t(((e, t) => {
+	var n = Object.getOwnPropertySymbols, r = Object.prototype.hasOwnProperty, i = Object.prototype.propertyIsEnumerable;
+	function a(e) {
+		if (e == null) throw TypeError("Object.assign cannot be called with null or undefined");
+		return Object(e);
+	}
+	t.exports = function() {
+		try {
+			if (!Object.assign) return !1;
+			var e = /* @__PURE__ */ new String("abc");
+			if (e[5] = "de", Object.getOwnPropertyNames(e)[0] === "5") return !1;
+			for (var t = {}, n = 0; n < 10; n++) t["_" + String.fromCharCode(n)] = n;
+			if (Object.getOwnPropertyNames(t).map(function(e) {
+				return t[e];
+			}).join("") !== "0123456789") return !1;
+			var r = {};
+			return "abcdefghijklmnopqrst".split("").forEach(function(e) {
+				r[e] = e;
+			}), Object.keys(Object.assign({}, r)).join("") === "abcdefghijklmnopqrst";
+		} catch {
+			return !1;
+		}
+	}() ? Object.assign : function(e, t) {
+		for (var o, s = a(e), c, l = 1; l < arguments.length; l++) {
+			for (var u in o = Object(arguments[l])) r.call(o, u) && (s[u] = o[u]);
+			if (n) {
+				c = n(o);
+				for (var d = 0; d < c.length; d++) i.call(o, c[d]) && (s[c[d]] = o[c[d]]);
+			}
+		}
+		return s;
+	};
+})), 
+// node_modules/prop-types/lib/ReactPropTypesSecret.js
+b = /* @__PURE__ */ t(((e, t) => {
+	t.exports = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED";
+})), 
+// node_modules/prop-types/lib/has.js
+x = /* @__PURE__ */ t(((e, t) => {
+	t.exports = Function.call.bind(Object.prototype.hasOwnProperty);
+})), 
+// node_modules/prop-types/checkPropTypes.js
+S = /* @__PURE__ */ t(((e, t) => {
+	var n = function() {};
+	if (process.env.NODE_ENV !== "production") {
+		var r = b(), i = {}, a = x();
+		n = function(e) {
+			var t = "Warning: " + e;
+			typeof console < "u" && console.error(t);
+			try {
+				throw Error(t);
+			} catch {}
+		};
+	}
+	function o(e, t, o, s, c) {
+		if (process.env.NODE_ENV !== "production") {
+			for (var l in e) if (a(e, l)) {
+				var u;
+				try {
+					if (typeof e[l] != "function") {
+						var d = Error((s || "React class") + ": " + o + " type `" + l + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof e[l] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+						throw d.name = "Invariant Violation", d;
+					}
+					u = e[l](t, l, s, o, null, r);
+				} catch (e) {
+					u = e;
+				}
+				if (u && !(u instanceof Error) && n((s || "React class") + ": type specification of " + o + " `" + l + "` is invalid; the type checker function must return `null` or an `Error` but returned a " + typeof u + ". You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument)."), u instanceof Error && !(u.message in i)) {
+					i[u.message] = !0;
+					var f = c ? c() : "";
+					n("Failed " + o + " type: " + u.message + (f ?? ""));
+				}
+			}
+		}
+	}
+	o.resetWarningCache = function() {
+		process.env.NODE_ENV !== "production" && (i = {});
+	}, t.exports = o;
+})), 
+// node_modules/prop-types/factoryWithTypeCheckers.js
+C = /* @__PURE__ */ t(((e, t) => {
+	var n = v(), r = y(), i = b(), a = x(), o = S(), s = function() {};
+	function c() {
+		return null;
+	}
+	process.env.NODE_ENV !== "production" && (s = function(e) {
+		var t = "Warning: " + e;
+		typeof console < "u" && console.error(t);
+		try {
+			throw Error(t);
+		} catch {}
+	}), t.exports = function(e, t) {
+		var l = typeof Symbol == "function" && Symbol.iterator;
+		function u(e) {
+			var t = e && (l && e[l] || e["@@iterator"]);
+			if (typeof t == "function") return t;
+		}
+		var d = "<<anonymous>>", f = {
+			array: g("array"),
+			bigint: g("bigint"),
+			bool: g("boolean"),
+			func: g("function"),
+			number: g("number"),
+			object: g("object"),
+			string: g("string"),
+			symbol: g("symbol"),
+			any: h(c),
+			arrayOf: function(e) {
+				return h(function(t, n, r, a, o) {
+					if (typeof e != "function") return new m("Property `" + o + "` of component `" + r + "` has invalid PropType notation inside arrayOf.");
+					var s = t[n];
+					if (!Array.isArray(s)) {
+						var c = y(s);
+						return new m("Invalid " + a + " `" + o + "` of type `" + c + "` supplied to `" + r + "`, expected an array.");
+					}
+					for (var l = 0; l < s.length; l++) {
+						var u = e(s, l, r, a, o + "[" + l + "]", i);
+						if (u instanceof Error) return u;
+					}
+					return null;
+				});
+			},
+			element: h(function(t, n, r, i, a) {
+				var o = t[n];
+				if (!e(o)) {
+					var s = y(o);
+					return new m("Invalid " + i + " `" + a + "` of type `" + s + "` supplied to `" + r + "`, expected a single ReactElement.");
+				}
+				return null;
+			}),
+			elementType: h(function(e, t, r, i, a) {
+				var o = e[t];
+				if (!n.isValidElementType(o)) {
+					var s = y(o);
+					return new m("Invalid " + i + " `" + a + "` of type `" + s + "` supplied to `" + r + "`, expected a single ReactElement type.");
+				}
+				return null;
+			}),
+			instanceOf: function(e) {
+				return h(function(t, n, r, i, a) {
+					if (!(t[n] instanceof e)) {
+						var o = e.name || d, s = function(e) {
+							return !e.constructor || !e.constructor.name ? d : e.constructor.name;
+						}(t[n]);
+						return new m("Invalid " + i + " `" + a + "` of type `" + s + "` supplied to `" + r + "`, expected instance of `" + o + "`.");
+					}
+					return null;
+				});
+			},
+			node: h(function(e, t, n, r, i) {
+				return v(e[t]) ? null : new m("Invalid " + r + " `" + i + "` supplied to `" + n + "`, expected a ReactNode.");
+			}),
+			objectOf: function(e) {
+				return h(function(t, n, r, o, s) {
+					if (typeof e != "function") return new m("Property `" + s + "` of component `" + r + "` has invalid PropType notation inside objectOf.");
+					var c = t[n], l = y(c);
+					if (l !== "object") return new m("Invalid " + o + " `" + s + "` of type `" + l + "` supplied to `" + r + "`, expected an object.");
+					for (var u in c) if (a(c, u)) {
+						var d = e(c, u, r, o, s + "." + u, i);
+						if (d instanceof Error) return d;
+					}
+					return null;
+				});
+			},
+			oneOf: function(e) {
+				return Array.isArray(e) ? h(function(t, n, r, i, a) {
+					for (var o = t[n], s = 0; s < e.length; s++) if (p(o, e[s])) return null;
+					var c = JSON.stringify(e, function(e, t) {
+						return b(t) === "symbol" ? String(t) : t;
+					});
+					return new m("Invalid " + i + " `" + a + "` of value `" + String(o) + "` supplied to `" + r + "`, expected one of " + c + ".");
+				}) : (process.env.NODE_ENV !== "production" && (arguments.length > 1 ? s("Invalid arguments supplied to oneOf, expected an array, got " + arguments.length + " arguments. A common mistake is to write oneOf(x, y, z) instead of oneOf([x, y, z]).") : s("Invalid argument supplied to oneOf, expected an array.")), c);
+			},
+			oneOfType: function(e) {
+				if (!Array.isArray(e)) return process.env.NODE_ENV !== "production" && s("Invalid argument supplied to oneOfType, expected an instance of array."), c;
+				for (var t = 0; t < e.length; t++) {
+					var n = e[t];
+					if (typeof n != "function") return s("Invalid argument supplied to oneOfType. Expected an array of check functions, but received " + x(n) + " at index " + t + "."), c;
+				}
+				return h(function(t, n, r, o, s) {
+					for (var c = [], l = 0; l < e.length; l++) {
+						var u = (0, e[l])(t, n, r, o, s, i);
+						if (u == null) return null;
+						u.data && a(u.data, "expectedType") && c.push(u.data.expectedType);
+					}
+					var d = c.length > 0 ? ", expected one of type [" + c.join(", ") + "]" : "";
+					return new m("Invalid " + o + " `" + s + "` supplied to `" + r + "`" + d + ".");
+				});
+			},
+			shape: function(e) {
+				return h(function(t, n, r, a, o) {
+					var s = t[n], c = y(s);
+					if (c !== "object") return new m("Invalid " + a + " `" + o + "` of type `" + c + "` supplied to `" + r + "`, expected `object`.");
+					for (var l in e) {
+						var u = e[l];
+						if (typeof u != "function") return _(r, a, o, l, b(u));
+						var d = u(s, l, r, a, o + "." + l, i);
+						if (d) return d;
+					}
+					return null;
+				});
+			},
+			exact: function(e) {
+				return h(function(t, n, o, s, c) {
+					var l = t[n], u = y(l);
+					if (u !== "object") return new m("Invalid " + s + " `" + c + "` of type `" + u + "` supplied to `" + o + "`, expected `object`.");
+					for (var d in r({}, t[n], e)) {
+						var f = e[d];
+						if (a(e, d) && typeof f != "function") return _(o, s, c, d, b(f));
+						if (!f) return new m("Invalid " + s + " `" + c + "` key `" + d + "` supplied to `" + o + "`.\nBad object: " + JSON.stringify(t[n], null, "  ") + "\nValid keys: " + JSON.stringify(Object.keys(e), null, "  "));
+						var p = f(l, d, o, s, c + "." + d, i);
+						if (p) return p;
+					}
+					return null;
+				});
+			}
+		};
+		function p(e, t) {
+			return e === t ? e !== 0 || 1 / e == 1 / t : e !== e && t !== t;
+		}
+		function m(e, t) {
+			this.message = e, this.data = t && typeof t == "object" ? t : {}, this.stack = "";
+		}
+		function h(e) {
+			if (process.env.NODE_ENV !== "production") var n = {}, r = 0;
+			function a(a, o, c, l, u, f, p) {
+				if (l ||= d, f ||= c, p !== i) {
+					if (t) {
+						var h = /* @__PURE__ */ Error("Calling PropTypes validators directly is not supported by the `prop-types` package. Use `PropTypes.checkPropTypes()` to call them. Read more at http://fb.me/use-check-prop-types");
+						throw h.name = "Invariant Violation", h;
+					}
+					if (process.env.NODE_ENV !== "production" && typeof console < "u") {
+						var g = l + ":" + c;
+						!n[g] && r < 3 && (s("You are manually calling a React.PropTypes validation function for the `" + f + "` prop on `" + l + "`. This is deprecated and will throw in the standalone `prop-types` package. You may be seeing this warning due to a third-party PropTypes library. See https://fb.me/react-warning-dont-call-proptypes for details."), n[g] = !0, r++);
+					}
+				}
+				return o[c] == null ? a ? o[c] === null ? new m("The " + u + " `" + f + "` is marked as required in `" + l + "`, but its value is `null`.") : new m("The " + u + " `" + f + "` is marked as required in `" + l + "`, but its value is `undefined`.") : null : e(o, c, l, u, f);
+			}
+			var o = a.bind(null, !1);
+			return o.isRequired = a.bind(null, !0), o;
+		}
+		function g(e) {
+			return h(function(t, n, r, i, a, o) {
+				var s = t[n];
+				if (y(s) !== e) {
+					var c = b(s);
+					return new m("Invalid " + i + " `" + a + "` of type `" + c + "` supplied to `" + r + "`, expected `" + e + "`.", { expectedType: e });
+				}
+				return null;
+			});
+		}
+		function _(e, t, n, r, i) {
+			return new m((e || "React class") + ": " + t + " type `" + n + "." + r + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + i + "`.");
+		}
+		function v(t) {
+			switch (typeof t) {
+				case "number":
+				case "string":
+				case "undefined": return !0;
+				case "boolean": return !t;
+				case "object":
+					if (Array.isArray(t)) return t.every(v);
+					if (t === null || e(t)) return !0;
+					var n = u(t);
+					if (n) {
+						var r = n.call(t), i;
+						if (n !== t.entries) {
+							for (; !(i = r.next()).done;) if (!v(i.value)) return !1;
+						} else for (; !(i = r.next()).done;) {
+							var a = i.value;
+							if (a && !v(a[1])) return !1;
+						}
+					} else return !1;
+					return !0;
+				default: return !1;
+			}
+		}
+		function y(e) {
+			var t = typeof e;
+			return Array.isArray(e) ? "array" : e instanceof RegExp ? "object" : t === "symbol" || e && (e["@@toStringTag"] === "Symbol" || typeof Symbol == "function" && e instanceof Symbol) ? "symbol" : t;
+		}
+		function b(e) {
+			if (e == null) return "" + e;
+			var t = y(e);
+			if (t === "object") {
+				if (e instanceof Date) return "date";
+				if (e instanceof RegExp) return "regexp";
+			}
+			return t;
+		}
+		function x(e) {
+			var t = b(e);
+			switch (t) {
+				case "array":
+				case "object": return "an " + t;
+				case "boolean":
+				case "date":
+				case "regexp": return "a " + t;
+				default: return t;
+			}
+		}
+		return m.prototype = Error.prototype, f.checkPropTypes = o, f.resetWarningCache = o.resetWarningCache, f.PropTypes = f, f;
+	};
+})), 
+// node_modules/prop-types/factoryWithThrowingShims.js
+w = /* @__PURE__ */ t(((e, t) => {
+	var n = b();
+	function r() {}
+	function i() {}
+	i.resetWarningCache = r, t.exports = function() {
+		function e(e, t, r, i, a, o) {
+			if (o !== n) {
+				var s = /* @__PURE__ */ Error("Calling PropTypes validators directly is not supported by the `prop-types` package. Use PropTypes.checkPropTypes() to call them. Read more at http://fb.me/use-check-prop-types");
+				throw s.name = "Invariant Violation", s;
+			}
+		}
+		e.isRequired = e;
+		function t() {
+			return e;
+		}
+		var a = {
+			array: e,
+			bigint: e,
+			bool: e,
+			func: e,
+			number: e,
+			object: e,
+			string: e,
+			symbol: e,
+			any: e,
+			arrayOf: t,
+			element: e,
+			elementType: e,
+			instanceOf: t,
+			node: e,
+			objectOf: t,
+			oneOf: t,
+			oneOfType: t,
+			shape: t,
+			exact: t,
+			checkPropTypes: i,
+			resetWarningCache: r
+		};
+		return a.PropTypes = a, a;
+	};
+})), 
+// node_modules/prop-types/index.js
+r = /* @__PURE__ */ t(((e, t) => {
+	if (process.env.NODE_ENV !== "production") {
+		var n = v();
+		t.exports = C()(n.isElement, !0);
+	} else t.exports = w()();
+})), 
+// node_modules/react/cjs/react-jsx-runtime.production.js
+E = /* @__PURE__ */ t(((e) => {
+	var t = Symbol.for("react.transitional.element");
+	function n(e, n, r) {
+		var i = null;
+		if (r !== void 0 && (i = "" + r), n.key !== void 0 && (i = "" + n.key), "key" in n) for (var a in r = {}, n) a !== "key" && (r[a] = n[a]);
+		else r = n;
+		return n = r.ref, {
+			$$typeof: t,
+			type: e,
+			key: i,
+			ref: n === void 0 ? null : n,
+			props: r
+		};
+	}
+	e.Fragment = Symbol.for("react.fragment"), e.jsx = n, e.jsxs = n;
+})), 
+// builtin:esm-external-require-react
+D = /* @__PURE__ */ t(((e, t) => {
+	t.exports = Object.prototype.hasOwnProperty.call(p, "module.exports") ? p["module.exports"] : { ...p };
+})), 
+// node_modules/react/cjs/react-jsx-runtime.development.js
+O = /* @__PURE__ */ t(((e) => {
+	process.env.NODE_ENV !== "production" && (function() {
+		function t(e) {
+			if (e == null) return null;
+			if (typeof e == "function") return e.$$typeof === T ? null : e.displayName || e.name || null;
+			if (typeof e == "string") return e;
+			switch (e) {
+				case p: return "Fragment";
+				case h: return "Profiler";
+				case m: return "StrictMode";
+				case y: return "Suspense";
+				case b: return "SuspenseList";
+				case C: return "Activity";
+				case w: return "ViewTransition";
+			}
+			if (typeof e == "object") switch (typeof e.tag == "number" && console.error("Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."), e.$$typeof) {
+				case f: return "Portal";
+				case _: return e.displayName || "Context";
+				case g: return (e._context.displayName || "Context") + ".Consumer";
+				case v:
+					var n = e.render;
+					return e = e.displayName, e ||= (e = n.displayName || n.name || "") === "" ? "ForwardRef" : "ForwardRef(" + e + ")";
+				case x: return (n = e.displayName || null) === null ? t(e.type) || "Memo" : n;
+				case S:
+					n = e._payload, e = e._init;
+					try {
+						return t(e(n));
+					} catch {}
+			}
+			return null;
+		}
+		function n(e) {
+			return "" + e;
+		}
+		function r(e) {
+			try {
+				n(e);
+				var t = !1;
+			} catch {
+				t = !0;
+			}
+			if (t) {
+				t = console;
+				var r = t.error, i = typeof Symbol == "function" && Symbol.toStringTag && e[Symbol.toStringTag] || e.constructor.name || "Object";
+				return r.call(t, "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.", i), n(e);
+			}
+		}
+		function i(e) {
+			if (e === p) return "<>";
+			if (typeof e == "object" && e && e.$$typeof === S) return "<...>";
+			try {
+				var n = t(e);
+				return n ? "<" + n + ">" : "<...>";
+			} catch {
+				return "<...>";
+			}
+		}
+		function a() {
+			return Error("react-stack-top-frame");
+		}
+		function o() {
+			var e = t(this.type);
+			return M[e] || (M[e] = !0, console.error("Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release.")), (e = this.props.ref) === void 0 ? null : e;
+		}
+		function s(e, n, i, a, s, l) {
+			var u = n.children;
+			if (u !== void 0) {
+				if (a) {
+					if (k(u)) {
+						for (a = 0; a < u.length; a++) c(u[a]);
+						Object.freeze && Object.freeze(u);
+					} else console.error("React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead.");
+				} else c(u);
+			}
+			if (O.call(n, "key")) {
+				u = t(e);
+				var f = Object.keys(n).filter(function(e) {
+					return e !== "key";
+				});
+				a = 0 < f.length ? "{key: someKey, " + f.join(": ..., ") + ": ...}" : "{key: someKey}", F[u + a] || (f = 0 < f.length ? "{" + f.join(": ..., ") + ": ...}" : "{}", console.error("A props object containing a \"key\" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={someKey} {...props} />", a, u, f, u), F[u + a] = !0);
+			}
+			if (u = null, i !== void 0 && (r(i), u = "" + i), function(e) {
+				if (O.call(e, "key")) {
+					var t = Object.getOwnPropertyDescriptor(e, "key").get;
+					if (t && t.isReactWarning) return !1;
+				}
+				return e.key !== void 0;
+			}(n) && (r(n.key), u = "" + n.key), "key" in n) for (var p in i = {}, n) p !== "key" && (i[p] = n[p]);
+			else i = n;
+			return u && function(e, t) {
+				function n() {
+					j || (j = !0, console.error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)", t));
+				}
+				n.isReactWarning = !0, Object.defineProperty(e, "key", {
+					get: n,
+					configurable: !0
+				});
+			}(i, typeof e == "function" ? e.displayName || e.name || "Unknown" : e), function(e, t, n, r, i, a) {
+				var s = n.ref;
+				return e = {
+					$$typeof: d,
+					type: e,
+					key: t,
+					props: n,
+					_owner: r
+				}, (s === void 0 ? null : s) === null ? Object.defineProperty(e, "ref", {
+					enumerable: !1,
+					value: null
+				}) : Object.defineProperty(e, "ref", {
+					enumerable: !1,
+					get: o
+				}), e._store = {}, Object.defineProperty(e._store, "validated", {
+					configurable: !1,
+					enumerable: !1,
+					writable: !0,
+					value: 0
+				}), Object.defineProperty(e, "_debugInfo", {
+					configurable: !1,
+					enumerable: !1,
+					writable: !0,
+					value: null
+				}), Object.defineProperty(e, "_debugStack", {
+					configurable: !1,
+					enumerable: !1,
+					writable: !0,
+					value: i
+				}), Object.defineProperty(e, "_debugTask", {
+					configurable: !1,
+					enumerable: !1,
+					writable: !0,
+					value: a
+				}), Object.freeze && (Object.freeze(e.props), Object.freeze(e)), e;
+			}(e, u, i, function() {
+				var e = E.A;
+				return e === null ? null : e.getOwner();
+			}(), s, l);
+		}
+		function c(e) {
+			l(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e && e.$$typeof === S && (e._payload.status === "fulfilled" ? l(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
+		}
+		function l(e) {
+			return typeof e == "object" && !!e && e.$$typeof === d;
+		}
+		var u = D(), d = Symbol.for("react.transitional.element"), f = Symbol.for("react.portal"), p = Symbol.for("react.fragment"), m = Symbol.for("react.strict_mode"), h = Symbol.for("react.profiler"), g = Symbol.for("react.consumer"), _ = Symbol.for("react.context"), v = Symbol.for("react.forward_ref"), y = Symbol.for("react.suspense"), b = Symbol.for("react.suspense_list"), x = Symbol.for("react.memo"), S = Symbol.for("react.lazy"), C = Symbol.for("react.activity"), w = Symbol.for("react.view_transition"), T = Symbol.for("react.client.reference"), E = u.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, O = Object.prototype.hasOwnProperty, k = Array.isArray, A = console.createTask ? console.createTask : function() {
+			return null;
+		};
+		u = { react_stack_bottom_frame: function(e) {
+			return e();
+		} };
+		var j, M = {}, N = u.react_stack_bottom_frame.bind(u, a)(), P = A(i(a)), F = {};
+		e.Fragment = p, e.jsx = function(e, t, n) {
+			var r = 1e4 > E.recentlyCreatedOwnerStacks++;
+			if (r) {
+				var a = Error.stackTraceLimit;
+				Error.stackTraceLimit = 10;
+				var o = Error("react-stack-top-frame");
+				Error.stackTraceLimit = a;
+			} else o = N;
+			return s(e, t, n, !1, o, r ? A(i(e)) : P);
+		}, e.jsxs = function(e, t, n) {
+			var r = 1e4 > E.recentlyCreatedOwnerStacks++;
+			if (r) {
+				var a = Error.stackTraceLimit;
+				Error.stackTraceLimit = 10;
+				var o = Error("react-stack-top-frame");
+				Error.stackTraceLimit = a;
+			} else o = N;
+			return s(e, t, n, !0, o, r ? A(i(e)) : P);
+		};
+	})();
+})), 
+// node_modules/react/jsx-runtime.js
+k = /* @__PURE__ */ t(((e, t) => {
+	t.exports = process.env.NODE_ENV === "production" ? E() : O();
+})), 
+// src/js/Alert.jsx
+A = /* @__PURE__ */ n(r(), 1), j = k();
+function M({ className: e = "", children: t, type: n = null, ...r }) {
+	if (!t) return null;
+	let i = "formosa-alert";
+	return n && (i += ` formosa-alert--${n}`), e && (i += ` ${e}`), /* @__PURE__ */ j.jsx("div", {
+		"aria-live": "polite",
+		className: i,
+		role: "alert",
+		...r,
+		children: t
+	});
 }
-var Fe = { exports: {} }, Ce = {};
-var Ot;
-function xr() {
-  if (Ot) return Ce;
-  Ot = 1;
-  var t = /* @__PURE__ */ Symbol.for("react.transitional.element"), r = /* @__PURE__ */ Symbol.for("react.fragment");
-  function n(s, i, a) {
-    var c = null;
-    if (a !== void 0 && (c = "" + a), i.key !== void 0 && (c = "" + i.key), "key" in i) {
-      a = {};
-      for (var u in i)
-        u !== "key" && (a[u] = i[u]);
-    } else a = i;
-    return i = a.ref, {
-      $$typeof: t,
-      type: s,
-      key: c,
-      ref: i !== void 0 ? i : null,
-      props: a
-    };
-  }
-  return Ce.Fragment = r, Ce.jsx = n, Ce.jsxs = n, Ce;
+M.propTypes = {
+	children: A.default.node.isRequired,
+	className: A.default.string,
+	type: A.default.string
+};
+// src/js/Helpers/JsonApiDeserialize.js
+var N = (e, t, n, r) => {
+	if (r && t === r.id && n === r.type) {
+		let e = {
+			id: r.id,
+			type: r.type
+		};
+		return Object.hasOwn(r, "attributes") && (e.attributes = r.attributes), Object.hasOwn(r, "meta") && (e.meta = r.meta), e;
+	}
+	return e.find((e) => e.id === t && e.type === n);
+}, P = (e, t = [], n = [], r = null) => {
+	if (!e) return e;
+	let i = {
+		id: e.id,
+		type: e.type,
+		...e.attributes
+	};
+	if (Object.hasOwn(e, "relationships")) {
+		let a;
+		Object.keys(e.relationships).forEach((o) => {
+			i[o] = e.relationships[o].data, Array.isArray(i[o]) ? i[o].forEach((e, s) => {
+				a = N(n, e.id, e.type, r), (a ||= N(t, e.id, e.type, r)) && (i[o][s] = P(a, t, n, r));
+			}) : i[o] !== null && (a = N(n, i[o].id, i[o].type, r), a ||= N(t, i[o].id, i[o].type, r)) && (i[o] = P(a, t, n, r));
+		});
+	}
+	return Object.hasOwn(e, "meta") && (i.meta = e.meta), i;
+}, F = (e) => {
+	if (Array.isArray(e.data)) {
+		let t = [];
+		return e.data.forEach((n) => {
+			t.push(P(n, e.data, e.included, null));
+		}), Object.hasOwn(e, "meta") ? {
+			data: t,
+			meta: e.meta
+		} : t;
+	}
+	return P(e.data, [], e.included, e.data);
+}, 
+// src/js/Helpers/Config.js
+I = class {
+	static init(e = {}) {
+		window.FORMOSA_CONFIG = { apiPrefix: e.apiPrefix || "" };
+	}
+	static get(e) {
+		return e ? window.FORMOSA_CONFIG[e] : window.FORMOSA_CONFIG;
+	}
+	static set(e, t) {
+		window.FORMOSA_CONFIG[e] = t;
+	}
+}, 
+// node_modules/react-promise-tracker/lib/tinyEmmiter.js
+L = /* @__PURE__ */ t(((e) => {
+	function t(e, t) {
+		(t == null || t > e.length) && (t = e.length);
+		for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
+		return r;
+	}
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.Emitter = void 0, e.Emitter = /*#__PURE__*/ function() {
+		function e() {
+			if (!(this instanceof e)) throw TypeError("Cannot call a class as a function");
+		}
+		return function(e, t, n) {
+			return t && function(e, t) {
+				for (var n = 0; n < t.length; n++) {
+					var r = t[n];
+					r.enumerable = r.enumerable || !1, r.configurable = !0, "value" in r && (r.writable = !0), Object.defineProperty(e, r.key, r);
+				}
+			}(e.prototype, t), Object.defineProperty(e, "prototype", { writable: !1 }), e;
+		}(e, [
+			{
+				key: "emit",
+				value: function(e) {
+					if (!e) return this;
+					var n = [...arguments].slice(1), r = function(e, n) {
+						var r = typeof Symbol < "u" && e[Symbol.iterator] || e["@@iterator"];
+						if (!r) {
+							if (Array.isArray(e) || (r = function(e, n) {
+								if (e) {
+									if (typeof e == "string") return t(e, n);
+									var r = Object.prototype.toString.call(e).slice(8, -1);
+									if (r === "Object" && e.constructor && (r = e.constructor.name), r === "Map" || r === "Set") return Array.from(e);
+									if (r === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)) return t(e, n);
+								}
+							}(e))) {
+								r && (e = r);
+								var i = 0, a = function() {};
+								return {
+									s: a,
+									n: function() {
+										return i >= e.length ? { done: !0 } : {
+											done: !1,
+											value: e[i++]
+										};
+									},
+									e: function(e) {
+										throw e;
+									},
+									f: a
+								};
+							}
+							throw TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+						}
+						var o = !0, s = !1, c;
+						return {
+							s: function() {
+								r = r.call(e);
+							},
+							n: function() {
+								var e = r.next();
+								return o = e.done, e;
+							},
+							e: function(e) {
+								s = !0, c = e;
+							},
+							f: function() {
+								try {
+									!o && r.return != null && r.return();
+								} finally {
+									if (s) throw c;
+								}
+							}
+						};
+					}(this._e(e)), i;
+					try {
+						for (r.s(); !(i = r.n()).done;) {
+							var a = i.value;
+							a.apply(a.ctx, [].concat(n)), a.off_event == 1 && this.off(e, a);
+						}
+					} catch (e) {
+						r.e(e);
+					} finally {
+						r.f();
+					}
+					return this;
+				}
+			},
+			{
+				key: "on",
+				value: function(e, t, n) {
+					return e && (t.ctx = n, this._e(e).push(t)), this;
+				}
+			},
+			{
+				key: "once",
+				value: function(e, t, n) {
+					return e ? (t.ctx = n, t.off_event = !0, this.on(e, t)) : this;
+				}
+			},
+			{
+				key: "off",
+				value: function(e, t) {
+					if (!e || !this[e]) return this;
+					var n = this._e(e);
+					return t ? this[e] = n.filter(function(e) {
+						return e != t;
+					}) : delete this[e], this;
+				}
+			},
+			{
+				key: "_e",
+				value: function(e) {
+					return this[e] || (this[e] = []);
+				}
+			}
+		]), e;
+	}();
+})), 
+// node_modules/react-promise-tracker/lib/constants.js
+ee = /* @__PURE__ */ t(((e) => {
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.defaultArea = void 0, e.defaultArea = "default-area";
+})), 
+// node_modules/react-promise-tracker/lib/trackPromise.js
+R = /* @__PURE__ */ t(((e) => {
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.trackPromise = e.promiseCounterUpdateEventId = e.manuallyResetPromiseCounter = e.manuallyIncrementPromiseCounter = e.manuallyDecrementPromiseCounter = e.getCounter = e.emitter = void 0;
+	var t = L(), n = ee(), r = new t.Emitter();
+	e.emitter = r;
+	var i = "promise-counter-update";
+	e.promiseCounterUpdateEventId = i;
+	var a = function(e, t, n) {
+		return t in e ? Object.defineProperty(e, t, {
+			value: n,
+			enumerable: !0,
+			configurable: !0,
+			writable: !0
+		}) : e[t] = n, e;
+	}({}, n.defaultArea, 0);
+	e.getCounter = function(e) {
+		return a[e];
+	}, e.trackPromise = function(e, t) {
+		t ||= n.defaultArea, o(t);
+		var r = function() {
+			return l(t);
+		};
+		return e.then(r, r), e;
+	};
+	var o = function(e) {
+		s(e);
+		var t = c(e);
+		r.emit(i, t, e);
+	}, s = function(e) {
+		a[e] ? a[e]++ : a[e] = 1;
+	}, c = function(e) {
+		return a[e] > 0;
+	}, l = function(e) {
+		a[e] > 0 && u(e);
+		var t = c(e);
+		r.emit(i, t, e);
+	}, u = function(e) {
+		a[e]--;
+	};
+	e.manuallyResetPromiseCounter = function(e) {
+		e ||= n.defaultArea, a[e] = 0, r.emit(i, !1, e);
+	}, e.manuallyDecrementPromiseCounter = function(e) {
+		e ||= n.defaultArea, l(e);
+	}, e.manuallyIncrementPromiseCounter = function(e) {
+		e ||= n.defaultArea, o(e);
+	};
+})), 
+// node_modules/react-promise-tracker/lib/setupConfig.js
+z = /* @__PURE__ */ t(((e) => {
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.setupConfig = e.defaultConfig = void 0;
+	var t = ee();
+	e.defaultConfig = {
+		area: t.defaultArea,
+		delay: 0
+	}, e.setupConfig = function(e) {
+		return {
+			area: !e || !e.area ? t.defaultArea : e.area,
+			delay: !e || !e.delay ? 0 : e.delay
+		};
+	};
+})), 
+// node_modules/react-promise-tracker/lib/trackerHoc.js
+B = /* @__PURE__ */ t(((e) => {
+	function t(e) {
+		"@babel/helpers - typeof";
+		return t = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e) {
+			return typeof e;
+		} : function(e) {
+			return e && typeof Symbol == "function" && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : typeof e;
+		}, t(e);
+	}
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.promiseTrackerHoc = void 0;
+	var n = function(e, n) {
+		if (e && e.__esModule) return e;
+		if (e === null || t(e) !== "object" && typeof e != "function") return { default: e };
+		var r = a(n);
+		if (r && r.has(e)) return r.get(e);
+		var i = {}, o = Object.defineProperty && Object.getOwnPropertyDescriptor;
+		for (var s in e) if (s !== "default" && Object.prototype.hasOwnProperty.call(e, s)) {
+			var c = o ? Object.getOwnPropertyDescriptor(e, s) : null;
+			c && (c.get || c.set) ? Object.defineProperty(i, s, c) : i[s] = e[s];
+		}
+		return i.default = e, r && r.set(e, i), i;
+	}(D()), r = R(), i = z();
+	function a(e) {
+		if (typeof WeakMap != "function") return null;
+		var t = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap();
+		return (a = function(e) {
+			return e ? n : t;
+		})(e);
+	}
+	function o() {
+		return (o = Object.assign ? Object.assign.bind() : function(e) {
+			for (var t = 1; t < arguments.length; t++) {
+				var n = arguments[t];
+				for (var r in n) Object.prototype.hasOwnProperty.call(n, r) && (e[r] = n[r]);
+			}
+			return e;
+		}).apply(this, arguments);
+	}
+	function s(e, t) {
+		return s = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function(e, t) {
+			return e.__proto__ = t, e;
+		}, s(e, t);
+	}
+	function c(e) {
+		if (e === void 0) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
+		return e;
+	}
+	function l(e) {
+		return l = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function(e) {
+			return e.__proto__ || Object.getPrototypeOf(e);
+		}, l(e);
+	}
+	e.promiseTrackerHoc = function(e) {
+		return /*#__PURE__*/ function(a) {
+			if (typeof a != "function" && a !== null) throw TypeError("Super expression must either be null or a function");
+			d.prototype = Object.create(a && a.prototype, { constructor: {
+				value: d,
+				writable: !0,
+				configurable: !0
+			} }), Object.defineProperty(d, "prototype", { writable: !1 }), a && s(d, a);
+			var u = function(e) {
+				var n = function() {
+					if (typeof Reflect > "u" || !Reflect.construct || Reflect.construct.sham) return !1;
+					if (typeof Proxy == "function") return !0;
+					try {
+						return Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function() {})), !0;
+					} catch {
+						return !1;
+					}
+				}();
+				return function() {
+					var r = l(e), i;
+					if (n) {
+						var a = l(this).constructor;
+						i = Reflect.construct(r, arguments, a);
+					} else i = r.apply(this, arguments);
+					return function(e, n) {
+						if (n && (t(n) === "object" || typeof n == "function")) return n;
+						if (n !== void 0) throw TypeError("Derived constructors may only return object or undefined");
+						return c(e);
+					}(this, i);
+				};
+			}(d);
+			function d(e) {
+				var t;
+				return function(e, t) {
+					if (!(e instanceof t)) throw TypeError("Cannot call a class as a function");
+				}(this, d), t = u.call(this, e), t.state = {
+					promiseInProgress: !1,
+					internalPromiseInProgress: !1,
+					config: (0, i.setupConfig)(e.config)
+				}, t.notifyPromiseInProgress = t.notifyPromiseInProgress.bind(c(t)), t.updateProgress = t.updateProgress.bind(c(t)), t.subscribeToCounterUpdate = t.subscribeToCounterUpdate.bind(c(t)), t;
+			}
+			return function(e, t, n) {
+				return t && function(e, t) {
+					for (var n = 0; n < t.length; n++) {
+						var r = t[n];
+						r.enumerable = r.enumerable || !1, r.configurable = !0, "value" in r && (r.writable = !0), Object.defineProperty(e, r.key, r);
+					}
+				}(e.prototype, t), Object.defineProperty(e, "prototype", { writable: !1 }), e;
+			}(d, [
+				{
+					key: "notifyPromiseInProgress",
+					value: function() {
+						var e = this;
+						this.state.config.delay === 0 ? this.setState({ promiseInProgress: !0 }) : setTimeout(function() {
+							var t = (0, r.getCounter)(e.state.config.area) > 0;
+							e.setState({ promiseInProgress: t });
+						}, this.state.config.delay);
+					}
+				},
+				{
+					key: "updateProgress",
+					value: function(e, t) {
+						this.setState({ internalPromiseInProgress: e }, t), e ? this.notifyPromiseInProgress() : this.setState({ promiseInProgress: !1 });
+					}
+				},
+				{
+					key: "subscribeToCounterUpdate",
+					value: function() {
+						var e = this;
+						r.emitter.on(r.promiseCounterUpdateEventId, function(t, n) {
+							e.state.config.area === n && e.updateProgress(t);
+						});
+					}
+				},
+				{
+					key: "componentDidMount",
+					value: function() {
+						this.updateProgress((0, r.getCounter)(this.state.config.area) > 0, this.subscribeToCounterUpdate);
+					}
+				},
+				{
+					key: "componentWillUnmount",
+					value: function() {
+						r.emitter.off(r.promiseCounterUpdateEventId);
+					}
+				},
+				{
+					key: "render",
+					value: function() {
+						return /*#__PURE__*/ n.default.createElement(e, o({}, this.props, {
+							config: this.state.config,
+							promiseInProgress: this.state.promiseInProgress
+						}));
+					}
+				}
+			]), d;
+		}(n.Component);
+	};
+})), 
+// node_modules/react-promise-tracker/lib/trackerHook.js
+te = /* @__PURE__ */ t(((e) => {
+	var t;
+	Object.defineProperty(e, "__esModule", { value: !0 }), e.usePromiseTracker = void 0;
+	var n = (t = D()) && t.__esModule ? t : { default: t }, r = R(), i = z();
+	function a(e, t) {
+		return function(e) {
+			if (Array.isArray(e)) return e;
+		}(e) || function(e, t) {
+			var n = e == null ? null : typeof Symbol < "u" && e[Symbol.iterator] || e["@@iterator"];
+			if (n != null) {
+				var r = [], i = !0, a = !1, o, s;
+				try {
+					for (n = n.call(e); !(i = (o = n.next()).done) && (r.push(o.value), !(t && r.length === t)); i = !0);
+				} catch (e) {
+					a = !0, s = e;
+				} finally {
+					try {
+						!i && n.return != null && n.return();
+					} finally {
+						if (a) throw s;
+					}
+				}
+				return r;
+			}
+		}(e, t) || function(e, t) {
+			if (e) {
+				if (typeof e == "string") return o(e, t);
+				var n = Object.prototype.toString.call(e).slice(8, -1);
+				if (n === "Object" && e.constructor && (n = e.constructor.name), n === "Map" || n === "Set") return Array.from(e);
+				if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return o(e, t);
+			}
+		}(e, t) || function() {
+			throw TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+		}();
+	}
+	function o(e, t) {
+		(t == null || t > e.length) && (t = e.length);
+		for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
+		return r;
+	}
+	e.usePromiseTracker = function() {
+		var e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : i.defaultConfig, t = n.default.useRef(!1);
+		n.default.useEffect(function() {
+			return t.current = !0, function() {
+				return t.current = !1;
+			};
+		}, []);
+		var o = a(n.default.useState((0, i.setupConfig)(e)), 1)[0];
+		n.default.useEffect(function() {
+			t.current && o && o.area && (0, r.getCounter)(o.area) > 0 && (l(!0), f(!0));
+		}, [o]);
+		var s = a(n.default.useState(!1), 2), c = s[0], l = s[1], u = a(n.default.useState(!1), 2), d = u[0], f = u[1], p = n.default.useRef(c), m = function() {
+			!o || !o.delay || o.delay === 0 ? f(!0) : setTimeout(function() {
+				t.current && p.current && f(!0);
+			}, o.delay);
+		}, h = function(e, n) {
+			t.current && o.area === n && (l(e), p.current = e, e ? m() : f(!1));
+		};
+		return n.default.useEffect(function() {
+			return p.current = c, r.emitter.on(r.promiseCounterUpdateEventId, h), function() {
+				return r.emitter.off(r.promiseCounterUpdateEventId, h);
+			};
+		}, []), { promiseInProgress: d };
+	};
+})), 
+// src/js/Helpers/Api.js
+ne = (/* @__PURE__ */ t(((e) => {
+	Object.defineProperty(e, "__esModule", { value: !0 }), Object.defineProperty(e, "manuallyDecrementPromiseCounter", {
+		enumerable: !0,
+		get: function() {
+			return t.manuallyDecrementPromiseCounter;
+		}
+	}), Object.defineProperty(e, "manuallyIncrementPromiseCounter", {
+		enumerable: !0,
+		get: function() {
+			return t.manuallyIncrementPromiseCounter;
+		}
+	}), Object.defineProperty(e, "manuallyResetPromiseCounter", {
+		enumerable: !0,
+		get: function() {
+			return t.manuallyResetPromiseCounter;
+		}
+	}), Object.defineProperty(e, "promiseTrackerHoc", {
+		enumerable: !0,
+		get: function() {
+			return n.promiseTrackerHoc;
+		}
+	}), Object.defineProperty(e, "trackPromise", {
+		enumerable: !0,
+		get: function() {
+			return t.trackPromise;
+		}
+	}), Object.defineProperty(e, "usePromiseTracker", {
+		enumerable: !0,
+		get: function() {
+			return r.usePromiseTracker;
+		}
+	});
+	var t = R(), n = B(), r = te();
+})))(), re = class e {
+	static instance() {
+		let t = {};
+		return (n, r) => (Object.hasOwn(t, n) || (t[n] = e.get(n, r)), t[n]);
+	}
+	static get(t, n = !0) {
+		return e.request("GET", t, null, n);
+	}
+	static delete(t, n = !0) {
+		return e.request("DELETE", t, null, n);
+	}
+	static post(t, n, r = !0) {
+		return e.request("POST", t, n, r);
+	}
+	static put(t, n, r = !0) {
+		return e.request("PUT", t, n, r);
+	}
+	static request(t, n, r = null, i = !0) {
+		let a = {
+			method: t,
+			headers: {
+				Accept: "application/json",
+				"X-Requested-With": "XMLHttpRequest"
+			}
+		};
+		typeof r == "string" && (a.headers["Content-Type"] = "application/json"), e.getToken() && (a.headers.Authorization = `Bearer ${e.getToken()}`), r && (a.body = r);
+		let o = I.get("apiPrefix"), s = n;
+		o && !n.startsWith("http") && (s = `${o.replace(/\/$/, "")}/${n.replace(/^\//, "")}`);
+		let c = new CustomEvent("formosaApiRequest", {
+			cancelable: !0,
+			detail: {
+				url: s,
+				options: a
+			}
+		});
+		if (!document.dispatchEvent(c)) return Promise.resolve();
+		let l = fetch(s, a).then((e) => e.ok ? e.status === 204 ? {} : e.json() : e.json().catch((e) => {
+			throw e instanceof SyntaxError ? {
+				errors: [{
+					title: "Unable to connect to the server. Please try again later.",
+					status: "500",
+					detail: "The server returned invalid JSON."
+				}],
+				status: 500
+			} : e;
+		}).then((t) => {
+			throw t.status = e.status, t;
+		})).then((e) => Object.hasOwn(e, "data") ? F(e) : e);
+		return i ? (0, ne.trackPromise)(l) : l;
+	}
+	static getToken() {
+		return window.FORMOSA_TOKEN;
+	}
+	static setToken(e) {
+		window.FORMOSA_TOKEN = e;
+	}
+	static deserialize(e) {
+		return Object.hasOwn(e, "data") ? F(e) : e;
+	}
+}, 
+// src/svg/check.svg?react
+V = (e) => /* @__PURE__ */ j.jsx("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 8 8",
+	...e,
+	children: /* @__PURE__ */ j.jsx("path", { d: "M6.41 1l-.69.72L2.94 4.5l-.81-.78L1.41 3 0 4.41l.72.72 1.5 1.5.69.72.72-.72 3.5-3.5.72-.72L6.41 1z" })
+}), 
+// src/js/FormContext.jsx
+H = e.createContext({
+	alertClass: "",
+	alertText: "",
+	errors: {},
+	files: {},
+	originalRow: {},
+	row: {},
+	response: null,
+	setRow: null,
+	toastClass: "",
+	toastText: "",
+	uuid: null
+});
+// src/js/Error.jsx
+function ie({ id: e = null, name: t = "" }) {
+	let { formState: n } = h(H), r = n && Object.hasOwn(n.errors, t), i = {};
+	return t && (i["data-name"] = t), (e || t) && (i.id = `${e || t}-error`), /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-field__error",
+		...i,
+		children: r ? n.errors[t].map((e) => /* @__PURE__ */ j.jsx("div", { children: e }, e)) : null
+	});
 }
-var Pe = {};
-var Tt;
-function _r() {
-  return Tt || (Tt = 1, process.env.NODE_ENV !== "production" && (function() {
-    function t(o) {
-      if (o == null) return null;
-      if (typeof o == "function")
-        return o.$$typeof === Z ? null : o.displayName || o.name || null;
-      if (typeof o == "string") return o;
-      switch (o) {
-        case T:
-          return "Fragment";
-        case _:
-          return "Profiler";
-        case P:
-          return "StrictMode";
-        case V:
-          return "Suspense";
-        case H:
-          return "SuspenseList";
-        case ee:
-          return "Activity";
-      }
-      if (typeof o == "object")
-        switch (typeof o.tag == "number" && console.error(
-          "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
-        ), o.$$typeof) {
-          case y:
-            return "Portal";
-          case N:
-            return o.displayName || "Context";
-          case S:
-            return (o._context.displayName || "Context") + ".Consumer";
-          case m:
-            var O = o.render;
-            return o = o.displayName, o || (o = O.displayName || O.name || "", o = o !== "" ? "ForwardRef(" + o + ")" : "ForwardRef"), o;
-          case U:
-            return O = o.displayName || null, O !== null ? O : t(o.type) || "Memo";
-          case Q:
-            O = o._payload, o = o._init;
-            try {
-              return t(o(O));
-            } catch {
-            }
-        }
-      return null;
-    }
-    function r(o) {
-      return "" + o;
-    }
-    function n(o) {
-      try {
-        r(o);
-        var O = !1;
-      } catch {
-        O = !0;
-      }
-      if (O) {
-        O = console;
-        var C = O.error, v = typeof Symbol == "function" && Symbol.toStringTag && o[Symbol.toStringTag] || o.constructor.name || "Object";
-        return C.call(
-          O,
-          "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
-          v
-        ), r(o);
-      }
-    }
-    function s(o) {
-      if (o === T) return "<>";
-      if (typeof o == "object" && o !== null && o.$$typeof === Q)
-        return "<...>";
-      try {
-        var O = t(o);
-        return O ? "<" + O + ">" : "<...>";
-      } catch {
-        return "<...>";
-      }
-    }
-    function i() {
-      var o = z.A;
-      return o === null ? null : o.getOwner();
-    }
-    function a() {
-      return Error("react-stack-top-frame");
-    }
-    function c(o) {
-      if (K.call(o, "key")) {
-        var O = Object.getOwnPropertyDescriptor(o, "key").get;
-        if (O && O.isReactWarning) return !1;
-      }
-      return o.key !== void 0;
-    }
-    function u(o, O) {
-      function C() {
-        D || (D = !0, console.error(
-          "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
-          O
-        ));
-      }
-      C.isReactWarning = !0, Object.defineProperty(o, "key", {
-        get: C,
-        configurable: !0
-      });
-    }
-    function j() {
-      var o = t(this.type);
-      return Y[o] || (Y[o] = !0, console.error(
-        "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
-      )), o = this.props.ref, o !== void 0 ? o : null;
-    }
-    function l(o, O, C, v, k, F) {
-      var R = C.ref;
-      return o = {
-        $$typeof: g,
-        type: o,
-        key: O,
-        props: C,
-        _owner: v
-      }, (R !== void 0 ? R : null) !== null ? Object.defineProperty(o, "ref", {
-        enumerable: !1,
-        get: j
-      }) : Object.defineProperty(o, "ref", { enumerable: !1, value: null }), o._store = {}, Object.defineProperty(o._store, "validated", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: 0
-      }), Object.defineProperty(o, "_debugInfo", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: null
-      }), Object.defineProperty(o, "_debugStack", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: k
-      }), Object.defineProperty(o, "_debugTask", {
-        configurable: !1,
-        enumerable: !1,
-        writable: !0,
-        value: F
-      }), Object.freeze && (Object.freeze(o.props), Object.freeze(o)), o;
-    }
-    function f(o, O, C, v, k, F) {
-      var R = O.children;
-      if (R !== void 0)
-        if (v)
-          if (J(R)) {
-            for (v = 0; v < R.length; v++)
-              b(R[v]);
-            Object.freeze && Object.freeze(R);
-          } else
-            console.error(
-              "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
-            );
-        else b(R);
-      if (K.call(O, "key")) {
-        R = t(o);
-        var x = Object.keys(O).filter(function(L) {
-          return L !== "key";
-        });
-        v = 0 < x.length ? "{key: someKey, " + x.join(": ..., ") + ": ...}" : "{key: someKey}", p[R + v] || (x = 0 < x.length ? "{" + x.join(": ..., ") + ": ...}" : "{}", console.error(
-          `A props object containing a "key" prop is being spread into JSX:
-  let props = %s;
-  <%s {...props} />
-React keys must be passed directly to JSX without using spread:
-  let props = %s;
-  <%s key={someKey} {...props} />`,
-          v,
-          R,
-          x,
-          R
-        ), p[R + v] = !0);
-      }
-      if (R = null, C !== void 0 && (n(C), R = "" + C), c(O) && (n(O.key), R = "" + O.key), "key" in O) {
-        C = {};
-        for (var I in O)
-          I !== "key" && (C[I] = O[I]);
-      } else C = O;
-      return R && u(
-        C,
-        typeof o == "function" ? o.displayName || o.name || "Unknown" : o
-      ), l(
-        o,
-        R,
-        C,
-        i(),
-        k,
-        F
-      );
-    }
-    function b(o) {
-      w(o) ? o._store && (o._store.validated = 1) : typeof o == "object" && o !== null && o.$$typeof === Q && (o._payload.status === "fulfilled" ? w(o._payload.value) && o._payload.value._store && (o._payload.value._store.validated = 1) : o._store && (o._store.validated = 1));
-    }
-    function w(o) {
-      return typeof o == "object" && o !== null && o.$$typeof === g;
-    }
-    var d = pe, g = /* @__PURE__ */ Symbol.for("react.transitional.element"), y = /* @__PURE__ */ Symbol.for("react.portal"), T = /* @__PURE__ */ Symbol.for("react.fragment"), P = /* @__PURE__ */ Symbol.for("react.strict_mode"), _ = /* @__PURE__ */ Symbol.for("react.profiler"), S = /* @__PURE__ */ Symbol.for("react.consumer"), N = /* @__PURE__ */ Symbol.for("react.context"), m = /* @__PURE__ */ Symbol.for("react.forward_ref"), V = /* @__PURE__ */ Symbol.for("react.suspense"), H = /* @__PURE__ */ Symbol.for("react.suspense_list"), U = /* @__PURE__ */ Symbol.for("react.memo"), Q = /* @__PURE__ */ Symbol.for("react.lazy"), ee = /* @__PURE__ */ Symbol.for("react.activity"), Z = /* @__PURE__ */ Symbol.for("react.client.reference"), z = d.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, K = Object.prototype.hasOwnProperty, J = Array.isArray, q = console.createTask ? console.createTask : function() {
-      return null;
-    };
-    d = {
-      react_stack_bottom_frame: function(o) {
-        return o();
-      }
-    };
-    var D, Y = {}, A = d.react_stack_bottom_frame.bind(
-      d,
-      a
-    )(), $ = q(s(a)), p = {};
-    Pe.Fragment = T, Pe.jsx = function(o, O, C) {
-      var v = 1e4 > z.recentlyCreatedOwnerStacks++;
-      return f(
-        o,
-        O,
-        C,
-        !1,
-        v ? Error("react-stack-top-frame") : A,
-        v ? q(s(o)) : $
-      );
-    }, Pe.jsxs = function(o, O, C) {
-      var v = 1e4 > z.recentlyCreatedOwnerStacks++;
-      return f(
-        o,
-        O,
-        C,
-        !0,
-        v ? Error("react-stack-top-frame") : A,
-        v ? q(s(o)) : $
-      );
-    };
-  })()), Pe;
+ie.propTypes = {
+	id: A.default.string,
+	name: A.default.string
+};
+// node_modules/get-value/dist/index.mjs
+var ae = Object.defineProperty, U = (e, t) => ae(e, "name", {
+	value: t,
+	configurable: !0
+}), oe = /* @__PURE__ */ U((e) => typeof e == "object" && !!e, "isObject"), se = /* @__PURE__ */ U((e, t, n) => typeof n.join == "function" ? n.join(e) : e[0] + t + e[1], "join"), ce = /* @__PURE__ */ U((e, t, n) => typeof n.split == "function" ? n.split(e) : e.split(t), "split"), le = /* @__PURE__ */ U((e, t = {}, n) => typeof n?.isValid != "function" || n.isValid(e, t), "isValid"), ue = /* @__PURE__ */ U((e) => oe(e) || typeof e == "function", "isValidObject"), W = /* @__PURE__ */ U((e, t, n = {}) => {
+	if (oe(n) || (n = { default: n }), !ue(e)) return n.default === void 0 ? e : n.default;
+	typeof t == "number" && (t = String(t));
+	let r = Array.isArray(t), i = typeof t == "string", a = n.separator || ".", o = n.joinChar || (typeof a == "string" ? a : ".");
+	if (!i && !r) return e;
+	let s = e[t];
+	if (s === void 0 && typeof e.get == "function" && (s = e.get(t)), s !== void 0) return le(t, e, n) ? s : n.default;
+	let c = r ? t : ce(t, a, n), l = c.length, u = 0;
+	do {
+		let t = c[u];
+		for (typeof t != "string" && (t = String(t)); t && t.slice(-1) === "\\";) t = se([t.slice(0, -1), c[++u] || ""], o, n);
+		if ((s = e[t]) === void 0 && typeof e.get == "function" && (s = e.get(t)), s !== void 0) {
+			if (!le(t, e, n)) return n.default;
+			e = s;
+		} else {
+			let r = !1, i = u + 1;
+			for (; i < l;) if (t = se([t, c[i++]], o, n), (s = e[t]) === void 0 && typeof e.get == "function" && (s = e.get(t)), r = s !== void 0) {
+				if (!le(t, e, n)) return n.default;
+				e = s, u = i - 1;
+				break;
+			}
+			if (!r) return n.default;
+		}
+	} while (++u < l && ue(e));
+	return u === l ? e : n.default;
+}, "getValue"), 
+// src/js/Helpers/Options.js
+G = (e, t, n = null) => {
+	if (!e) return [];
+	let r = [];
+	return Array.isArray(e) ? e.forEach((e) => {
+		typeof e == "string" ? r.push({
+			label: e,
+			value: e
+		}) : r.push({
+			...e,
+			label: typeof t == "function" ? t(e) : W(e, t),
+			value: typeof n == "function" ? n(e) : W(e, n)
+		});
+	}) : Object.keys(e).forEach((i) => {
+		let a = e[i];
+		typeof i == "string" ? r.push({
+			label: a,
+			value: i
+		}) : r.push({
+			...a,
+			label: typeof t == "function" ? t(a) : W(a, t),
+			value: typeof n == "function" ? n(a) : W(a, n)
+		});
+	}), r;
+}, de = (e) => e.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ & /g, "-and-").replace(/<[^>]+>/g, "").replace(/['’.]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+/, "").replace(/-+$/, "").replace(/--+/g, "-"), et = (e, t, n) => {
+	n = n.toLowerCase();
+	let r = n.replace(/[.*+\-?^${}()|[\]\\]/g, "\\$&");
+	return e = e.filter((e) => (W(e, t).toString().toLowerCase() || "").match(RegExp(`(^|[^a-z])${r}`))), n = de(n), e = e.sort((e, r) => {
+		let i = de(W(e, t).toString()), a = de(W(r, t).toString()), o = i.indexOf(n) === 0, s = a.indexOf(n) === 0;
+		return o && s || !o && !s ? i.localeCompare(a) : o && !s ? -1 : 1;
+	});
+}, 
+// src/svg/x.svg?react
+tt = (e) => /* @__PURE__ */ j.jsx("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 8 8",
+	...e,
+	children: /* @__PURE__ */ j.jsx("path", { d: "M1.41 0L0 1.41l.72.72L2.5 3.94.72 5.72 0 6.41l1.41 1.44.72-.72 1.81-1.81 1.78 1.81.69.72 1.44-1.44-.72-.69-1.81-1.78 1.81-1.81.72-.72L6.41 0l-.69.72L3.94 2.5 2.13.72 1.41 0z" })
+});
+// src/js/Input/Autocomplete.jsx
+function K({ afterAdd: e = null, afterChange: t = null, clearable: n = !0, clearButtonAttributes: r = null, clearButtonClassName: i = "", clearIconAttributes: s = null, clearIconHeight: c = 12, clearIconWidth: l = 12, clearText: u = "Clear", disabled: d = !1, id: f = "", inputAttributes: p = null, inputClassName: m = "", labelFn: g = null, labelKey: _ = "name", loadingText: v = "Loading...", max: y = null, name: b = "", optionButtonAttributes: x = null, optionButtonClassName: S = "", optionLabelFn: C = null, optionListAttributes: w = null, optionListClassName: E = "", optionListItemAttributes: D = null, optionListItemClassName: O = "", options: k = null, placeholder: A = "Search", readOnly: M = !1, removeButtonAttributes: N = null, removeButtonClassName: P = "", removeIconAttributes: F = null, removeIconHeight: I = 12, removeIconWidth: L = 12, removeText: ee = "Remove", setValue: R = null, showLoading: z = !1, url: B = null, value: te = null, valueKey: ne = null, valueListItemAttributes: V = null, wrapperAttributes: ie = null, wrapperClassName: ae = "", ...U }) {
+	let { formState: oe, setValues: se } = h(H), ce = a(null), le = a(null), ue = a(null), de = a(null), [K, nt] = o(""), [rt, it] = o(!1), [q, J] = o(0), [at, ot] = o(k ? G(k, _, ne) : []), [st, ct] = o(z || !!B), [lt, ut] = o(""), dt = re.instance();
+	if (T(() => {
+		B && dt(B, !1).catch((e) => {
+			Object.hasOwn(e, "errors") && (ut(e.errors.map((e) => e.title).join(" ")), ct(!1));
+		}).then((e) => {
+			e && (ot(G(e, _, ne)), ct(!1));
+		});
+	}, [B]), T(() => {
+		ot(k ? G(k, _, ne) : []);
+	}, [k]), T(() => {
+		ct(z);
+	}, [z]), st) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-spinner",
+		role: "status",
+		children: v
+	});
+	if (lt) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-field__error",
+		children: lt
+	});
+	let Y = null;
+	if (R === null) {
+		if (oe === void 0) throw Error("<Autocomplete> component must be inside a <Form> component.");
+		Y = W(oe.row, b);
+	} else Y = te;
+	Y == null || Y === "" ? Y = null : y === 1 && !Array.isArray(Y) && (Y = [Y]);
+	let en = Y ? Y.length : 0, X = [];
+	K && (X = et(at, "label", K), X = X.filter((e) => !((e) => Y ? Y.findIndex((t) => typeof t == "object" ? JSON.stringify(t) === JSON.stringify(e.value) : t === e.value) > -1 : !1)(e)));
+	let tn = () => {
+		le.current && le.current.focus();
+	}, Z = (n) => {
+		let r;
+		r = y === 1 ? n : Y ? [...Y, n] : [n];
+		let i = { target: ue.current };
+		R ? R(r, i) : se(i, b, r, t), it(!1), nt(""), tn(), e && e();
+	}, nn = (e) => {
+		let n = [];
+		if (Y && (n = [...Y]), y === 1) n = "";
+		else {
+			let t = n.indexOf(e);
+			t > -1 && n.splice(t, 1);
+		}
+		let r = { target: ue.current };
+		R ? R(n, r) : se(r, b, n, t), tn();
+	}, rn = (e) => {
+		nt(e.target.value);
+	}, an = () => {
+		J(0), it(K.length > 0);
+	}, Q = (e) => {
+		let t = e.target.value;
+		e.key === "Enter" && t && X.length > 0 ? e.preventDefault() : e.key === "Backspace" && !K && en > 0 && nn(Y[en - 1]);
+	}, on = (e) => {
+		let t = e.target.value;
+		e.key === "Enter" && t && X.length > 0 ? (e.preventDefault(), Z(X[q].value)) : e.key === "ArrowDown" ? q >= X.length - 1 ? J(0) : J(q + 1) : e.key === "ArrowUp" ? J(q > 0 ? q - 1 : X.length - 1) : e.key === "Escape" ? it(!1) : (J(0), it(t.length > 0));
+	}, sn = (e) => {
+		let t = e.target.getAttribute("data-value");
+		e.target.getAttribute("data-json") === "true" && (t = JSON.parse(t)), Z(t);
+	}, cn = (e) => {
+		let t = e.target;
+		for (; t && t.tagName.toUpperCase() !== "BUTTON";) t = t.parentNode;
+		nn(Y[t.getAttribute("data-index")]);
+	}, ln = () => {
+		let e = [], n = { target: ue.current };
+		R ? R(e, n) : se(n, b, e, t), nt(""), tn();
+	}, un = n && y !== 1 && en > 0 && !d && !M, dn = ["formosa-autocomplete"];
+	un && dn.push("formosa-autocomplete--clearable"), dn = dn.join(" ");
+	let er = !d && !M && (y === null || en < y), tr = {};
+	return (f || b) && (tr.id = `${f || b}-wrapper`), /* @__PURE__ */ j.jsxs("div", {
+		className: `${dn} ${ae}`.trim(),
+		"data-value": JSON.stringify(y === 1 && en > 0 ? Y[0] : Y),
+		...tr,
+		...ie,
+		children: [
+			/* @__PURE__ */ j.jsxs("ul", {
+				className: "formosa-autocomplete__values",
+				children: [Y ? Y.map((e, t) => {
+					let n = e, r = !1;
+					typeof n == "object" && (n = JSON.stringify(n), r = !0);
+					let i = at.find((e) => r ? JSON.stringify(e.value) === n : e.value === n), a = "";
+					g ? a = g(i || e) : i && Object.hasOwn(i, "label") && (a = i.label);
+					let o = {};
+					typeof V == "function" ? o = V(i) : V && typeof V == "object" && (o = V);
+					let s = {};
+					typeof N == "function" ? s = N(i) : N && typeof N == "object" && (s = N);
+					let c = {};
+					return typeof F == "function" ? c = F(i) : F && typeof F == "object" && (c = F), /* @__PURE__ */ j.jsxs("li", {
+						className: "formosa-autocomplete__value formosa-autocomplete__value--item",
+						...o,
+						children: [a, !d && !M && /* @__PURE__ */ j.jsxs("button", {
+							className: `formosa-autocomplete__value__remove ${P}`.trim(),
+							"data-index": t,
+							onClick: cn,
+							ref: de,
+							type: "button",
+							...s,
+							children: [/* @__PURE__ */ j.jsx(tt, {
+								"aria-hidden": "true",
+								height: I,
+								width: L,
+								...c
+							}), ee]
+						})]
+					}, n);
+				}) : null, er ? /* @__PURE__ */ j.jsx("li", {
+					className: "formosa-autocomplete__value formosa-autocomplete__value--input",
+					children: /* @__PURE__ */ j.jsx("input", {
+						...p,
+						autoComplete: "off",
+						className: `formosa-field__input formosa-autocomplete__input ${m}`.trim(),
+						id: f || b,
+						onChange: rn,
+						onFocus: an,
+						onKeyDown: Q,
+						onKeyUp: on,
+						placeholder: A,
+						ref: le,
+						type: "text",
+						value: K
+					})
+				}) : null]
+			}),
+			rt && X.length > 0 ? /* @__PURE__ */ j.jsx("ul", {
+				className: `formosa-autocomplete__options ${E}`.trim(),
+				...w,
+				children: X.map((e, t) => {
+					let n = ["formosa-autocomplete__option"];
+					q === t && n.push("formosa-autocomplete__option--highlighted"), n = n.join(" ");
+					let r = e.value, i = !1;
+					typeof r == "object" && (i = !0, r = JSON.stringify(r));
+					let a = "";
+					C ? a = C(e) : e && Object.hasOwn(e, "label") && (a = e.label);
+					let o = {};
+					typeof D == "function" ? o = D(e) : D && typeof D == "object" && (o = D);
+					let s = {};
+					return typeof x == "function" ? s = x(e) : x && typeof x == "object" && (s = x), /* @__PURE__ */ j.jsx("li", {
+						className: `${n} ${O}`.trim(),
+						...o,
+						children: /* @__PURE__ */ j.jsx("button", {
+							className: `formosa-autocomplete__option__button ${S}`.trim(),
+							"data-json": i,
+							"data-value": r,
+							onClick: sn,
+							type: "button",
+							...s,
+							children: a
+						})
+					}, r);
+				})
+			}) : null,
+			un ? /* @__PURE__ */ j.jsx("div", { children: /* @__PURE__ */ j.jsxs("button", {
+				className: `formosa-autocomplete__clear ${i}`.trim(),
+				onClick: ln,
+				ref: ce,
+				type: "button",
+				...r,
+				children: [/* @__PURE__ */ j.jsx(tt, {
+					"aria-hidden": "true",
+					height: c,
+					width: l,
+					...s
+				}), u]
+			}) }) : null,
+			/* @__PURE__ */ j.jsx("input", {
+				...U,
+				name: b,
+				ref: ue,
+				type: "hidden",
+				value: K
+			})
+		]
+	});
 }
-var wt;
-function Er() {
-  return wt || (wt = 1, process.env.NODE_ENV === "production" ? Fe.exports = xr() : Fe.exports = _r()), Fe.exports;
+// src/js/Input/Checkbox.jsx
+function nt({ afterChange: e = null, className: t = "", iconAttributes: n = null, iconClassName: r = "", iconHeight: i = 16, iconWidth: a = 16, id: o = null, name: s = "", setValue: c = null, value: l = null, ...u }) {
+	let { formState: d, setValues: f } = h(H), p;
+	if (c === null) {
+		if (d === void 0) throw Error("<Checkbox> component must be inside a <Form> component.");
+		p = !!W(d.row, s);
+	} else p = l;
+	let m = (t) => {
+		let n = t.target.checked;
+		c ? c(n, t) : f(t, s, n, e);
+	}, g = {};
+	return (o || s) && (g.id = o || s), s && (g.name = s), /* @__PURE__ */ j.jsxs(j.Fragment, { children: [/* @__PURE__ */ j.jsx("input", {
+		checked: p,
+		className: `formosa-field__input formosa-field__input--checkbox ${t}`.trim(),
+		onChange: m,
+		type: "checkbox",
+		...g,
+		...u
+	}), /* @__PURE__ */ j.jsx(V, {
+		"aria-hidden": "true",
+		className: `formosa-icon--check ${r}`.trim(),
+		height: i,
+		width: a,
+		...n
+	})] });
 }
-var h = Er(), qe = { exports: {} }, Le = { exports: {} }, G = {};
-var xt;
-function Sr() {
-  if (xt) return G;
-  xt = 1;
-  var t = typeof Symbol == "function" && Symbol.for, r = t ? /* @__PURE__ */ Symbol.for("react.element") : 60103, n = t ? /* @__PURE__ */ Symbol.for("react.portal") : 60106, s = t ? /* @__PURE__ */ Symbol.for("react.fragment") : 60107, i = t ? /* @__PURE__ */ Symbol.for("react.strict_mode") : 60108, a = t ? /* @__PURE__ */ Symbol.for("react.profiler") : 60114, c = t ? /* @__PURE__ */ Symbol.for("react.provider") : 60109, u = t ? /* @__PURE__ */ Symbol.for("react.context") : 60110, j = t ? /* @__PURE__ */ Symbol.for("react.async_mode") : 60111, l = t ? /* @__PURE__ */ Symbol.for("react.concurrent_mode") : 60111, f = t ? /* @__PURE__ */ Symbol.for("react.forward_ref") : 60112, b = t ? /* @__PURE__ */ Symbol.for("react.suspense") : 60113, w = t ? /* @__PURE__ */ Symbol.for("react.suspense_list") : 60120, d = t ? /* @__PURE__ */ Symbol.for("react.memo") : 60115, g = t ? /* @__PURE__ */ Symbol.for("react.lazy") : 60116, y = t ? /* @__PURE__ */ Symbol.for("react.block") : 60121, T = t ? /* @__PURE__ */ Symbol.for("react.fundamental") : 60117, P = t ? /* @__PURE__ */ Symbol.for("react.responder") : 60118, _ = t ? /* @__PURE__ */ Symbol.for("react.scope") : 60119;
-  function S(m) {
-    if (typeof m == "object" && m !== null) {
-      var V = m.$$typeof;
-      switch (V) {
-        case r:
-          switch (m = m.type, m) {
-            case j:
-            case l:
-            case s:
-            case a:
-            case i:
-            case b:
-              return m;
-            default:
-              switch (m = m && m.$$typeof, m) {
-                case u:
-                case f:
-                case g:
-                case d:
-                case c:
-                  return m;
-                default:
-                  return V;
-              }
-          }
-        case n:
-          return V;
-      }
-    }
-  }
-  function N(m) {
-    return S(m) === l;
-  }
-  return G.AsyncMode = j, G.ConcurrentMode = l, G.ContextConsumer = u, G.ContextProvider = c, G.Element = r, G.ForwardRef = f, G.Fragment = s, G.Lazy = g, G.Memo = d, G.Portal = n, G.Profiler = a, G.StrictMode = i, G.Suspense = b, G.isAsyncMode = function(m) {
-    return N(m) || S(m) === j;
-  }, G.isConcurrentMode = N, G.isContextConsumer = function(m) {
-    return S(m) === u;
-  }, G.isContextProvider = function(m) {
-    return S(m) === c;
-  }, G.isElement = function(m) {
-    return typeof m == "object" && m !== null && m.$$typeof === r;
-  }, G.isForwardRef = function(m) {
-    return S(m) === f;
-  }, G.isFragment = function(m) {
-    return S(m) === s;
-  }, G.isLazy = function(m) {
-    return S(m) === g;
-  }, G.isMemo = function(m) {
-    return S(m) === d;
-  }, G.isPortal = function(m) {
-    return S(m) === n;
-  }, G.isProfiler = function(m) {
-    return S(m) === a;
-  }, G.isStrictMode = function(m) {
-    return S(m) === i;
-  }, G.isSuspense = function(m) {
-    return S(m) === b;
-  }, G.isValidElementType = function(m) {
-    return typeof m == "string" || typeof m == "function" || m === s || m === l || m === a || m === i || m === b || m === w || typeof m == "object" && m !== null && (m.$$typeof === g || m.$$typeof === d || m.$$typeof === c || m.$$typeof === u || m.$$typeof === f || m.$$typeof === T || m.$$typeof === P || m.$$typeof === _ || m.$$typeof === y);
-  }, G.typeOf = S, G;
+// src/js/Input/CheckboxList.jsx
+function rt({ afterChange: e = null, className: t = "", disabled: n = !1, fieldsetAttributes: r = null, fieldsetClassName: i = "", iconAttributes: a = null, iconClassName: s = "", iconHeight: c = 16, iconWidth: l = 16, inputAttributes: u = null, itemAttributes: d = null, itemClassName: f = "", itemLabelAttributes: p = null, itemLabelClassName: m = "", itemSpanAttributes: g = null, itemSpanClassName: _ = "", labelKey: v = "name", legend: y = "", loadingText: b = "Loading...", name: x = "", options: S = null, readOnly: C = !1, setValue: w = null, showLoading: E = !1, url: D = null, value: O = null, valueKey: k = null, ...A }) {
+	let { formState: M, setValues: N } = h(H), [P, F] = o(S ? G(S, v, k) : []), [I, L] = o(E || !!D), [ee, R] = o(""), z = re.instance();
+	if (T(() => {
+		D && z(D, !1).catch((e) => {
+			Object.hasOwn(e, "errors") && (R(e.errors.map((e) => e.title).join(" ")), L(!1));
+		}).then((e) => {
+			e && (F(G(e, v, k)), L(!1));
+		});
+	}, [D]), T(() => {
+		F(S ? G(S, v, k) : []);
+	}, [S]), T(() => {
+		L(E);
+	}, [E]), I) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-spinner",
+		role: "status",
+		children: b
+	});
+	if (ee) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-field__error",
+		children: ee
+	});
+	let B = [];
+	if (w === null) {
+		if (M === void 0) throw Error("<CheckboxList> component must be inside a <Form> component.");
+		B = W(M.row, x);
+	} else B = O;
+	(B == null || B === "") && (B = []);
+	let te = B.map((e) => typeof e == "object" ? JSON.stringify(e) : e), ne = (t) => {
+		let n = [...B], r = t.target.value;
+		if (t.target.checked) t.target.getAttribute("data-json") === "true" && (r = JSON.parse(r)), n.push(r);
+		else {
+			let e = te.indexOf(r);
+			e > -1 && n.splice(e, 1);
+		}
+		w ? w(n, t) : N(t, x, n, e);
+	};
+	return /* @__PURE__ */ j.jsxs("fieldset", {
+		className: `formosa-radio ${i}`.trim(),
+		...r,
+		children: [/* @__PURE__ */ j.jsx("legend", {
+			className: "formosa-radio__legend",
+			children: y
+		}), P.map((e) => {
+			let r = e.value, i = !1;
+			typeof r == "object" && (i = !0, r = JSON.stringify(r));
+			let o = te.includes(r), h = {};
+			typeof d == "function" ? h = d(e) : d && typeof d == "object" && (h = d);
+			let v = {};
+			typeof p == "function" ? v = p(e) : p && typeof p == "object" && (v = p);
+			let y = {};
+			typeof u == "function" ? y = u(e) : u && typeof u == "object" && (y = u), i && (y["data-json"] = !0), x && (y.name = `${x}[]`);
+			let b = {};
+			typeof a == "function" ? b = a(e) : a && typeof a == "object" && (b = a);
+			let S = {};
+			return typeof g == "function" ? S = g(e) : g && typeof g == "object" && (S = g), /* @__PURE__ */ j.jsx("div", {
+				className: `formosa-radio__item ${f}`.trim(),
+				...h,
+				children: /* @__PURE__ */ j.jsxs("label", {
+					className: `formosa-radio__label${o ? " formosa-radio__label--checked" : ""} ${m}`.trim(),
+					...v,
+					children: [
+						/* @__PURE__ */ j.jsx("input", {
+							"aria-label": e.label,
+							checked: o,
+							className: `formosa-field__input formosa-field__input--checkbox ${t}`.trim(),
+							disabled: n,
+							onChange: ne,
+							readOnly: C,
+							value: r,
+							...y,
+							...A,
+							type: "checkbox"
+						}),
+						/* @__PURE__ */ j.jsx(V, {
+							"aria-hidden": "true",
+							className: `formosa-icon--check ${s}`.trim(),
+							height: c,
+							width: l,
+							...b
+						}),
+						/* @__PURE__ */ j.jsx("span", {
+							"aria-hidden": "true",
+							className: `formosa-radio__span ${_}`.trim(),
+							...S,
+							children: e.label
+						})
+					]
+				})
+			}, r);
+		})]
+	});
 }
-var X = {};
-var _t;
-function Cr() {
-  return _t || (_t = 1, process.env.NODE_ENV !== "production" && (function() {
-    var t = typeof Symbol == "function" && Symbol.for, r = t ? /* @__PURE__ */ Symbol.for("react.element") : 60103, n = t ? /* @__PURE__ */ Symbol.for("react.portal") : 60106, s = t ? /* @__PURE__ */ Symbol.for("react.fragment") : 60107, i = t ? /* @__PURE__ */ Symbol.for("react.strict_mode") : 60108, a = t ? /* @__PURE__ */ Symbol.for("react.profiler") : 60114, c = t ? /* @__PURE__ */ Symbol.for("react.provider") : 60109, u = t ? /* @__PURE__ */ Symbol.for("react.context") : 60110, j = t ? /* @__PURE__ */ Symbol.for("react.async_mode") : 60111, l = t ? /* @__PURE__ */ Symbol.for("react.concurrent_mode") : 60111, f = t ? /* @__PURE__ */ Symbol.for("react.forward_ref") : 60112, b = t ? /* @__PURE__ */ Symbol.for("react.suspense") : 60113, w = t ? /* @__PURE__ */ Symbol.for("react.suspense_list") : 60120, d = t ? /* @__PURE__ */ Symbol.for("react.memo") : 60115, g = t ? /* @__PURE__ */ Symbol.for("react.lazy") : 60116, y = t ? /* @__PURE__ */ Symbol.for("react.block") : 60121, T = t ? /* @__PURE__ */ Symbol.for("react.fundamental") : 60117, P = t ? /* @__PURE__ */ Symbol.for("react.responder") : 60118, _ = t ? /* @__PURE__ */ Symbol.for("react.scope") : 60119;
-    function S(E) {
-      return typeof E == "string" || typeof E == "function" || // Note: its typeof might be other than 'symbol' or 'number' if it's a polyfill.
-      E === s || E === l || E === a || E === i || E === b || E === w || typeof E == "object" && E !== null && (E.$$typeof === g || E.$$typeof === d || E.$$typeof === c || E.$$typeof === u || E.$$typeof === f || E.$$typeof === T || E.$$typeof === P || E.$$typeof === _ || E.$$typeof === y);
-    }
-    function N(E) {
-      if (typeof E == "object" && E !== null) {
-        var se = E.$$typeof;
-        switch (se) {
-          case r:
-            var ge = E.type;
-            switch (ge) {
-              case j:
-              case l:
-              case s:
-              case a:
-              case i:
-              case b:
-                return ge;
-              default:
-                var Ae = ge && ge.$$typeof;
-                switch (Ae) {
-                  case u:
-                  case f:
-                  case g:
-                  case d:
-                  case c:
-                    return Ae;
-                  default:
-                    return se;
-                }
-            }
-          case n:
-            return se;
-        }
-      }
-    }
-    var m = j, V = l, H = u, U = c, Q = r, ee = f, Z = s, z = g, K = d, J = n, q = a, D = i, Y = b, A = !1;
-    function $(E) {
-      return A || (A = !0, console.warn("The ReactIs.isAsyncMode() alias has been deprecated, and will be removed in React 17+. Update your code to use ReactIs.isConcurrentMode() instead. It has the exact same API.")), p(E) || N(E) === j;
-    }
-    function p(E) {
-      return N(E) === l;
-    }
-    function o(E) {
-      return N(E) === u;
-    }
-    function O(E) {
-      return N(E) === c;
-    }
-    function C(E) {
-      return typeof E == "object" && E !== null && E.$$typeof === r;
-    }
-    function v(E) {
-      return N(E) === f;
-    }
-    function k(E) {
-      return N(E) === s;
-    }
-    function F(E) {
-      return N(E) === g;
-    }
-    function R(E) {
-      return N(E) === d;
-    }
-    function x(E) {
-      return N(E) === n;
-    }
-    function I(E) {
-      return N(E) === a;
-    }
-    function L(E) {
-      return N(E) === i;
-    }
-    function B(E) {
-      return N(E) === b;
-    }
-    X.AsyncMode = m, X.ConcurrentMode = V, X.ContextConsumer = H, X.ContextProvider = U, X.Element = Q, X.ForwardRef = ee, X.Fragment = Z, X.Lazy = z, X.Memo = K, X.Portal = J, X.Profiler = q, X.StrictMode = D, X.Suspense = Y, X.isAsyncMode = $, X.isConcurrentMode = p, X.isContextConsumer = o, X.isContextProvider = O, X.isElement = C, X.isForwardRef = v, X.isFragment = k, X.isLazy = F, X.isMemo = R, X.isPortal = x, X.isProfiler = I, X.isStrictMode = L, X.isSuspense = B, X.isValidElementType = S, X.typeOf = N;
-  })()), X;
+// src/js/Input/File.jsx
+function it({ afterChange: e = null, buttonAttributes: t = null, buttonClassName: n = "", className: r = "", disabled: i = !1, emptyText: s = "No file selected.", id: c = "", imageAttributes: l = null, imageClassName: u = "", imageHeight: d = 100, imagePrefix: f = "", imagePreview: p = !1, inputWrapperAttributes: m = null, inputWrapperClassName: g = "", linkAttributes: _ = null, linkClassName: v = "", linkImage: y = !1, multiple: b = !1, name: x = "", readOnly: S = !1, removeText: C = "Remove", required: w = !1, setValue: E = null, value: D = null, wrapperAttributes: O = null, wrapperClassName: k = "", ...A }) {
+	let { formState: M, setValues: N } = h(H), P = a(null), F = "";
+	if (E === null) {
+		if (M === void 0) throw Error("<File> component must be inside a <Form> component.");
+		F = W(M.row, x);
+	} else F = D;
+	F ??= "";
+	let I = b ? F.length > 0 : !!F, L = (e) => {
+		if (e instanceof FileList) {
+			let t = e.length, n = [], r = 0;
+			for (; r < t; r += 1) n.push(e.item(r).name);
+			return n.join(", ");
+		}
+		return Array.isArray(e) ? e.join(", ") : typeof e == "object" ? e.name : e;
+	}, ee = (e) => {
+		let t = [];
+		if (e instanceof FileList) {
+			let n = e.length, r = 0;
+			for (; r < n; r += 1) t.push(URL.createObjectURL(e.item(r)));
+		} else if (Array.isArray(e)) return e.map((e) => `${f}${e}`);
+		else typeof e == "object" ? t.push(URL.createObjectURL(e)) : typeof e == "string" && t.push(`${f}${e}`);
+		return t;
+	}, [R, z] = o(L(F)), [B, te] = o(ee(F));
+	T(() => {
+		z(L(F)), te(ee(F));
+	}, [F]);
+	let ne = (t) => {
+		let n = b ? t.target.files : t.target.files.item(0);
+		z(L(n)), p && te(ee(n)), E ? E(n, t) : N(t, x, n, e, n);
+	}, re = (t) => {
+		z(""), E ? E("", t) : N(t, x, "", e, ""), P.current.focus();
+	}, V = g;
+	I && !i && !S && (V += " formosa-prefix");
+	let ie = {};
+	(c || x) && (ie.id = c || x);
+	let ae = {};
+	x && (ae.name = x);
+	let U = {};
+	return (c || x) && (U.id = `${c || x}-remove`), /* @__PURE__ */ j.jsxs(j.Fragment, { children: [I && p ? B.map((e) => {
+		let t = /* @__PURE__ */ j.jsx("img", {
+			alt: "",
+			className: `formosa-file-image ${u}`.trim(),
+			height: d,
+			src: e,
+			...l
+		}, e);
+		return y ? /* @__PURE__ */ j.jsx("a", {
+			className: `formosa-file-link ${v}`.trim(),
+			href: e,
+			..._,
+			children: t
+		}, e) : t;
+	}) : null, /* @__PURE__ */ j.jsxs("div", {
+		className: `formosa-file-wrapper ${k}`.trim(),
+		...O,
+		children: [/* @__PURE__ */ j.jsxs("div", {
+			className: `formosa-file-input-wrapper ${V}`.trim(),
+			...m,
+			children: [/* @__PURE__ */ j.jsx("div", {
+				className: `formosa-file-name${R ? "" : " formosa-file-name--empty"}`,
+				id: `${c || x}-name`,
+				children: R || s
+			}), !S && /* @__PURE__ */ j.jsxs(j.Fragment, { children: [/* @__PURE__ */ j.jsx("input", {
+				className: `formosa-field__input formosa-field__input--file ${r}`.trim(),
+				disabled: i,
+				multiple: b,
+				onChange: ne,
+				ref: P,
+				type: "file",
+				...ie,
+				...A
+			}), /* @__PURE__ */ j.jsx("input", {
+				disabled: i,
+				required: w,
+				type: "hidden",
+				value: F,
+				...ae
+			})] })]
+		}), I && !i && !S ? /* @__PURE__ */ j.jsx("button", {
+			className: `formosa-button formosa-button--remove-file formosa-postfix ${n}`.trim(),
+			onClick: re,
+			type: "button",
+			...U,
+			...t,
+			children: C
+		}) : null]
+	})] });
 }
-var Et;
-function Yt() {
-  return Et || (Et = 1, process.env.NODE_ENV === "production" ? Le.exports = Sr() : Le.exports = Cr()), Le.exports;
+// src/js/ConditionalWrapper.jsx
+function q({ children: e, condition: t = !1, ...n }) {
+	return t ? /* @__PURE__ */ j.jsx("div", {
+		...n,
+		children: e
+	}) : e;
 }
-var Ge, St;
-function Pr() {
-  if (St) return Ge;
-  St = 1;
-  var t = Object.getOwnPropertySymbols, r = Object.prototype.hasOwnProperty, n = Object.prototype.propertyIsEnumerable;
-  function s(a) {
-    if (a == null)
-      throw new TypeError("Object.assign cannot be called with null or undefined");
-    return Object(a);
-  }
-  function i() {
-    try {
-      if (!Object.assign)
-        return !1;
-      var a = new String("abc");
-      if (a[5] = "de", Object.getOwnPropertyNames(a)[0] === "5")
-        return !1;
-      for (var c = {}, u = 0; u < 10; u++)
-        c["_" + String.fromCharCode(u)] = u;
-      var j = Object.getOwnPropertyNames(c).map(function(f) {
-        return c[f];
-      });
-      if (j.join("") !== "0123456789")
-        return !1;
-      var l = {};
-      return "abcdefghijklmnopqrst".split("").forEach(function(f) {
-        l[f] = f;
-      }), Object.keys(Object.assign({}, l)).join("") === "abcdefghijklmnopqrst";
-    } catch {
-      return !1;
-    }
-  }
-  return Ge = i() ? Object.assign : function(a, c) {
-    for (var u, j = s(a), l, f = 1; f < arguments.length; f++) {
-      u = Object(arguments[f]);
-      for (var b in u)
-        r.call(u, b) && (j[b] = u[b]);
-      if (t) {
-        l = t(u);
-        for (var w = 0; w < l.length; w++)
-          n.call(u, l[w]) && (j[l[w]] = u[l[w]]);
-      }
-    }
-    return j;
-  }, Ge;
+// src/js/Input.jsx
+function J({ afterChange: e = null, className: t = "", id: n = null, name: r = "", setValue: i = null, suffix: a = "", type: o = "text", value: s = null, ...c }) {
+	let { formState: l, setValues: u } = h(H), d = "";
+	if (i === null) {
+		if (l === void 0) throw Error("<Input> component must be inside a <Form> component.");
+		o !== "file" && (d = W(l.row, r), d ??= "");
+	} else d = s;
+	let f = (t) => {
+		let n = t.target.value;
+		i ? i(n, t) : u(t, r, n, e);
+	}, p = {};
+	return (n || r) && (p.id = n || r), r && (p.name = r), /* @__PURE__ */ j.jsxs(q, {
+		className: "formosa-suffix-container",
+		condition: a,
+		children: [/* @__PURE__ */ j.jsx("input", {
+			className: `formosa-field__input ${t}`.trim(),
+			onChange: f,
+			type: o,
+			value: d,
+			...p,
+			...c
+		}), a ? /* @__PURE__ */ j.jsx("span", {
+			className: "formosa-suffix",
+			children: a
+		}) : null]
+	});
 }
-var Xe, Ct;
-function ft() {
-  if (Ct) return Xe;
-  Ct = 1;
-  var t = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED";
-  return Xe = t, Xe;
+// src/js/Input/Password.jsx
+function at({ buttonAttributes: e = null, buttonClassName: t = "", className: n = "", hideAria: r = "Hide Password", hideText: i = "Hide", showAria: a = "Show Password", showText: s = "Show", wrapperAttributes: c = null, wrapperClassName: l = "", ...u }) {
+	let [d, f] = o("password"), p = () => {
+		f(d === "password" ? "text" : "password");
+	};
+	return /* @__PURE__ */ j.jsxs("div", {
+		className: `formosa-password-wrapper ${l}`.trim(),
+		...c,
+		children: [/* @__PURE__ */ j.jsx(J, {
+			className: `formosa-field__input--password formosa-prefix ${n}`.trim(),
+			spellCheck: "false",
+			...u,
+			type: d
+		}), /* @__PURE__ */ j.jsx("button", {
+			"aria-controls": u.id || u.name,
+			"aria-label": d === "password" ? a : r,
+			className: `formosa-button formosa-button--toggle-password formosa-postfix ${t}`.trim(),
+			onClick: p,
+			type: "button",
+			...e,
+			children: d === "password" ? s : i
+		})]
+	});
 }
-var Ze, Pt;
-function zt() {
-  return Pt || (Pt = 1, Ze = Function.call.bind(Object.prototype.hasOwnProperty)), Ze;
+// src/js/Input/Radio.jsx
+function ot({ afterChange: e = null, className: t = "", fieldsetAttributes: n = null, fieldsetClassName: r = "", inputAttributes: i = null, itemAttributes: a = null, itemClassName: s = "", itemLabelAttributes: c = null, itemLabelClassName: l = "", itemSpanAttributes: u = null, itemSpanClassName: d = "", labelKey: f = "name", legend: p = "", loadingText: m = "Loading...", name: g = "", options: _ = null, required: v = !1, setValue: y = null, showLoading: b = !1, url: x = null, value: S = null, valueKey: C = null, ...w }) {
+	let { formState: E, setValues: D } = h(H), [O, k] = o(_ ? G(_, f, C) : []), [A, M] = o(b || !!x), [N, P] = o(""), F = re.instance();
+	if (T(() => {
+		x && F(x, !1).catch((e) => {
+			Object.hasOwn(e, "errors") && (P(e.errors.map((e) => e.title).join(" ")), M(!1));
+		}).then((e) => {
+			e && (k(G(e, f, C)), M(!1));
+		});
+	}, [x]), T(() => {
+		k(_ ? G(_, f, C) : []);
+	}, [_]), T(() => {
+		M(b);
+	}, [b]), A) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-spinner",
+		role: "status",
+		children: m
+	});
+	if (N) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-field__error",
+		children: N
+	});
+	let I;
+	if (y === null) {
+		if (E === void 0) throw Error("<Radio> component must be inside a <Form> component.");
+		I = W(E.row, g);
+	} else I = S;
+	typeof (I ??= "") == "object" && (I = JSON.stringify(I));
+	let L = (t) => {
+		let n = t.target.value;
+		t.target.getAttribute("data-json") === "true" && (n = JSON.parse(n)), y ? y(n, t) : D(t, g, n, e);
+	};
+	return /* @__PURE__ */ j.jsxs("fieldset", {
+		className: `formosa-radio ${r}`.trim(),
+		...n,
+		children: [/* @__PURE__ */ j.jsx("legend", {
+			className: "formosa-radio__legend",
+			children: p
+		}), O.map((e) => {
+			let n = e.value, r = !1;
+			typeof n == "object" && (r = !0, n = JSON.stringify(n));
+			let o = I === n, f = {};
+			typeof a == "function" ? f = a(e) : a && typeof a == "object" && (f = a);
+			let p = {};
+			typeof c == "function" ? p = c(e) : c && typeof c == "object" && (p = c);
+			let m = {};
+			typeof i == "function" ? m = i(e) : i && typeof i == "object" && (m = i), r && (m["data-json"] = !0), g && (m.name = g);
+			let h = {};
+			return typeof u == "function" ? h = u(e) : u && typeof u == "object" && (h = u), /* @__PURE__ */ j.jsx("div", {
+				className: `formosa-radio__item ${s}`.trim(),
+				...f,
+				children: /* @__PURE__ */ j.jsxs("label", {
+					className: `formosa-radio__label${o ? " formosa-radio__label--checked" : ""} ${l}`.trim(),
+					...p,
+					children: [/* @__PURE__ */ j.jsx("input", {
+						"aria-label": e.label,
+						checked: o,
+						className: `formosa-field__input formosa-radio__input ${t}`.trim(),
+						onChange: L,
+						required: v,
+						type: "radio",
+						value: n,
+						...m,
+						...w
+					}), /* @__PURE__ */ j.jsx("span", {
+						"aria-hidden": "true",
+						className: `formosa-radio__span ${d}`.trim(),
+						...h,
+						children: e.label
+					})]
+				})
+			}, n);
+		})]
+	});
 }
-var Qe, Rt;
-function Rr() {
-  if (Rt) return Qe;
-  Rt = 1;
-  var t = function() {
-  };
-  if (process.env.NODE_ENV !== "production") {
-    var r = /* @__PURE__ */ ft(), n = {}, s = /* @__PURE__ */ zt();
-    t = function(a) {
-      var c = "Warning: " + a;
-      typeof console < "u" && console.error(c);
-      try {
-        throw new Error(c);
-      } catch {
-      }
-    };
-  }
-  function i(a, c, u, j, l) {
-    if (process.env.NODE_ENV !== "production") {
-      for (var f in a)
-        if (s(a, f)) {
-          var b;
-          try {
-            if (typeof a[f] != "function") {
-              var w = Error(
-                (j || "React class") + ": " + u + " type `" + f + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof a[f] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`."
-              );
-              throw w.name = "Invariant Violation", w;
-            }
-            b = a[f](c, f, j, u, null, r);
-          } catch (g) {
-            b = g;
-          }
-          if (b && !(b instanceof Error) && t(
-            (j || "React class") + ": type specification of " + u + " `" + f + "` is invalid; the type checker function must return `null` or an `Error` but returned a " + typeof b + ". You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument)."
-          ), b instanceof Error && !(b.message in n)) {
-            n[b.message] = !0;
-            var d = l ? l() : "";
-            t(
-              "Failed " + u + " type: " + b.message + (d ?? "")
-            );
-          }
-        }
-    }
-  }
-  return i.resetWarningCache = function() {
-    process.env.NODE_ENV !== "production" && (n = {});
-  }, Qe = i, Qe;
+K.propTypes = {
+	afterAdd: A.default.func,
+	afterChange: A.default.func,
+	clearButtonAttributes: A.default.object,
+	clearButtonClassName: A.default.string,
+	clearIconAttributes: A.default.object,
+	clearIconHeight: A.default.number,
+	clearIconWidth: A.default.number,
+	clearText: A.default.string,
+	clearable: A.default.bool,
+	disabled: A.default.bool,
+	id: A.default.string,
+	inputAttributes: A.default.object,
+	inputClassName: A.default.string,
+	labelFn: A.default.func,
+	labelKey: A.default.oneOfType([A.default.func, A.default.string]),
+	loadingText: A.default.string,
+	max: A.default.number,
+	name: A.default.string,
+	optionButtonAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	optionButtonClassName: A.default.string,
+	optionLabelFn: A.default.func,
+	optionListAttributes: A.default.object,
+	optionListClassName: A.default.string,
+	optionListItemAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	optionListItemClassName: A.default.string,
+	options: A.default.oneOfType([A.default.array, A.default.object]),
+	placeholder: A.default.string,
+	readOnly: A.default.bool,
+	removeButtonAttributes: A.default.object,
+	removeButtonClassName: A.default.string,
+	removeIconAttributes: A.default.object,
+	removeIconHeight: A.default.number,
+	removeIconWidth: A.default.number,
+	removeText: A.default.string,
+	setValue: A.default.func,
+	showLoading: A.default.bool,
+	url: A.default.string,
+	value: A.default.oneOfType([
+		A.default.arrayOf(A.default.number),
+		A.default.arrayOf(A.default.object),
+		A.default.arrayOf(A.default.string),
+		A.default.number,
+		A.default.object,
+		A.default.string
+	]),
+	valueKey: A.default.oneOfType([A.default.func, A.default.string]),
+	valueListItemAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
+}, nt.propTypes = {
+	afterChange: A.default.func,
+	className: A.default.string,
+	iconAttributes: A.default.object,
+	iconClassName: A.default.string,
+	iconHeight: A.default.number,
+	iconWidth: A.default.number,
+	id: A.default.string,
+	name: A.default.string,
+	setValue: A.default.func,
+	value: A.default.bool
+}, rt.propTypes = {
+	afterChange: A.default.func,
+	className: A.default.string,
+	disabled: A.default.bool,
+	fieldsetAttributes: A.default.object,
+	fieldsetClassName: A.default.string,
+	iconAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	iconClassName: A.default.string,
+	iconHeight: A.default.number,
+	iconWidth: A.default.number,
+	inputAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemClassName: A.default.string,
+	itemLabelAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemLabelClassName: A.default.string,
+	itemSpanAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemSpanClassName: A.default.string,
+	labelKey: A.default.oneOfType([A.default.func, A.default.string]),
+	legend: A.default.string,
+	loadingText: A.default.string,
+	name: A.default.string,
+	options: A.default.oneOfType([A.default.array, A.default.object]),
+	readOnly: A.default.bool,
+	setValue: A.default.func,
+	showLoading: A.default.bool,
+	url: A.default.string,
+	value: A.default.oneOfType([
+		A.default.arrayOf(A.default.number),
+		A.default.arrayOf(A.default.object),
+		A.default.arrayOf(A.default.string)
+	]),
+	valueKey: A.default.oneOfType([A.default.func, A.default.string])
+}, it.propTypes = {
+	afterChange: A.default.func,
+	buttonAttributes: A.default.object,
+	buttonClassName: A.default.string,
+	className: A.default.string,
+	disabled: A.default.bool,
+	emptyText: A.default.string,
+	id: A.default.string,
+	imageAttributes: A.default.object,
+	imageClassName: A.default.string,
+	imageHeight: A.default.number,
+	imagePrefix: A.default.string,
+	imagePreview: A.default.bool,
+	inputWrapperAttributes: A.default.object,
+	inputWrapperClassName: A.default.string,
+	linkAttributes: A.default.object,
+	linkClassName: A.default.string,
+	linkImage: A.default.bool,
+	multiple: A.default.bool,
+	name: A.default.string,
+	readOnly: A.default.bool,
+	removeText: A.default.string,
+	required: A.default.bool,
+	setValue: A.default.func,
+	value: A.default.oneOfType([
+		A.default.array,
+		A.default.object,
+		A.default.string
+	]),
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
+}, q.propTypes = {
+	children: A.default.node.isRequired,
+	condition: A.default.any
+}, J.propTypes = {
+	afterChange: A.default.func,
+	className: A.default.string,
+	id: A.default.string,
+	name: A.default.string,
+	setValue: A.default.func,
+	suffix: A.default.string,
+	type: A.default.string,
+	value: A.default.oneOfType([A.default.number, A.default.string])
+}, at.propTypes = {
+	buttonAttributes: A.default.object,
+	buttonClassName: A.default.string,
+	className: A.default.string,
+	hideAria: A.default.string,
+	hideText: A.default.string,
+	showAria: A.default.string,
+	showText: A.default.string,
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
+}, ot.propTypes = {
+	afterChange: A.default.func,
+	className: A.default.string,
+	fieldsetAttributes: A.default.object,
+	fieldsetClassName: A.default.string,
+	inputAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemClassName: A.default.string,
+	itemLabelAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemLabelClassName: A.default.string,
+	itemSpanAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	itemSpanClassName: A.default.string,
+	label: A.default.string,
+	labelKey: A.default.oneOfType([A.default.func, A.default.string]),
+	legend: A.default.string,
+	loadingText: A.default.string,
+	name: A.default.string,
+	options: A.default.oneOfType([A.default.array, A.default.object]),
+	required: A.default.bool,
+	setValue: A.default.func,
+	showLoading: A.default.bool,
+	url: A.default.string,
+	value: A.default.oneOfType([
+		A.default.number,
+		A.default.object,
+		A.default.string
+	]),
+	valueKey: A.default.oneOfType([A.default.func, A.default.string])
+};
+// src/svg/search.svg?react
+var st = (e) => /* @__PURE__ */ j.jsx("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 8 8",
+	...e,
+	children: /* @__PURE__ */ j.jsx("path", { d: "M3.5 0C1.57 0 0 1.57 0 3.5S1.57 7 3.5 7c.59 0 1.17-.14 1.66-.41a1 1 0 00.13.13l1 1a1.02 1.02 0 101.44-1.44l-1-1a1 1 0 00-.16-.13c.27-.49.44-1.06.44-1.66 0-1.93-1.57-3.5-3.5-3.5zm0 1C4.89 1 6 2.11 6 3.5c0 .66-.24 1.27-.66 1.72l-.03.03a1 1 0 00-.13.13c-.44.4-1.04.63-1.69.63-1.39 0-2.5-1.11-2.5-2.5s1.11-2.5 2.5-2.5z" })
+});
+// src/js/Input/Search.jsx
+function ct({ className: e = "", iconAttributes: t = null, iconClassName: n = "", iconHeight: r = 16, iconWidth: i = 16, wrapperAttributes: a = null, wrapperClassName: o = "", ...s }) {
+	return /* @__PURE__ */ j.jsxs("div", {
+		className: `formosa-search-wrapper ${o}`.trim(),
+		...a,
+		children: [/* @__PURE__ */ j.jsx(J, {
+			className: `formosa-field__input--search ${e}`.trim(),
+			...s
+		}), /* @__PURE__ */ j.jsx(st, {
+			"aria-hidden": "true",
+			className: `formosa-icon--search ${n}`.trim(),
+			height: r,
+			width: i,
+			...t
+		})]
+	});
 }
-var Ke, Nt;
-function Nr() {
-  if (Nt) return Ke;
-  Nt = 1;
-  var t = Yt(), r = Pr(), n = /* @__PURE__ */ ft(), s = /* @__PURE__ */ zt(), i = /* @__PURE__ */ Rr(), a = function() {
-  };
-  process.env.NODE_ENV !== "production" && (a = function(u) {
-    var j = "Warning: " + u;
-    typeof console < "u" && console.error(j);
-    try {
-      throw new Error(j);
-    } catch {
-    }
-  });
-  function c() {
-    return null;
-  }
-  return Ke = function(u, j) {
-    var l = typeof Symbol == "function" && Symbol.iterator, f = "@@iterator";
-    function b(p) {
-      var o = p && (l && p[l] || p[f]);
-      if (typeof o == "function")
-        return o;
-    }
-    var w = "<<anonymous>>", d = {
-      array: P("array"),
-      bigint: P("bigint"),
-      bool: P("boolean"),
-      func: P("function"),
-      number: P("number"),
-      object: P("object"),
-      string: P("string"),
-      symbol: P("symbol"),
-      any: _(),
-      arrayOf: S,
-      element: N(),
-      elementType: m(),
-      instanceOf: V,
-      node: ee(),
-      objectOf: U,
-      oneOf: H,
-      oneOfType: Q,
-      shape: z,
-      exact: K
-    };
-    function g(p, o) {
-      return p === o ? p !== 0 || 1 / p === 1 / o : p !== p && o !== o;
-    }
-    function y(p, o) {
-      this.message = p, this.data = o && typeof o == "object" ? o : {}, this.stack = "";
-    }
-    y.prototype = Error.prototype;
-    function T(p) {
-      if (process.env.NODE_ENV !== "production")
-        var o = {}, O = 0;
-      function C(k, F, R, x, I, L, B) {
-        if (x = x || w, L = L || R, B !== n) {
-          if (j) {
-            var E = new Error(
-              "Calling PropTypes validators directly is not supported by the `prop-types` package. Use `PropTypes.checkPropTypes()` to call them. Read more at http://fb.me/use-check-prop-types"
-            );
-            throw E.name = "Invariant Violation", E;
-          } else if (process.env.NODE_ENV !== "production" && typeof console < "u") {
-            var se = x + ":" + R;
-            !o[se] && // Avoid spamming the console because they are often not actionable except for lib authors
-            O < 3 && (a(
-              "You are manually calling a React.PropTypes validation function for the `" + L + "` prop on `" + x + "`. This is deprecated and will throw in the standalone `prop-types` package. You may be seeing this warning due to a third-party PropTypes library. See https://fb.me/react-warning-dont-call-proptypes for details."
-            ), o[se] = !0, O++);
-          }
-        }
-        return F[R] == null ? k ? F[R] === null ? new y("The " + I + " `" + L + "` is marked as required " + ("in `" + x + "`, but its value is `null`.")) : new y("The " + I + " `" + L + "` is marked as required in " + ("`" + x + "`, but its value is `undefined`.")) : null : p(F, R, x, I, L);
-      }
-      var v = C.bind(null, !1);
-      return v.isRequired = C.bind(null, !0), v;
-    }
-    function P(p) {
-      function o(O, C, v, k, F, R) {
-        var x = O[C], I = D(x);
-        if (I !== p) {
-          var L = Y(x);
-          return new y(
-            "Invalid " + k + " `" + F + "` of type " + ("`" + L + "` supplied to `" + v + "`, expected ") + ("`" + p + "`."),
-            { expectedType: p }
-          );
-        }
-        return null;
-      }
-      return T(o);
-    }
-    function _() {
-      return T(c);
-    }
-    function S(p) {
-      function o(O, C, v, k, F) {
-        if (typeof p != "function")
-          return new y("Property `" + F + "` of component `" + v + "` has invalid PropType notation inside arrayOf.");
-        var R = O[C];
-        if (!Array.isArray(R)) {
-          var x = D(R);
-          return new y("Invalid " + k + " `" + F + "` of type " + ("`" + x + "` supplied to `" + v + "`, expected an array."));
-        }
-        for (var I = 0; I < R.length; I++) {
-          var L = p(R, I, v, k, F + "[" + I + "]", n);
-          if (L instanceof Error)
-            return L;
-        }
-        return null;
-      }
-      return T(o);
-    }
-    function N() {
-      function p(o, O, C, v, k) {
-        var F = o[O];
-        if (!u(F)) {
-          var R = D(F);
-          return new y("Invalid " + v + " `" + k + "` of type " + ("`" + R + "` supplied to `" + C + "`, expected a single ReactElement."));
-        }
-        return null;
-      }
-      return T(p);
-    }
-    function m() {
-      function p(o, O, C, v, k) {
-        var F = o[O];
-        if (!t.isValidElementType(F)) {
-          var R = D(F);
-          return new y("Invalid " + v + " `" + k + "` of type " + ("`" + R + "` supplied to `" + C + "`, expected a single ReactElement type."));
-        }
-        return null;
-      }
-      return T(p);
-    }
-    function V(p) {
-      function o(O, C, v, k, F) {
-        if (!(O[C] instanceof p)) {
-          var R = p.name || w, x = $(O[C]);
-          return new y("Invalid " + k + " `" + F + "` of type " + ("`" + x + "` supplied to `" + v + "`, expected ") + ("instance of `" + R + "`."));
-        }
-        return null;
-      }
-      return T(o);
-    }
-    function H(p) {
-      if (!Array.isArray(p))
-        return process.env.NODE_ENV !== "production" && (arguments.length > 1 ? a(
-          "Invalid arguments supplied to oneOf, expected an array, got " + arguments.length + " arguments. A common mistake is to write oneOf(x, y, z) instead of oneOf([x, y, z])."
-        ) : a("Invalid argument supplied to oneOf, expected an array.")), c;
-      function o(O, C, v, k, F) {
-        for (var R = O[C], x = 0; x < p.length; x++)
-          if (g(R, p[x]))
-            return null;
-        var I = JSON.stringify(p, function(B, E) {
-          var se = Y(E);
-          return se === "symbol" ? String(E) : E;
-        });
-        return new y("Invalid " + k + " `" + F + "` of value `" + String(R) + "` " + ("supplied to `" + v + "`, expected one of " + I + "."));
-      }
-      return T(o);
-    }
-    function U(p) {
-      function o(O, C, v, k, F) {
-        if (typeof p != "function")
-          return new y("Property `" + F + "` of component `" + v + "` has invalid PropType notation inside objectOf.");
-        var R = O[C], x = D(R);
-        if (x !== "object")
-          return new y("Invalid " + k + " `" + F + "` of type " + ("`" + x + "` supplied to `" + v + "`, expected an object."));
-        for (var I in R)
-          if (s(R, I)) {
-            var L = p(R, I, v, k, F + "." + I, n);
-            if (L instanceof Error)
-              return L;
-          }
-        return null;
-      }
-      return T(o);
-    }
-    function Q(p) {
-      if (!Array.isArray(p))
-        return process.env.NODE_ENV !== "production" && a("Invalid argument supplied to oneOfType, expected an instance of array."), c;
-      for (var o = 0; o < p.length; o++) {
-        var O = p[o];
-        if (typeof O != "function")
-          return a(
-            "Invalid argument supplied to oneOfType. Expected an array of check functions, but received " + A(O) + " at index " + o + "."
-          ), c;
-      }
-      function C(v, k, F, R, x) {
-        for (var I = [], L = 0; L < p.length; L++) {
-          var B = p[L], E = B(v, k, F, R, x, n);
-          if (E == null)
-            return null;
-          E.data && s(E.data, "expectedType") && I.push(E.data.expectedType);
-        }
-        var se = I.length > 0 ? ", expected one of type [" + I.join(", ") + "]" : "";
-        return new y("Invalid " + R + " `" + x + "` supplied to " + ("`" + F + "`" + se + "."));
-      }
-      return T(C);
-    }
-    function ee() {
-      function p(o, O, C, v, k) {
-        return J(o[O]) ? null : new y("Invalid " + v + " `" + k + "` supplied to " + ("`" + C + "`, expected a ReactNode."));
-      }
-      return T(p);
-    }
-    function Z(p, o, O, C, v) {
-      return new y(
-        (p || "React class") + ": " + o + " type `" + O + "." + C + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + v + "`."
-      );
-    }
-    function z(p) {
-      function o(O, C, v, k, F) {
-        var R = O[C], x = D(R);
-        if (x !== "object")
-          return new y("Invalid " + k + " `" + F + "` of type `" + x + "` " + ("supplied to `" + v + "`, expected `object`."));
-        for (var I in p) {
-          var L = p[I];
-          if (typeof L != "function")
-            return Z(v, k, F, I, Y(L));
-          var B = L(R, I, v, k, F + "." + I, n);
-          if (B)
-            return B;
-        }
-        return null;
-      }
-      return T(o);
-    }
-    function K(p) {
-      function o(O, C, v, k, F) {
-        var R = O[C], x = D(R);
-        if (x !== "object")
-          return new y("Invalid " + k + " `" + F + "` of type `" + x + "` " + ("supplied to `" + v + "`, expected `object`."));
-        var I = r({}, O[C], p);
-        for (var L in I) {
-          var B = p[L];
-          if (s(p, L) && typeof B != "function")
-            return Z(v, k, F, L, Y(B));
-          if (!B)
-            return new y(
-              "Invalid " + k + " `" + F + "` key `" + L + "` supplied to `" + v + "`.\nBad object: " + JSON.stringify(O[C], null, "  ") + `
-Valid keys: ` + JSON.stringify(Object.keys(p), null, "  ")
-            );
-          var E = B(R, L, v, k, F + "." + L, n);
-          if (E)
-            return E;
-        }
-        return null;
-      }
-      return T(o);
-    }
-    function J(p) {
-      switch (typeof p) {
-        case "number":
-        case "string":
-        case "undefined":
-          return !0;
-        case "boolean":
-          return !p;
-        case "object":
-          if (Array.isArray(p))
-            return p.every(J);
-          if (p === null || u(p))
-            return !0;
-          var o = b(p);
-          if (o) {
-            var O = o.call(p), C;
-            if (o !== p.entries) {
-              for (; !(C = O.next()).done; )
-                if (!J(C.value))
-                  return !1;
-            } else
-              for (; !(C = O.next()).done; ) {
-                var v = C.value;
-                if (v && !J(v[1]))
-                  return !1;
-              }
-          } else
-            return !1;
-          return !0;
-        default:
-          return !1;
-      }
-    }
-    function q(p, o) {
-      return p === "symbol" ? !0 : o ? o["@@toStringTag"] === "Symbol" || typeof Symbol == "function" && o instanceof Symbol : !1;
-    }
-    function D(p) {
-      var o = typeof p;
-      return Array.isArray(p) ? "array" : p instanceof RegExp ? "object" : q(o, p) ? "symbol" : o;
-    }
-    function Y(p) {
-      if (typeof p > "u" || p === null)
-        return "" + p;
-      var o = D(p);
-      if (o === "object") {
-        if (p instanceof Date)
-          return "date";
-        if (p instanceof RegExp)
-          return "regexp";
-      }
-      return o;
-    }
-    function A(p) {
-      var o = Y(p);
-      switch (o) {
-        case "array":
-        case "object":
-          return "an " + o;
-        case "boolean":
-        case "date":
-        case "regexp":
-          return "a " + o;
-        default:
-          return o;
-      }
-    }
-    function $(p) {
-      return !p.constructor || !p.constructor.name ? w : p.constructor.name;
-    }
-    return d.checkPropTypes = i, d.resetWarningCache = i.resetWarningCache, d.PropTypes = d, d;
-  }, Ke;
+ct.propTypes = {
+	className: A.default.string,
+	iconAttributes: A.default.object,
+	iconClassName: A.default.string,
+	iconHeight: A.default.number,
+	iconWidth: A.default.number,
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
+};
+// src/svg/caret.svg?react
+var lt = (e) => /* @__PURE__ */ j.jsx("svg", {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 8 8",
+	...e,
+	children: /* @__PURE__ */ j.jsx("path", { d: "M0 2l4 4 4-4H0z" })
+});
+// src/js/Input/Select.jsx
+function ut({ afterChange: e = null, className: t = "", hideBlank: n = !1, iconAttributes: r = null, iconClassName: i = "", iconHeight: a = 16, iconWidth: s = 16, id: c = null, labelKey: l = "name", loadingText: u = "Loading...", multiple: d = !1, name: f = "", optionAttributes: p = null, options: m = null, setValue: g = null, showLoading: _ = !1, url: v = null, value: y = null, valueKey: b = null, wrapperAttributes: x = null, wrapperClassName: S = "", ...C }) {
+	let { formState: w, setValues: E } = h(H), [D, O] = o(m ? G(m, l, b) : []), [k, A] = o(_ || !!v), [M, N] = o(""), P = re.instance(), F;
+	if (T(() => {
+		v && P(v, !1).catch((e) => {
+			Object.hasOwn(e, "errors") && (N(e.errors.map((e) => e.title).join(" ")), A(!1));
+		}).then((e) => {
+			e && (O(G(e, l, b)), A(!1));
+		});
+	}, [v]), T(() => {
+		O(m ? G(m, l, b) : []);
+	}, [m]), T(() => {
+		A(_);
+	}, [_]), k) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-spinner",
+		role: "status",
+		children: u
+	});
+	if (M) return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-field__error",
+		children: M
+	});
+	if (g === null) {
+		if (w === void 0) throw Error("<Select> component must be inside a <Form> component.");
+		F = W(w.row, f);
+	} else F = y;
+	typeof (F ??= d ? [] : "") == "object" && !d && (F = JSON.stringify(F));
+	let I = (t) => {
+		let n;
+		d ? n = Array.from(t.target.options).filter((e) => e.selected).map((e) => e.value) : (n = t.target.value, t.target.querySelector(`[value="${n.replace(/"/g, "\\\"")}"]`).getAttribute("data-json") === "true" && (n = JSON.parse(n))), g ? g(n, t) : E(t, f, n, e);
+	}, L = {};
+	return (c || f) && (L.id = c || f), f && (L.name = f), d && (L.multiple = !0), /* @__PURE__ */ j.jsxs("div", {
+		className: `formosa-select-wrapper ${S}`.trim(),
+		...x,
+		children: [/* @__PURE__ */ j.jsxs("select", {
+			className: `formosa-field__input formosa-field__input--select ${t}`.trim(),
+			onChange: I,
+			value: F,
+			...L,
+			...C,
+			children: [!n && !d && /* @__PURE__ */ j.jsx("option", { value: "" }), D.map((e) => {
+				let t = e.value, n = !1;
+				typeof t == "object" && (n = !0, t = JSON.stringify(t));
+				let r = {};
+				return typeof p == "function" ? r = p(e) : p && typeof p == "object" && (r = p), n && (r["data-json"] = !0), /* @__PURE__ */ j.jsx("option", {
+					value: t,
+					...r,
+					children: e.label
+				}, t);
+			})]
+		}), !d && /* @__PURE__ */ j.jsx(lt, {
+			"aria-hidden": "true",
+			className: `formosa-icon--caret ${i}`.trim(),
+			height: a,
+			width: s,
+			...r
+		})]
+	});
 }
-var et, $t;
-function $r() {
-  if ($t) return et;
-  $t = 1;
-  var t = /* @__PURE__ */ ft();
-  function r() {
-  }
-  function n() {
-  }
-  return n.resetWarningCache = r, et = function() {
-    function s(c, u, j, l, f, b) {
-      if (b !== t) {
-        var w = new Error(
-          "Calling PropTypes validators directly is not supported by the `prop-types` package. Use PropTypes.checkPropTypes() to call them. Read more at http://fb.me/use-check-prop-types"
-        );
-        throw w.name = "Invariant Violation", w;
-      }
-    }
-    s.isRequired = s;
-    function i() {
-      return s;
-    }
-    var a = {
-      array: s,
-      bigint: s,
-      bool: s,
-      func: s,
-      number: s,
-      object: s,
-      string: s,
-      symbol: s,
-      any: s,
-      arrayOf: i,
-      element: s,
-      elementType: s,
-      instanceOf: i,
-      node: s,
-      objectOf: i,
-      oneOf: i,
-      oneOfType: i,
-      shape: i,
-      exact: i,
-      checkPropTypes: n,
-      resetWarningCache: r
-    };
-    return a.PropTypes = a, a;
-  }, et;
-}
-var At;
-function Ar() {
-  if (At) return qe.exports;
-  if (At = 1, process.env.NODE_ENV !== "production") {
-    var t = Yt(), r = !0;
-    qe.exports = /* @__PURE__ */ Nr()(t.isElement, r);
-  } else
-    qe.exports = /* @__PURE__ */ $r()();
-  return qe.exports;
-}
-var kr = /* @__PURE__ */ Ar();
-const e = /* @__PURE__ */ Ut(kr);
-function ut({ className: t = "", children: r, type: n = null, ...s }) {
-  if (!r)
-    return null;
-  let i = "formosa-alert";
-  return n && (i += ` formosa-alert--${n}`), t && (i += ` ${t}`), /* @__PURE__ */ h.jsx("div", { "aria-live": "polite", className: i, role: "alert", ...s, children: r });
+// src/js/Input/Textarea.jsx
+function dt({ afterChange: e = null, className: t = "", id: n = null, name: r = "", setValue: i = null, value: a = null, ...o }) {
+	let { formState: s, setValues: c } = h(H), l;
+	if (i === null) {
+		if (s === void 0) throw Error("<Textarea> component must be inside a <Form> component.");
+		l = W(s.row, r);
+	} else l = a;
+	l ??= "";
+	let u = (t) => {
+		let n = t.target.value;
+		i ? i(n, t) : c(t, r, n, e);
+	}, d = {};
+	return (n || r) && (d.id = n || r), r && (d.name = r), /* @__PURE__ */ j.jsx("textarea", {
+		className: `formosa-field__input formosa-field__input--textarea ${t}`.trim(),
+		onChange: u,
+		value: l,
+		...d,
+		...o
+	});
 }
 ut.propTypes = {
-  children: e.node.isRequired,
-  className: e.string,
-  type: e.string
+	afterChange: A.default.func,
+	className: A.default.string,
+	hideBlank: A.default.bool,
+	iconAttributes: A.default.object,
+	iconClassName: A.default.string,
+	iconHeight: A.default.number,
+	iconWidth: A.default.number,
+	id: A.default.string,
+	labelKey: A.default.oneOfType([A.default.func, A.default.string]),
+	loadingText: A.default.string,
+	multiple: A.default.bool,
+	name: A.default.string,
+	optionAttributes: A.default.oneOfType([A.default.func, A.default.object]),
+	options: A.default.oneOfType([A.default.array, A.default.object]),
+	setValue: A.default.func,
+	showLoading: A.default.bool,
+	url: A.default.string,
+	value: A.default.oneOfType([
+		A.default.number,
+		A.default.object,
+		A.default.string
+	]),
+	valueKey: A.default.oneOfType([A.default.func, A.default.string]),
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
+}, dt.propTypes = {
+	afterChange: A.default.func,
+	className: A.default.string,
+	id: A.default.string,
+	name: A.default.string,
+	setValue: A.default.func,
+	value: A.default.string
 };
-const Me = (t, r, n, s) => {
-  if (s && r === s.id && n === s.type) {
-    const i = {
-      id: s.id,
-      type: s.type
-    };
-    return Object.hasOwn(s, "attributes") && (i.attributes = s.attributes), Object.hasOwn(s, "meta") && (i.meta = s.meta), i;
-  }
-  return t.find((i) => i.id === r && i.type === n);
-}, _e = (t, r = [], n = [], s = null) => {
-  if (!t)
-    return t;
-  const i = {
-    id: t.id,
-    type: t.type,
-    ...t.attributes
-  };
-  if (Object.hasOwn(t, "relationships")) {
-    let a;
-    Object.keys(t.relationships).forEach((c) => {
-      i[c] = t.relationships[c].data, Array.isArray(i[c]) ? i[c].forEach((u, j) => {
-        a = Me(n, u.id, u.type, s), a ? i[c][j] = _e(a, r, n, s) : (a = Me(r, u.id, u.type, s), a && (i[c][j] = _e(a, r, n, s)));
-      }) : i[c] !== null && (a = Me(n, i[c].id, i[c].type, s), a ? i[c] = _e(a, r, n, s) : (a = Me(r, i[c].id, i[c].type, s), a && (i[c] = _e(a, r, n, s))));
-    });
-  }
-  return Object.hasOwn(t, "meta") && (i.meta = t.meta), i;
-}, kt = (t) => {
-  if (Array.isArray(t.data)) {
-    const r = [];
-    return t.data.forEach((n) => {
-      r.push(_e(n, t.data, t.included, null));
-    }), Object.hasOwn(t, "meta") ? { data: r, meta: t.meta } : r;
-  }
-  return _e(t.data, [], t.included, t.data);
-};
-class Ir {
-  static init(r = {}) {
-    window.FORMOSA_CONFIG = {
-      apiPrefix: r.apiPrefix || ""
-    };
-  }
-  static get(r) {
-    return r ? window.FORMOSA_CONFIG[r] : window.FORMOSA_CONFIG;
-  }
-  static set(r, n) {
-    window.FORMOSA_CONFIG[r] = n;
-  }
+// src/js/FieldInput.jsx
+var Y = (e, t) => t || (e === "select" ? ut : e === "textarea" ? dt : e === "radio" ? ot : e === "checkbox" ? nt : e === "password" ? at : e === "search" ? ct : e === "autocomplete" ? K : e === "file" ? it : e === "checkbox-list" ? rt : J);
+// src/js/ExportableInput.jsx
+function en({ component: e = null, type: t = "text", ...n }) {
+	let r = Y(t, e);
+	return /* @__PURE__ */ j.jsx(r, {
+		type: t,
+		...n
+	});
 }
-class Fr {
-  emit(r, ...n) {
-    if (!r) return this;
-    for (const s of this._e(r))
-      s.apply(s.ctx, [...n]), s.off_event == !0 && this.off(r, s);
-    return this;
-  }
-  on(r, n, s) {
-    return r ? (n.ctx = s, this._e(r).push(n), this) : this;
-  }
-  once(r, n, s) {
-    return r ? (n.ctx = s, n.off_event = !0, this.on(r, n)) : this;
-  }
-  off(r, n) {
-    if (!r) return this;
-    if (!this[r]) return this;
-    const s = this._e(r);
-    return n ? (this[r] = s.filter((i) => i != n), this) : (delete this[r], this);
-  }
-  _e(r) {
-    return this[r] || (this[r] = []);
-  }
+// src/js/Label.jsx
+function X({ className: e = "", htmlFor: t = "", label: n = "", note: r = "", required: i = !1, type: a = "", ...o }) {
+	let s = "formosa-label";
+	i && (s += " formosa-label--required");
+	let c = "formosa-label-wrapper";
+	a === "checkbox" && (c += " formosa-label-wrapper--checkbox");
+	let l = ["radio", "checkbox-list"].includes(a), u = {};
+	return t && !l && (u.htmlFor = t), l && (u["aria-hidden"] = !0), /* @__PURE__ */ j.jsxs("div", {
+		className: c,
+		children: [/* @__PURE__ */ j.jsx("label", {
+			className: `${s} ${e}`.trim(),
+			...u,
+			...o,
+			children: n
+		}), r ? /* @__PURE__ */ j.jsx("span", {
+			className: "formosa-label__note",
+			children: r
+		}) : null]
+	});
 }
-const Ue = "default-area", De = new Fr(), Ve = "promise-counter-update";
-let Te = {
-  [Ue]: 0
-};
-const qr = (t) => Te[t], Lr = (t, r) => {
-  r = r || Ue, Mr(r);
-  const n = () => Vr(r);
-  return t.then(n, n), t;
-}, Mr = (t) => {
-  Dr(t);
-  const r = Bt(t);
-  De.emit(Ve, r, t);
-}, Dr = (t) => {
-  Te[t] ? Te[t]++ : Te[t] = 1;
-}, Bt = (t) => Te[t] > 0, Vr = (t) => {
-  Te[t] > 0 && Wr(t);
-  const r = Bt(t);
-  De.emit(Ve, r, t);
-}, Wr = (t) => {
-  Te[t]--;
-}, Jr = {
-  area: Ue,
-  delay: 0
-}, Ur = (t) => ({
-  area: !t || !t.area ? Ue : t.area,
-  delay: !t || !t.delay ? 0 : t.delay
-}), Yr = (t = Jr) => {
-  let r = pe.useRef(!1);
-  pe.useEffect(() => (r.current = !0, () => r.current = !1), []);
-  const [n] = pe.useState(Ur(t));
-  pe.useEffect(() => {
-    r.current && n && n.area && qr(n.area) > 0 && (i(!0), c(!0));
-  }, [n]);
-  const [s, i] = pe.useState(!1), [a, c] = pe.useState(!1), u = pe.useRef(s), j = () => {
-    !n || !n.delay || n.delay === 0 ? c(!0) : setTimeout(() => {
-      r.current && u.current && c(!0);
-    }, n.delay);
-  }, l = (f, b) => {
-    r.current && n.area === b && (i(f), u.current = f, f ? j() : c(!1));
-  };
-  return pe.useEffect(() => (u.current = s, De.on(Ve, l), () => De.off(Ve, l)), []), {
-    promiseInProgress: a
-  };
-};
-class ce {
-  static instance() {
-    const r = {};
-    return (n, s) => (Object.hasOwn(r, n) || (r[n] = ce.get(n, s)), r[n]);
-  }
-  static get(r, n = !0) {
-    return ce.request("GET", r, null, n);
-  }
-  static delete(r, n = !0) {
-    return ce.request("DELETE", r, null, n);
-  }
-  static post(r, n, s = !0) {
-    return ce.request("POST", r, n, s);
-  }
-  static put(r, n, s = !0) {
-    return ce.request("PUT", r, n, s);
-  }
-  static request(r, n, s = null, i = !0) {
-    const a = {
-      method: r,
-      headers: {
-        Accept: "application/json",
-        "X-Requested-With": "XMLHttpRequest"
-      }
-    };
-    typeof s == "string" && (a.headers["Content-Type"] = "application/json"), ce.getToken() && (a.headers.Authorization = `Bearer ${ce.getToken()}`), s && (a.body = s);
-    const c = Ir.get("apiPrefix");
-    let u = n;
-    c && !n.startsWith("http") && (u = `${c.replace(/\/$/, "")}/${n.replace(/^\//, "")}`);
-    const j = new CustomEvent("formosaApiRequest", { cancelable: !0, detail: { url: u, options: a } });
-    if (!document.dispatchEvent(j))
-      return Promise.resolve();
-    const l = fetch(u, a).then((f) => f.ok ? f.status === 204 ? {} : f.json() : f.json().catch((b) => {
-      throw b instanceof SyntaxError ? {
-        errors: [
-          {
-            title: "Unable to connect to the server. Please try again later.",
-            status: "500",
-            detail: "The server returned invalid JSON."
-          }
-        ],
-        status: 500
-      } : b;
-    }).then((b) => {
-      throw b.status = f.status, b;
-    })).then((f) => Object.hasOwn(f, "data") ? kt(f) : f);
-    return i ? Lr(l) : l;
-  }
-  static getToken() {
-    return window.FORMOSA_TOKEN;
-  }
-  static setToken(r) {
-    window.FORMOSA_TOKEN = r;
-  }
-  static deserialize(r) {
-    return Object.hasOwn(r, "data") ? kt(r) : r;
-  }
-}
-const Ht = (t) => /* @__PURE__ */ be.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 8 8", ...t }, /* @__PURE__ */ be.createElement("path", { d: "M6.41 1l-.69.72L2.94 4.5l-.81-.78L1.41 3 0 4.41l.72.72 1.5 1.5.69.72.72-.72 3.5-3.5.72-.72L6.41 1z" })), fe = pe.createContext({
-  alertClass: "",
-  alertText: "",
-  errors: {},
-  files: {},
-  originalRow: {},
-  row: {},
-  response: null,
-  setRow: null,
-  toastClass: "",
-  toastText: "",
-  uuid: null
-});
-function Gt({ id: t = null, name: r = "" }) {
-  const { formState: n } = ae(fe), s = n && Object.hasOwn(n.errors, r), i = {};
-  return r && (i["data-name"] = r), (t || r) && (i.id = `${t || r}-error`), /* @__PURE__ */ h.jsx("div", { className: "formosa-field__error", ...i, children: s ? n.errors[r].map((a) => /* @__PURE__ */ h.jsx("div", { children: a }, a)) : null });
-}
-Gt.propTypes = {
-  id: e.string,
-  name: e.string
-};
-var zr = Object.defineProperty, Ee = (t, r) => zr(t, "name", { value: r, configurable: !0 }), Xt = /* @__PURE__ */ Ee((t) => t !== null && typeof t == "object", "isObject"), It = /* @__PURE__ */ Ee((t, r, n) => typeof n.join == "function" ? n.join(t) : t[0] + r + t[1], "join"), Br = /* @__PURE__ */ Ee((t, r, n) => typeof n.split == "function" ? n.split(t) : t.split(r), "split"), tt = /* @__PURE__ */ Ee((t, r = {}, n) => typeof n?.isValid == "function" ? n.isValid(t, r) : !0, "isValid"), Ft = /* @__PURE__ */ Ee((t) => Xt(t) || typeof t == "function", "isValidObject"), Hr = /* @__PURE__ */ Ee((t, r, n = {}) => {
-  if (Xt(n) || (n = { default: n }), !Ft(t))
-    return typeof n.default < "u" ? n.default : t;
-  typeof r == "number" && (r = String(r));
-  const s = Array.isArray(r), i = typeof r == "string", a = n.separator || ".", c = n.joinChar || (typeof a == "string" ? a : ".");
-  if (!i && !s)
-    return t;
-  if (t[r] !== void 0)
-    return tt(r, t, n) ? t[r] : n.default;
-  const u = s ? r : Br(r, a, n), j = u.length;
-  let l = 0;
-  do {
-    let f = u[l];
-    for (typeof f != "string" && (f = String(f)); f && f.slice(-1) === "\\"; )
-      f = It([f.slice(0, -1), u[++l] || ""], c, n);
-    if (t[f] !== void 0) {
-      if (!tt(f, t, n))
-        return n.default;
-      t = t[f];
-    } else {
-      let b = !1, w = l + 1;
-      for (; w < j; )
-        if (f = It([f, u[w++]], c, n), b = t[f] !== void 0) {
-          if (!tt(f, t, n))
-            return n.default;
-          t = t[f], l = w - 1;
-          break;
-        }
-      if (!b)
-        return n.default;
-    }
-  } while (++l < j && Ft(t));
-  return l === j ? t : n.default;
-}, "getValue"), re = Hr;
-const ue = (t, r, n = null) => {
-  if (!t)
-    return [];
-  const s = [];
-  return Array.isArray(t) ? t.forEach((i) => {
-    typeof i == "string" ? s.push({
-      label: i,
-      value: i
-    }) : s.push({
-      ...i,
-      label: typeof r == "function" ? r(i) : re(i, r),
-      value: typeof n == "function" ? n(i) : re(i, n)
-    });
-  }) : Object.keys(t).forEach((i) => {
-    const a = t[i];
-    typeof i == "string" ? s.push({
-      label: a,
-      value: i
-    }) : s.push({
-      ...a,
-      label: typeof r == "function" ? r(a) : re(a, r),
-      value: typeof n == "function" ? n(a) : re(a, n)
-    });
-  }), s;
-}, Gr = (t) => t.replace(/[.*+\-?^${}()|[\]\\]/g, "\\$&"), rt = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ & /g, "-and-").replace(/<[^>]+>/g, "").replace(/['’.]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+/, "").replace(/-+$/, "").replace(/--+/g, "-"), Xr = (t, r, n) => {
-  n = n.toLowerCase();
-  const s = Gr(n);
-  return t = t.filter((i) => (re(i, r).toString().toLowerCase() || "").match(new RegExp(`(^|[^a-z])${s}`))), n = rt(n), t = t.sort((i, a) => {
-    const c = rt(re(i, r).toString()), u = rt(re(a, r).toString()), j = c.indexOf(n) === 0, l = u.indexOf(n) === 0;
-    return j && l || !j && !l ? c.localeCompare(u) : j && !l ? -1 : 1;
-  }), t;
-}, ct = (t) => /* @__PURE__ */ be.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 8 8", ...t }, /* @__PURE__ */ be.createElement("path", { d: "M1.41 0L0 1.41l.72.72L2.5 3.94.72 5.72 0 6.41l1.41 1.44.72-.72 1.81-1.81 1.78 1.81.69.72 1.44-1.44-.72-.69-1.81-1.78 1.81-1.81.72-.72L6.41 0l-.69.72L3.94 2.5 2.13.72 1.41 0z" }));
-function Zt({
-  afterAdd: t = null,
-  afterChange: r = null,
-  clearable: n = !0,
-  clearButtonAttributes: s = null,
-  clearButtonClassName: i = "",
-  clearIconAttributes: a = null,
-  clearIconHeight: c = 12,
-  clearIconWidth: u = 12,
-  clearText: j = "Clear",
-  disabled: l = !1,
-  id: f = "",
-  inputAttributes: b = null,
-  inputClassName: w = "",
-  labelFn: d = null,
-  labelKey: g = "name",
-  loadingText: y = "Loading...",
-  max: T = null,
-  name: P = "",
-  optionButtonAttributes: _ = null,
-  optionButtonClassName: S = "",
-  optionLabelFn: N = null,
-  optionListAttributes: m = null,
-  optionListClassName: V = "",
-  optionListItemAttributes: H = null,
-  optionListItemClassName: U = "",
-  options: Q = null,
-  placeholder: ee = "Search",
-  readOnly: Z = !1,
-  removeButtonAttributes: z = null,
-  removeButtonClassName: K = "",
-  removeIconAttributes: J = null,
-  removeIconHeight: q = 12,
-  removeIconWidth: D = 12,
-  removeText: Y = "Remove",
-  setValue: A = null,
-  showLoading: $ = !1,
-  url: p = null,
-  value: o = null,
-  valueKey: O = null,
-  valueListItemAttributes: C = null,
-  wrapperAttributes: v = null,
-  wrapperClassName: k = "",
-  ...F
-}) {
-  const { formState: R, setValues: x } = ae(fe), I = Re(null), L = Re(null), B = Re(null), E = Re(null), [se, ge] = ne(""), [Ae, ke] = ne(!1), [we, xe] = ne(0), [pt, mt] = ne(Q ? ue(Q, g, O) : []), [dr, ze] = ne($ || !!p), [yt, pr] = ne(""), mr = ce.instance();
-  if (le(() => {
-    p && mr(p, !1).catch((M) => {
-      Object.hasOwn(M, "errors") && (pr(M.errors.map((W) => W.title).join(" ")), ze(!1));
-    }).then((M) => {
-      M && (mt(ue(M, g, O)), ze(!1));
-    });
-  }, [p]), le(() => {
-    mt(Q ? ue(Q, g, O) : []);
-  }, [Q]), le(() => {
-    ze($);
-  }, [$]), dr)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-spinner", role: "status", children: y });
-  if (yt)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-field__error", children: yt });
-  let te = null;
-  if (A === null) {
-    if (R === void 0)
-      throw new Error("<Autocomplete> component must be inside a <Form> component.");
-    te = re(R.row, P);
-  } else
-    te = o;
-  te == null || te === "" ? te = null : T === 1 && !Array.isArray(te) && (te = [te]);
-  const Se = te ? te.length : 0, yr = (M) => te ? te.findIndex((W) => typeof W == "object" ? JSON.stringify(W) === JSON.stringify(M.value) : W === M.value) > -1 : !1;
-  let me = [];
-  se && (me = Xr(pt, "label", se), me = me.filter((M) => !yr(M)));
-  const Be = () => {
-    L.current && L.current.focus();
-  }, ht = (M) => {
-    let W;
-    T === 1 ? W = M : te ? W = [...te, M] : W = [M];
-    const oe = { target: B.current };
-    A ? A(W, oe) : x(oe, P, W, r), ke(!1), ge(""), Be(), t && t();
-  }, gt = (M) => {
-    let W = [];
-    if (te && (W = [...te]), T === 1)
-      W = "";
-    else {
-      const de = W.indexOf(M);
-      de > -1 && W.splice(de, 1);
-    }
-    const oe = { target: B.current };
-    A ? A(W, oe) : x(oe, P, W, r), Be();
-  }, hr = (M) => {
-    ge(M.target.value);
-  }, gr = () => {
-    xe(0), ke(se.length > 0);
-  }, br = (M) => {
-    const W = M.target.value;
-    M.key === "Enter" && W && me.length > 0 ? M.preventDefault() : M.key === "Backspace" && !se && Se > 0 && gt(te[Se - 1]);
-  }, vr = (M) => {
-    const W = M.target.value;
-    M.key === "Enter" && W && me.length > 0 ? (M.preventDefault(), ht(me[we].value)) : M.key === "ArrowDown" ? we >= me.length - 1 ? xe(0) : xe(we + 1) : M.key === "ArrowUp" ? we > 0 ? xe(we - 1) : xe(me.length - 1) : M.key === "Escape" ? ke(!1) : (xe(0), ke(W.length > 0));
-  }, jr = (M) => {
-    let W = M.target.getAttribute("data-value");
-    M.target.getAttribute("data-json") === "true" && (W = JSON.parse(W)), ht(W);
-  }, Or = (M) => {
-    let W = M.target;
-    for (; W && W.tagName.toUpperCase() !== "BUTTON"; )
-      W = W.parentNode;
-    gt(te[W.getAttribute("data-index")]);
-  }, Tr = () => {
-    const M = [], W = { target: B.current };
-    A ? A(M, W) : x(W, P, M, r), ge(""), Be();
-  }, bt = n && T !== 1 && Se > 0 && !l && !Z;
-  let Ie = ["formosa-autocomplete"];
-  bt && Ie.push("formosa-autocomplete--clearable"), Ie = Ie.join(" ");
-  const wr = !l && !Z && (T === null || Se < T), vt = {};
-  return (f || P) && (vt.id = `${f || P}-wrapper`), /* @__PURE__ */ h.jsxs(
-    "div",
-    {
-      className: `${Ie} ${k}`.trim(),
-      "data-value": JSON.stringify(T === 1 && Se > 0 ? te[0] : te),
-      ...vt,
-      ...v,
-      children: [
-        /* @__PURE__ */ h.jsxs("ul", { className: "formosa-autocomplete__values", children: [
-          te ? te.map((M, W) => {
-            let oe = M, de = !1;
-            typeof oe == "object" && (oe = JSON.stringify(oe), de = !0);
-            const ye = pt.find((jt) => de ? JSON.stringify(jt.value) === oe : jt.value === oe);
-            let ve = "";
-            d ? ve = d(ye || M) : ye && Object.hasOwn(ye, "label") && (ve = ye.label);
-            let je = {};
-            typeof C == "function" ? je = C(ye) : C && typeof C == "object" && (je = C);
-            let Oe = {};
-            typeof z == "function" ? Oe = z(ye) : z && typeof z == "object" && (Oe = z);
-            let He = {};
-            return typeof J == "function" ? He = J(ye) : J && typeof J == "object" && (He = J), /* @__PURE__ */ h.jsxs("li", { className: "formosa-autocomplete__value formosa-autocomplete__value--item", ...je, children: [
-              ve,
-              !l && !Z && /* @__PURE__ */ h.jsxs(
-                "button",
-                {
-                  className: `formosa-autocomplete__value__remove ${K}`.trim(),
-                  "data-index": W,
-                  onClick: Or,
-                  ref: E,
-                  type: "button",
-                  ...Oe,
-                  children: [
-                    /* @__PURE__ */ h.jsx(ct, { "aria-hidden": "true", height: q, width: D, ...He }),
-                    Y
-                  ]
-                }
-              )
-            ] }, oe);
-          }) : null,
-          wr ? /* @__PURE__ */ h.jsx("li", { className: "formosa-autocomplete__value formosa-autocomplete__value--input", children: /* @__PURE__ */ h.jsx(
-            "input",
-            {
-              ...b,
-              autoComplete: "off",
-              className: `formosa-field__input formosa-autocomplete__input ${w}`.trim(),
-              id: f || P,
-              onChange: hr,
-              onFocus: gr,
-              onKeyDown: br,
-              onKeyUp: vr,
-              placeholder: ee,
-              ref: L,
-              type: "text",
-              value: se
-            }
-          ) }) : null
-        ] }),
-        Ae && me.length > 0 ? /* @__PURE__ */ h.jsx("ul", { className: `formosa-autocomplete__options ${V}`.trim(), ...m, children: me.map((M, W) => {
-          let oe = ["formosa-autocomplete__option"];
-          we === W && oe.push("formosa-autocomplete__option--highlighted"), oe = oe.join(" ");
-          let de = M.value, ye = !1;
-          typeof de == "object" && (ye = !0, de = JSON.stringify(de));
-          let ve = "";
-          N ? ve = N(M) : M && Object.hasOwn(M, "label") && (ve = M.label);
-          let je = {};
-          typeof H == "function" ? je = H(M) : H && typeof H == "object" && (je = H);
-          let Oe = {};
-          return typeof _ == "function" ? Oe = _(M) : _ && typeof _ == "object" && (Oe = _), /* @__PURE__ */ h.jsx(
-            "li",
-            {
-              className: `${oe} ${U}`.trim(),
-              ...je,
-              children: /* @__PURE__ */ h.jsx(
-                "button",
-                {
-                  className: `formosa-autocomplete__option__button ${S}`.trim(),
-                  "data-json": ye,
-                  "data-value": de,
-                  onClick: jr,
-                  type: "button",
-                  ...Oe,
-                  children: ve
-                }
-              )
-            },
-            de
-          );
-        }) }) : null,
-        bt ? /* @__PURE__ */ h.jsx("div", { children: /* @__PURE__ */ h.jsxs(
-          "button",
-          {
-            className: `formosa-autocomplete__clear ${i}`.trim(),
-            onClick: Tr,
-            ref: I,
-            type: "button",
-            ...s,
-            children: [
-              /* @__PURE__ */ h.jsx(ct, { "aria-hidden": "true", height: c, width: u, ...a }),
-              j
-            ]
-          }
-        ) }) : null,
-        /* @__PURE__ */ h.jsx("input", { ...F, name: P, ref: B, type: "hidden", value: se })
-      ]
-    }
-  );
-}
-Zt.propTypes = {
-  afterAdd: e.func,
-  afterChange: e.func,
-  clearButtonAttributes: e.object,
-  clearButtonClassName: e.string,
-  clearIconAttributes: e.object,
-  clearIconHeight: e.number,
-  clearIconWidth: e.number,
-  clearText: e.string,
-  clearable: e.bool,
-  disabled: e.bool,
-  id: e.string,
-  inputAttributes: e.object,
-  inputClassName: e.string,
-  labelFn: e.func,
-  labelKey: e.oneOfType([e.func, e.string]),
-  loadingText: e.string,
-  max: e.number,
-  name: e.string,
-  optionButtonAttributes: e.oneOfType([e.func, e.object]),
-  optionButtonClassName: e.string,
-  optionLabelFn: e.func,
-  optionListAttributes: e.object,
-  optionListClassName: e.string,
-  optionListItemAttributes: e.oneOfType([e.func, e.object]),
-  optionListItemClassName: e.string,
-  options: e.oneOfType([e.array, e.object]),
-  placeholder: e.string,
-  readOnly: e.bool,
-  removeButtonAttributes: e.object,
-  removeButtonClassName: e.string,
-  removeIconAttributes: e.object,
-  removeIconHeight: e.number,
-  removeIconWidth: e.number,
-  removeText: e.string,
-  setValue: e.func,
-  showLoading: e.bool,
-  url: e.string,
-  value: e.oneOfType([
-    e.arrayOf(e.number),
-    e.arrayOf(e.object),
-    e.arrayOf(e.string),
-    e.number,
-    e.object,
-    e.string
-  ]),
-  valueKey: e.oneOfType([e.func, e.string]),
-  valueListItemAttributes: e.oneOfType([e.func, e.object]),
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
-};
-function Qt({
-  afterChange: t = null,
-  className: r = "",
-  iconAttributes: n = null,
-  iconClassName: s = "",
-  iconHeight: i = 16,
-  iconWidth: a = 16,
-  id: c = null,
-  name: u = "",
-  setValue: j = null,
-  value: l = null,
-  ...f
-}) {
-  const { formState: b, setValues: w } = ae(fe);
-  let d;
-  if (j === null) {
-    if (b === void 0)
-      throw new Error("<Checkbox> component must be inside a <Form> component.");
-    d = !!re(b.row, u);
-  } else
-    d = l;
-  const g = (T) => {
-    const P = T.target.checked;
-    j ? j(P, T) : w(T, u, P, t);
-  }, y = {};
-  return (c || u) && (y.id = c || u), u && (y.name = u), /* @__PURE__ */ h.jsxs(h.Fragment, { children: [
-    /* @__PURE__ */ h.jsx(
-      "input",
-      {
-        checked: d,
-        className: `formosa-field__input formosa-field__input--checkbox ${r}`.trim(),
-        onChange: g,
-        type: "checkbox",
-        ...y,
-        ...f
-      }
-    ),
-    /* @__PURE__ */ h.jsx(
-      Ht,
-      {
-        "aria-hidden": "true",
-        className: `formosa-icon--check ${s}`.trim(),
-        height: i,
-        width: a,
-        ...n
-      }
-    )
-  ] });
-}
-Qt.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  iconAttributes: e.object,
-  iconClassName: e.string,
-  iconHeight: e.number,
-  iconWidth: e.number,
-  id: e.string,
-  name: e.string,
-  setValue: e.func,
-  value: e.bool
-};
-function Kt({
-  afterChange: t = null,
-  className: r = "",
-  disabled: n = !1,
-  fieldsetAttributes: s = null,
-  fieldsetClassName: i = "",
-  iconAttributes: a = null,
-  iconClassName: c = "",
-  iconHeight: u = 16,
-  iconWidth: j = 16,
-  inputAttributes: l = null,
-  itemAttributes: f = null,
-  itemClassName: b = "",
-  itemLabelAttributes: w = null,
-  itemLabelClassName: d = "",
-  itemSpanAttributes: g = null,
-  itemSpanClassName: y = "",
-  labelKey: T = "name",
-  legend: P = "",
-  loadingText: _ = "Loading...",
-  name: S = "",
-  options: N = null,
-  readOnly: m = !1,
-  setValue: V = null,
-  showLoading: H = !1,
-  url: U = null,
-  value: Q = null,
-  valueKey: ee = null,
-  ...Z
-}) {
-  const { formState: z, setValues: K } = ae(fe), [J, q] = ne(N ? ue(N, T, ee) : []), [D, Y] = ne(H || !!U), [A, $] = ne(""), p = ce.instance();
-  if (le(() => {
-    U && p(U, !1).catch((v) => {
-      Object.hasOwn(v, "errors") && ($(v.errors.map((k) => k.title).join(" ")), Y(!1));
-    }).then((v) => {
-      v && (q(ue(v, T, ee)), Y(!1));
-    });
-  }, [U]), le(() => {
-    q(N ? ue(N, T, ee) : []);
-  }, [N]), le(() => {
-    Y(H);
-  }, [H]), D)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-spinner", role: "status", children: _ });
-  if (A)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-field__error", children: A });
-  let o = [];
-  if (V === null) {
-    if (z === void 0)
-      throw new Error("<CheckboxList> component must be inside a <Form> component.");
-    o = re(z.row, S);
-  } else
-    o = Q;
-  (o == null || o === "") && (o = []);
-  const O = o.map((v) => typeof v == "object" ? JSON.stringify(v) : v), C = (v) => {
-    const k = [...o];
-    let F = v.target.value;
-    if (v.target.checked)
-      v.target.getAttribute("data-json") === "true" && (F = JSON.parse(F)), k.push(F);
-    else {
-      const R = O.indexOf(F);
-      R > -1 && k.splice(R, 1);
-    }
-    V ? V(k, v) : K(v, S, k, t);
-  };
-  return /* @__PURE__ */ h.jsxs("fieldset", { className: `formosa-radio ${i}`.trim(), ...s, children: [
-    /* @__PURE__ */ h.jsx("legend", { className: "formosa-radio__legend", children: P }),
-    J.map((v) => {
-      let k = v.value, F = !1;
-      typeof k == "object" && (F = !0, k = JSON.stringify(k));
-      const R = O.includes(k);
-      let x = {};
-      typeof f == "function" ? x = f(v) : f && typeof f == "object" && (x = f);
-      let I = {};
-      typeof w == "function" ? I = w(v) : w && typeof w == "object" && (I = w);
-      let L = {};
-      typeof l == "function" ? L = l(v) : l && typeof l == "object" && (L = l), F && (L["data-json"] = !0), S && (L.name = `${S}[]`);
-      let B = {};
-      typeof a == "function" ? B = a(v) : a && typeof a == "object" && (B = a);
-      let E = {};
-      return typeof g == "function" ? E = g(v) : g && typeof g == "object" && (E = g), /* @__PURE__ */ h.jsx("div", { className: `formosa-radio__item ${b}`.trim(), ...x, children: /* @__PURE__ */ h.jsxs(
-        "label",
-        {
-          className: `formosa-radio__label${R ? " formosa-radio__label--checked" : ""} ${d}`.trim(),
-          ...I,
-          children: [
-            /* @__PURE__ */ h.jsx(
-              "input",
-              {
-                "aria-label": v.label,
-                checked: R,
-                className: `formosa-field__input formosa-field__input--checkbox ${r}`.trim(),
-                disabled: n,
-                onChange: C,
-                readOnly: m,
-                value: k,
-                ...L,
-                ...Z,
-                type: "checkbox"
-              }
-            ),
-            /* @__PURE__ */ h.jsx(
-              Ht,
-              {
-                "aria-hidden": "true",
-                className: `formosa-icon--check ${c}`.trim(),
-                height: u,
-                width: j,
-                ...B
-              }
-            ),
-            /* @__PURE__ */ h.jsx("span", { "aria-hidden": "true", className: `formosa-radio__span ${y}`.trim(), ...E, children: v.label })
-          ]
-        }
-      ) }, k);
-    })
-  ] });
-}
-Kt.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  disabled: e.bool,
-  fieldsetAttributes: e.object,
-  fieldsetClassName: e.string,
-  iconAttributes: e.oneOfType([e.func, e.object]),
-  iconClassName: e.string,
-  iconHeight: e.number,
-  iconWidth: e.number,
-  inputAttributes: e.oneOfType([e.func, e.object]),
-  itemAttributes: e.oneOfType([e.func, e.object]),
-  itemClassName: e.string,
-  itemLabelAttributes: e.oneOfType([e.func, e.object]),
-  itemLabelClassName: e.string,
-  itemSpanAttributes: e.oneOfType([e.func, e.object]),
-  itemSpanClassName: e.string,
-  labelKey: e.oneOfType([e.func, e.string]),
-  legend: e.string,
-  loadingText: e.string,
-  name: e.string,
-  options: e.oneOfType([e.array, e.object]),
-  readOnly: e.bool,
-  setValue: e.func,
-  showLoading: e.bool,
-  url: e.string,
-  value: e.oneOfType([
-    e.arrayOf(e.number),
-    e.arrayOf(e.object),
-    e.arrayOf(e.string)
-  ]),
-  valueKey: e.oneOfType([e.func, e.string])
-};
-function er({
-  afterChange: t = null,
-  buttonAttributes: r = null,
-  buttonClassName: n = "",
-  className: s = "",
-  disabled: i = !1,
-  emptyText: a = "No file selected.",
-  id: c = "",
-  imageAttributes: u = null,
-  imageClassName: j = "",
-  imageHeight: l = 100,
-  imagePrefix: f = "",
-  imagePreview: b = !1,
-  inputWrapperAttributes: w = null,
-  inputWrapperClassName: d = "",
-  linkAttributes: g = null,
-  linkClassName: y = "",
-  linkImage: T = !1,
-  multiple: P = !1,
-  name: _ = "",
-  readOnly: S = !1,
-  removeText: N = "Remove",
-  required: m = !1,
-  setValue: V = null,
-  value: H = null,
-  wrapperAttributes: U = null,
-  wrapperClassName: Q = "",
-  ...ee
-}) {
-  const { formState: Z, setValues: z } = ae(fe), K = Re(null);
-  let J = "";
-  if (V === null) {
-    if (Z === void 0)
-      throw new Error("<File> component must be inside a <Form> component.");
-    J = re(Z.row, _);
-  } else
-    J = H;
-  J == null && (J = "");
-  const q = P ? J.length > 0 : !!J, D = (x) => {
-    if (x instanceof FileList) {
-      const I = x.length, L = [];
-      let B;
-      for (B = 0; B < I; B += 1)
-        L.push(x.item(B).name);
-      return L.join(", ");
-    }
-    return Array.isArray(x) ? x.join(", ") : typeof x == "object" ? x.name : x;
-  }, Y = (x) => {
-    const I = [];
-    if (x instanceof FileList) {
-      const L = x.length;
-      let B;
-      for (B = 0; B < L; B += 1)
-        I.push(URL.createObjectURL(x.item(B)));
-    } else {
-      if (Array.isArray(x))
-        return x.map((L) => `${f}${L}`);
-      typeof x == "object" ? I.push(URL.createObjectURL(x)) : typeof x == "string" && I.push(`${f}${x}`);
-    }
-    return I;
-  }, [A, $] = ne(D(J)), [p, o] = ne(Y(J));
-  le(() => {
-    $(D(J)), o(Y(J));
-  }, [J]);
-  const O = (x) => {
-    const I = P ? x.target.files : x.target.files.item(0);
-    $(D(I)), b && o(Y(I)), V ? V(I, x) : z(x, _, I, t, I);
-  }, C = (x) => {
-    $("");
-    const I = "";
-    V ? V(I, x) : z(x, _, I, t, I), K.current.focus();
-  };
-  let v = d;
-  q && !i && !S && (v += " formosa-prefix");
-  const k = {};
-  (c || _) && (k.id = c || _);
-  const F = {};
-  _ && (F.name = _);
-  const R = {};
-  return (c || _) && (R.id = `${c || _}-remove`), /* @__PURE__ */ h.jsxs(h.Fragment, { children: [
-    q && b ? p.map((x) => {
-      const I = /* @__PURE__ */ h.jsx(
-        "img",
-        {
-          alt: "",
-          className: `formosa-file-image ${j}`.trim(),
-          height: l,
-          src: x,
-          ...u
-        },
-        x
-      );
-      return T ? /* @__PURE__ */ h.jsx("a", { className: `formosa-file-link ${y}`.trim(), href: x, ...g, children: I }, x) : I;
-    }) : null,
-    /* @__PURE__ */ h.jsxs("div", { className: `formosa-file-wrapper ${Q}`.trim(), ...U, children: [
-      /* @__PURE__ */ h.jsxs("div", { className: `formosa-file-input-wrapper ${v}`.trim(), ...w, children: [
-        /* @__PURE__ */ h.jsx("div", { className: `formosa-file-name${A ? "" : " formosa-file-name--empty"}`, id: `${c || _}-name`, children: A || a }),
-        !S && /* @__PURE__ */ h.jsxs(h.Fragment, { children: [
-          /* @__PURE__ */ h.jsx(
-            "input",
-            {
-              className: `formosa-field__input formosa-field__input--file ${s}`.trim(),
-              disabled: i,
-              multiple: P,
-              onChange: O,
-              ref: K,
-              type: "file",
-              ...k,
-              ...ee
-            }
-          ),
-          /* @__PURE__ */ h.jsx("input", { disabled: i, required: m, type: "hidden", value: J, ...F })
-        ] })
-      ] }),
-      q && !i && !S ? /* @__PURE__ */ h.jsx(
-        "button",
-        {
-          className: `formosa-button formosa-button--remove-file formosa-postfix ${n}`.trim(),
-          onClick: C,
-          type: "button",
-          ...R,
-          ...r,
-          children: N
-        }
-      ) : null
-    ] })
-  ] });
-}
-er.propTypes = {
-  afterChange: e.func,
-  buttonAttributes: e.object,
-  buttonClassName: e.string,
-  className: e.string,
-  disabled: e.bool,
-  emptyText: e.string,
-  id: e.string,
-  imageAttributes: e.object,
-  imageClassName: e.string,
-  imageHeight: e.number,
-  imagePrefix: e.string,
-  imagePreview: e.bool,
-  inputWrapperAttributes: e.object,
-  inputWrapperClassName: e.string,
-  linkAttributes: e.object,
-  linkClassName: e.string,
-  linkImage: e.bool,
-  multiple: e.bool,
-  name: e.string,
-  readOnly: e.bool,
-  removeText: e.string,
-  required: e.bool,
-  setValue: e.func,
-  value: e.oneOfType([e.array, e.object, e.string]),
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
-};
-function dt({ children: t, condition: r = !1, ...n }) {
-  return r ? /* @__PURE__ */ h.jsx("div", { ...n, children: t }) : t;
-}
-dt.propTypes = {
-  children: e.node.isRequired,
-  condition: e.any
-};
-function Ye({
-  afterChange: t = null,
-  className: r = "",
-  id: n = null,
-  name: s = "",
-  setValue: i = null,
-  suffix: a = "",
-  type: c = "text",
-  value: u = null,
-  ...j
-}) {
-  const { formState: l, setValues: f } = ae(fe);
-  let b = "";
-  if (i === null) {
-    if (l === void 0)
-      throw new Error("<Input> component must be inside a <Form> component.");
-    c !== "file" && (b = re(l.row, s), b == null && (b = ""));
-  } else
-    b = u;
-  const w = (g) => {
-    const y = g.target.value;
-    i ? i(y, g) : f(g, s, y, t);
-  }, d = {};
-  return (n || s) && (d.id = n || s), s && (d.name = s), /* @__PURE__ */ h.jsxs(dt, { className: "formosa-suffix-container", condition: a, children: [
-    /* @__PURE__ */ h.jsx(
-      "input",
-      {
-        className: `formosa-field__input ${r}`.trim(),
-        onChange: w,
-        type: c,
-        value: b,
-        ...d,
-        ...j
-      }
-    ),
-    a ? /* @__PURE__ */ h.jsx("span", { className: "formosa-suffix", children: a }) : null
-  ] });
-}
-Ye.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  id: e.string,
-  name: e.string,
-  setValue: e.func,
-  suffix: e.string,
-  type: e.string,
-  value: e.oneOfType([e.number, e.string])
-};
-function tr({
-  buttonAttributes: t = null,
-  buttonClassName: r = "",
-  className: n = "",
-  hideAria: s = "Hide Password",
-  hideText: i = "Hide",
-  showAria: a = "Show Password",
-  showText: c = "Show",
-  wrapperAttributes: u = null,
-  wrapperClassName: j = "",
-  ...l
-}) {
-  const [f, b] = ne("password"), w = () => {
-    b(f === "password" ? "text" : "password");
-  };
-  return /* @__PURE__ */ h.jsxs("div", { className: `formosa-password-wrapper ${j}`.trim(), ...u, children: [
-    /* @__PURE__ */ h.jsx(
-      Ye,
-      {
-        className: `formosa-field__input--password formosa-prefix ${n}`.trim(),
-        spellCheck: "false",
-        ...l,
-        type: f
-      }
-    ),
-    /* @__PURE__ */ h.jsx(
-      "button",
-      {
-        "aria-controls": l.id || l.name,
-        "aria-label": f === "password" ? a : s,
-        className: `formosa-button formosa-button--toggle-password formosa-postfix ${r}`.trim(),
-        onClick: w,
-        type: "button",
-        ...t,
-        children: f === "password" ? c : i
-      }
-    )
-  ] });
-}
-tr.propTypes = {
-  buttonAttributes: e.object,
-  buttonClassName: e.string,
-  className: e.string,
-  hideAria: e.string,
-  hideText: e.string,
-  showAria: e.string,
-  showText: e.string,
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
-};
-function rr({
-  afterChange: t = null,
-  className: r = "",
-  fieldsetAttributes: n = null,
-  fieldsetClassName: s = "",
-  inputAttributes: i = null,
-  itemAttributes: a = null,
-  itemClassName: c = "",
-  itemLabelAttributes: u = null,
-  itemLabelClassName: j = "",
-  itemSpanAttributes: l = null,
-  itemSpanClassName: f = "",
-  labelKey: b = "name",
-  legend: w = "",
-  loadingText: d = "Loading...",
-  name: g = "",
-  options: y = null,
-  required: T = !1,
-  setValue: P = null,
-  showLoading: _ = !1,
-  url: S = null,
-  value: N = null,
-  valueKey: m = null,
-  ...V
-}) {
-  const { formState: H, setValues: U } = ae(fe), [Q, ee] = ne(y ? ue(y, b, m) : []), [Z, z] = ne(_ || !!S), [K, J] = ne(""), q = ce.instance();
-  if (le(() => {
-    S && q(S, !1).catch((A) => {
-      Object.hasOwn(A, "errors") && (J(A.errors.map(($) => $.title).join(" ")), z(!1));
-    }).then((A) => {
-      A && (ee(ue(A, b, m)), z(!1));
-    });
-  }, [S]), le(() => {
-    ee(y ? ue(y, b, m) : []);
-  }, [y]), le(() => {
-    z(_);
-  }, [_]), Z)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-spinner", role: "status", children: d });
-  if (K)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-field__error", children: K });
-  let D;
-  if (P === null) {
-    if (H === void 0)
-      throw new Error("<Radio> component must be inside a <Form> component.");
-    D = re(H.row, g);
-  } else
-    D = N;
-  D == null && (D = ""), typeof D == "object" && (D = JSON.stringify(D));
-  const Y = (A) => {
-    let $ = A.target.value;
-    A.target.getAttribute("data-json") === "true" && ($ = JSON.parse($)), P ? P($, A) : U(A, g, $, t);
-  };
-  return /* @__PURE__ */ h.jsxs("fieldset", { className: `formosa-radio ${s}`.trim(), ...n, children: [
-    /* @__PURE__ */ h.jsx("legend", { className: "formosa-radio__legend", children: w }),
-    Q.map((A) => {
-      let $ = A.value, p = !1;
-      typeof $ == "object" && (p = !0, $ = JSON.stringify($));
-      const o = D === $;
-      let O = {};
-      typeof a == "function" ? O = a(A) : a && typeof a == "object" && (O = a);
-      let C = {};
-      typeof u == "function" ? C = u(A) : u && typeof u == "object" && (C = u);
-      let v = {};
-      typeof i == "function" ? v = i(A) : i && typeof i == "object" && (v = i), p && (v["data-json"] = !0), g && (v.name = g);
-      let k = {};
-      return typeof l == "function" ? k = l(A) : l && typeof l == "object" && (k = l), /* @__PURE__ */ h.jsx("div", { className: `formosa-radio__item ${c}`.trim(), ...O, children: /* @__PURE__ */ h.jsxs(
-        "label",
-        {
-          className: `formosa-radio__label${o ? " formosa-radio__label--checked" : ""} ${j}`.trim(),
-          ...C,
-          children: [
-            /* @__PURE__ */ h.jsx(
-              "input",
-              {
-                "aria-label": A.label,
-                checked: o,
-                className: `formosa-field__input formosa-radio__input ${r}`.trim(),
-                onChange: Y,
-                required: T,
-                type: "radio",
-                value: $,
-                ...v,
-                ...V
-              }
-            ),
-            /* @__PURE__ */ h.jsx("span", { "aria-hidden": "true", className: `formosa-radio__span ${f}`.trim(), ...k, children: A.label })
-          ]
-        }
-      ) }, $);
-    })
-  ] });
-}
-rr.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  fieldsetAttributes: e.object,
-  fieldsetClassName: e.string,
-  inputAttributes: e.oneOfType([e.func, e.object]),
-  itemAttributes: e.oneOfType([e.func, e.object]),
-  itemClassName: e.string,
-  itemLabelAttributes: e.oneOfType([e.func, e.object]),
-  itemLabelClassName: e.string,
-  itemSpanAttributes: e.oneOfType([e.func, e.object]),
-  itemSpanClassName: e.string,
-  label: e.string,
-  labelKey: e.oneOfType([e.func, e.string]),
-  legend: e.string,
-  loadingText: e.string,
-  name: e.string,
-  options: e.oneOfType([e.array, e.object]),
-  required: e.bool,
-  setValue: e.func,
-  showLoading: e.bool,
-  url: e.string,
-  value: e.oneOfType([e.number, e.object, e.string]),
-  valueKey: e.oneOfType([e.func, e.string])
-};
-const Zr = (t) => /* @__PURE__ */ be.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 8 8", ...t }, /* @__PURE__ */ be.createElement("path", { d: "M3.5 0C1.57 0 0 1.57 0 3.5S1.57 7 3.5 7c.59 0 1.17-.14 1.66-.41a1 1 0 00.13.13l1 1a1.02 1.02 0 101.44-1.44l-1-1a1 1 0 00-.16-.13c.27-.49.44-1.06.44-1.66 0-1.93-1.57-3.5-3.5-3.5zm0 1C4.89 1 6 2.11 6 3.5c0 .66-.24 1.27-.66 1.72l-.03.03a1 1 0 00-.13.13c-.44.4-1.04.63-1.69.63-1.39 0-2.5-1.11-2.5-2.5s1.11-2.5 2.5-2.5z" }));
-function nr({
-  className: t = "",
-  iconAttributes: r = null,
-  iconClassName: n = "",
-  iconHeight: s = 16,
-  iconWidth: i = 16,
-  wrapperAttributes: a = null,
-  wrapperClassName: c = "",
-  ...u
-}) {
-  return /* @__PURE__ */ h.jsxs("div", { className: `formosa-search-wrapper ${c}`.trim(), ...a, children: [
-    /* @__PURE__ */ h.jsx(Ye, { className: `formosa-field__input--search ${t}`.trim(), ...u }),
-    /* @__PURE__ */ h.jsx(
-      Zr,
-      {
-        "aria-hidden": "true",
-        className: `formosa-icon--search ${n}`.trim(),
-        height: s,
-        width: i,
-        ...r
-      }
-    )
-  ] });
-}
-nr.propTypes = {
-  className: e.string,
-  iconAttributes: e.object,
-  iconClassName: e.string,
-  iconHeight: e.number,
-  iconWidth: e.number,
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
-};
-const Qr = (t) => /* @__PURE__ */ be.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 8 8", ...t }, /* @__PURE__ */ be.createElement("path", { d: "M0 2l4 4 4-4H0z" }));
-function sr({
-  afterChange: t = null,
-  className: r = "",
-  hideBlank: n = !1,
-  iconAttributes: s = null,
-  iconClassName: i = "",
-  iconHeight: a = 16,
-  iconWidth: c = 16,
-  id: u = null,
-  labelKey: j = "name",
-  loadingText: l = "Loading...",
-  multiple: f = !1,
-  name: b = "",
-  optionAttributes: w = null,
-  options: d = null,
-  setValue: g = null,
-  showLoading: y = !1,
-  url: T = null,
-  value: P = null,
-  valueKey: _ = null,
-  wrapperAttributes: S = null,
-  wrapperClassName: N = "",
-  ...m
-}) {
-  const { formState: V, setValues: H } = ae(fe), [U, Q] = ne(d ? ue(d, j, _) : []), [ee, Z] = ne(y || !!T), [z, K] = ne(""), J = ce.instance();
-  if (le(() => {
-    T && J(T, !1).catch((A) => {
-      Object.hasOwn(A, "errors") && (K(A.errors.map(($) => $.title).join(" ")), Z(!1));
-    }).then((A) => {
-      A && (Q(ue(A, j, _)), Z(!1));
-    });
-  }, [T]), le(() => {
-    Q(d ? ue(d, j, _) : []);
-  }, [d]), le(() => {
-    Z(y);
-  }, [y]), ee)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-spinner", role: "status", children: l });
-  if (z)
-    return /* @__PURE__ */ h.jsx("div", { className: "formosa-field__error", children: z });
-  let q;
-  if (g === null) {
-    if (V === void 0)
-      throw new Error("<Select> component must be inside a <Form> component.");
-    q = re(V.row, b);
-  } else
-    q = P;
-  q == null && (q = f ? [] : ""), typeof q == "object" && !f && (q = JSON.stringify(q));
-  const D = (A) => {
-    let $;
-    f ? $ = Array.from(A.target.options).filter((p) => p.selected).map((p) => p.value) : ($ = A.target.value, A.target.querySelector(`[value="${$.replace(/"/g, '\\"')}"]`).getAttribute("data-json") === "true" && ($ = JSON.parse($))), g ? g($, A) : H(A, b, $, t);
-  }, Y = {};
-  return (u || b) && (Y.id = u || b), b && (Y.name = b), f && (Y.multiple = !0), /* @__PURE__ */ h.jsxs("div", { className: `formosa-select-wrapper ${N}`.trim(), ...S, children: [
-    /* @__PURE__ */ h.jsxs(
-      "select",
-      {
-        className: `formosa-field__input formosa-field__input--select ${r}`.trim(),
-        onChange: D,
-        value: q,
-        ...Y,
-        ...m,
-        children: [
-          !n && !f && /* @__PURE__ */ h.jsx("option", { value: "" }),
-          U.map((A) => {
-            let $ = A.value, p = !1;
-            typeof $ == "object" && (p = !0, $ = JSON.stringify($));
-            let o = {};
-            return typeof w == "function" ? o = w(A) : w && typeof w == "object" && (o = w), p && (o["data-json"] = !0), /* @__PURE__ */ h.jsx("option", { value: $, ...o, children: A.label }, $);
-          })
-        ]
-      }
-    ),
-    !f && /* @__PURE__ */ h.jsx(
-      Qr,
-      {
-        "aria-hidden": "true",
-        className: `formosa-icon--caret ${i}`.trim(),
-        height: a,
-        width: c,
-        ...s
-      }
-    )
-  ] });
-}
-sr.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  hideBlank: e.bool,
-  iconAttributes: e.object,
-  iconClassName: e.string,
-  iconHeight: e.number,
-  iconWidth: e.number,
-  id: e.string,
-  labelKey: e.oneOfType([e.func, e.string]),
-  loadingText: e.string,
-  multiple: e.bool,
-  name: e.string,
-  optionAttributes: e.oneOfType([e.func, e.object]),
-  options: e.oneOfType([e.array, e.object]),
-  setValue: e.func,
-  showLoading: e.bool,
-  url: e.string,
-  value: e.oneOfType([e.number, e.object, e.string]),
-  valueKey: e.oneOfType([e.func, e.string]),
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
-};
-function or({
-  afterChange: t = null,
-  className: r = "",
-  id: n = null,
-  name: s = "",
-  setValue: i = null,
-  value: a = null,
-  ...c
-}) {
-  const { formState: u, setValues: j } = ae(fe);
-  let l;
-  if (i === null) {
-    if (u === void 0)
-      throw new Error("<Textarea> component must be inside a <Form> component.");
-    l = re(u.row, s);
-  } else
-    l = a;
-  l == null && (l = "");
-  const f = (w) => {
-    const d = w.target.value;
-    i ? i(d, w) : j(w, s, d, t);
-  }, b = {};
-  return (n || s) && (b.id = n || s), s && (b.name = s), /* @__PURE__ */ h.jsx(
-    "textarea",
-    {
-      className: `formosa-field__input formosa-field__input--textarea ${r}`.trim(),
-      onChange: f,
-      value: l,
-      ...b,
-      ...c
-    }
-  );
-}
-or.propTypes = {
-  afterChange: e.func,
-  className: e.string,
-  id: e.string,
-  name: e.string,
-  setValue: e.func,
-  value: e.string
-};
-const ir = (t, r) => r || (t === "select" ? sr : t === "textarea" ? or : t === "radio" ? rr : t === "checkbox" ? Qt : t === "password" ? tr : t === "search" ? nr : t === "autocomplete" ? Zt : t === "file" ? er : t === "checkbox-list" ? Kt : Ye);
-function Kr({ component: t = null, type: r = "text", ...n }) {
-  const s = ir(r, t);
-  return /* @__PURE__ */ h.jsx(s, { type: r, ...n });
-}
-Kr.propTypes = {
-  component: e.func,
-  type: e.string
-};
-function ar({
-  className: t = "",
-  htmlFor: r = "",
-  label: n = "",
-  note: s = "",
-  required: i = !1,
-  type: a = "",
-  ...c
-}) {
-  let u = "formosa-label";
-  i && (u += " formosa-label--required");
-  let j = "formosa-label-wrapper";
-  a === "checkbox" && (j += " formosa-label-wrapper--checkbox");
-  const l = ["radio", "checkbox-list"].includes(a), f = {};
-  return r && !l && (f.htmlFor = r), l && (f["aria-hidden"] = !0), /* @__PURE__ */ h.jsxs("div", { className: j, children: [
-    /* @__PURE__ */ h.jsx("label", { className: `${u} ${t}`.trim(), ...f, ...c, children: n }),
-    s ? /* @__PURE__ */ h.jsx("span", { className: "formosa-label__note", children: s }) : null
-  ] });
-}
-ar.propTypes = {
-  className: e.string,
-  htmlFor: e.string,
-  label: e.string,
-  note: e.string,
-  required: e.bool,
-  type: e.string
-};
-function en({
-  component: t = null,
-  disabled: r = !1,
-  id: n = null,
-  inputInnerWrapperAttributes: s = {},
-  inputInnerWrapperClassName: i = "",
-  inputWrapperAttributes: a = {},
-  inputWrapperClassName: c = "",
-  label: u = "",
-  labelAttributes: j = {},
-  labelClassName: l = "",
-  labelNote: f = "",
-  labelPosition: b = "before",
-  name: w = "",
-  note: d = "",
-  prefix: g = null,
-  postfix: y = null,
-  readOnly: T = !1,
-  required: P = !1,
-  suffix: _ = "",
-  type: S = "text",
-  wrapperAttributes: N = {},
-  wrapperClassName: m = "",
-  ...V
-}) {
-  const { formState: H } = ae(fe), U = { ...V };
-  n && (U.id = n), w && (U.name = w), r && (U.disabled = r), T && (U.readOnly = T), P && (U.required = P), _ && (U.suffix = _), S && (U.type = S, T && S === "number" && (U.type = "text"), ["radio", "checkbox-list"].includes(S) && !U.legend && (U.legend = u));
-  const Q = ir(S, t), ee = /* @__PURE__ */ h.jsx(Q, { ...U });
-  if (S === "hidden")
-    return ee;
-  const Z = n || w, z = /* @__PURE__ */ h.jsx(
-    ar,
-    {
-      className: l,
-      htmlFor: Z,
-      label: u,
-      note: f,
-      required: P,
-      type: S,
-      ...j
-    }
-  ), K = H && w && Object.hasOwn(H.errors, w), J = Z.replace(/[^a-z0-9_-]/gi, ""), q = ["formosa-field"];
-  J && q.push(`formosa-field--${J}`), m && q.push(m), K && q.push("formosa-field--has-error"), r && q.push("formosa-field--disabled"), T && q.push("formosa-field--read-only"), g && q.push("formosa-field--has-prefix"), y && q.push("formosa-field--has-postfix"), b === "after" && q.push("formosa-field--label-after");
-  const D = ["formosa-input-wrapper", `formosa-input-wrapper--${S}`];
-  c && D.push(c), _ && D.push("formosa-field--has-suffix");
-  const Y = ["formosa-input-inner-wrapper"];
-  return i && Y.push(i), /* @__PURE__ */ h.jsxs("div", { className: q.join(" "), ...N, children: [
-    u && b === "before" ? z : null,
-    u && b === "after" ? /* @__PURE__ */ h.jsx("div", { className: "formosa-label-wrapper" }) : null,
-    /* @__PURE__ */ h.jsxs("div", { className: D.join(" "), ...a, children: [
-      /* @__PURE__ */ h.jsxs(
-        dt,
-        {
-          className: Y.join(" "),
-          condition: !!g || !!y,
-          ...s,
-          children: [
-            g,
-            ee,
-            u && b === "after" ? z : null,
-            d ? /* @__PURE__ */ h.jsx("div", { className: "formosa-field__note", children: d }) : null,
-            y
-          ]
-        }
-      ),
-      H && H.showInlineErrors ? /* @__PURE__ */ h.jsx(Gt, { id: n, name: w }) : null
-    ] })
-  ] });
+// src/js/Field.jsx
+function tn({ component: e = null, disabled: t = !1, id: n = null, inputInnerWrapperAttributes: r = {}, inputInnerWrapperClassName: i = "", inputWrapperAttributes: a = {}, inputWrapperClassName: o = "", label: s = "", labelAttributes: c = {}, labelClassName: l = "", labelNote: u = "", labelPosition: d = "before", name: f = "", note: p = "", prefix: m = null, postfix: g = null, readOnly: _ = !1, required: v = !1, suffix: y = "", type: b = "text", wrapperAttributes: x = {}, wrapperClassName: S = "", ...C }) {
+	let { formState: w } = h(H), T = { ...C };
+	n && (T.id = n), f && (T.name = f), t && (T.disabled = t), _ && (T.readOnly = _), v && (T.required = v), y && (T.suffix = y), b && (T.type = b, _ && b === "number" && (T.type = "text"), ["radio", "checkbox-list"].includes(b) && !T.legend && (T.legend = s));
+	let E = Y(b, e), D = /* @__PURE__ */ j.jsx(E, { ...T });
+	if (b === "hidden") return D;
+	let O = n || f, k = /* @__PURE__ */ j.jsx(X, {
+		className: l,
+		htmlFor: O,
+		label: s,
+		note: u,
+		required: v,
+		type: b,
+		...c
+	}), A = w && f && Object.hasOwn(w.errors, f), M = O.replace(/[^a-z0-9_-]/gi, ""), N = ["formosa-field"];
+	M && N.push(`formosa-field--${M}`), S && N.push(S), A && N.push("formosa-field--has-error"), t && N.push("formosa-field--disabled"), _ && N.push("formosa-field--read-only"), m && N.push("formosa-field--has-prefix"), g && N.push("formosa-field--has-postfix"), d === "after" && N.push("formosa-field--label-after");
+	let P = ["formosa-input-wrapper", `formosa-input-wrapper--${b}`];
+	o && P.push(o), y && P.push("formosa-field--has-suffix");
+	let F = ["formosa-input-inner-wrapper"];
+	return i && F.push(i), /* @__PURE__ */ j.jsxs("div", {
+		className: N.join(" "),
+		...x,
+		children: [
+			s && d === "before" ? k : null,
+			s && d === "after" ? /* @__PURE__ */ j.jsx("div", { className: "formosa-label-wrapper" }) : null,
+			/* @__PURE__ */ j.jsxs("div", {
+				className: P.join(" "),
+				...a,
+				children: [/* @__PURE__ */ j.jsxs(q, {
+					className: F.join(" "),
+					condition: !!m || !!g,
+					...r,
+					children: [
+						m,
+						D,
+						s && d === "after" ? k : null,
+						p ? /* @__PURE__ */ j.jsx("div", {
+							className: "formosa-field__note",
+							children: p
+						}) : null,
+						g
+					]
+				}), w && w.showInlineErrors ? /* @__PURE__ */ j.jsx(ie, {
+					id: n,
+					name: f
+				}) : null]
+			})
+		]
+	});
 }
 en.propTypes = {
-  component: e.func,
-  disabled: e.bool,
-  id: e.string,
-  inputInnerWrapperAttributes: e.object,
-  inputInnerWrapperClassName: e.string,
-  inputWrapperAttributes: e.object,
-  inputWrapperClassName: e.string,
-  label: e.string,
-  labelAttributes: e.object,
-  labelClassName: e.string,
-  labelNote: e.string,
-  labelPosition: e.string,
-  name: e.string,
-  note: e.oneOfType([e.func, e.object, e.string]),
-  postfix: e.node,
-  prefix: e.node,
-  readOnly: e.bool,
-  required: e.bool,
-  suffix: e.string,
-  type: e.string,
-  wrapperAttributes: e.object,
-  wrapperClassName: e.string
+	component: A.default.func,
+	type: A.default.string
+}, X.propTypes = {
+	className: A.default.string,
+	htmlFor: A.default.string,
+	label: A.default.string,
+	note: A.default.string,
+	required: A.default.bool,
+	type: A.default.string
+}, tn.propTypes = {
+	component: A.default.func,
+	disabled: A.default.bool,
+	id: A.default.string,
+	inputInnerWrapperAttributes: A.default.object,
+	inputInnerWrapperClassName: A.default.string,
+	inputWrapperAttributes: A.default.object,
+	inputWrapperClassName: A.default.string,
+	label: A.default.string,
+	labelAttributes: A.default.object,
+	labelClassName: A.default.string,
+	labelNote: A.default.string,
+	labelPosition: A.default.string,
+	name: A.default.string,
+	note: A.default.oneOfType([
+		A.default.func,
+		A.default.object,
+		A.default.string
+	]),
+	postfix: A.default.node,
+	prefix: A.default.node,
+	readOnly: A.default.bool,
+	required: A.default.bool,
+	suffix: A.default.string,
+	type: A.default.string,
+	wrapperAttributes: A.default.object,
+	wrapperClassName: A.default.string
 };
-const $e = pe.createContext({
-  toasts: {},
-  showWarningPrompt: !0,
-  addToast: () => {
-  },
-  removeToast: () => {
-  },
-  disableWarningPrompt: () => {
-  },
-  enableWarningPrompt: () => {
-  }
-});
-var nt, qt;
-function tn() {
-  return qt || (qt = 1, nt = function(r) {
-    return typeof r == "object" ? r === null : typeof r != "function";
-  }), nt;
+// src/js/FormosaContext.jsx
+var Z = e.createContext({
+	toasts: {},
+	showWarningPrompt: !0,
+	addToast: () => {},
+	removeToast: () => {},
+	disableWarningPrompt: () => {},
+	enableWarningPrompt: () => {}
+}), 
+// node_modules/is-primitive/index.js
+nn = /* @__PURE__ */ t(((e, t) => {
+	t.exports = function(e) {
+		return typeof e == "object" ? e === null : typeof e != "function";
+	};
+})), 
+// node_modules/isobject/index.js
+rn = /* @__PURE__ */ t(((e, t) => {
+	t.exports = function(e) {
+		return typeof e == "object" && !!e && Array.isArray(e) === !1;
+	};
+})), 
+// node_modules/is-plain-object/index.js
+an = /* @__PURE__ */ t(((e, t) => {
+	var n = rn();
+	function r(e) {
+		return n(e) === !0 && Object.prototype.toString.call(e) === "[object Object]";
+	}
+	t.exports = function(e) {
+		var t, n;
+		return !(r(e) === !1 || typeof (t = e.constructor) != "function" || (n = t.prototype, r(n) === !1) || n.hasOwnProperty("isPrototypeOf") === !1);
+	};
+})), 
+// src/js/Helpers/JsonApi.js
+Q = /* @__PURE__ */ n((/* @__PURE__ */ t(((e, t) => {
+	var { deleteProperty: n } = Reflect, r = nn(), i = an(), a = (e) => typeof e == "object" && !!e || typeof e == "function", o = (e) => {
+		if (!r(e)) throw TypeError("Object keys must be strings or symbols");
+		if (e === "__proto__" || e === "constructor" || e === "prototype") throw Error(`Cannot set unsafe key: "${e}"`);
+	}, s = (e, t) => {
+		if (typeof e != "string" || !t) return e;
+		let n = e + ";";
+		return t.arrays !== void 0 && (n += `arrays=${t.arrays};`), t.separator !== void 0 && (n += `separator=${t.separator};`), t.split !== void 0 && (n += `split=${t.split};`), t.merge !== void 0 && (n += `merge=${t.merge};`), t.preservePaths !== void 0 && (n += `preservePaths=${t.preservePaths};`), n;
+	}, c = (e, t, n) => {
+		let r = ((e) => Array.isArray(e) ? e.flat().map(String).join(",") : e)(t ? s(e, t) : e);
+		o(r);
+		let i = f.cache.get(r) || n();
+		return f.cache.set(r, i), i;
+	}, l = (e, t = {}) => {
+		let n = t.separator || ".", r = n !== "/" && t.preservePaths;
+		if (typeof e == "string" && r !== !1 && /\//.test(e)) return [e];
+		let i = [], a = "", o = (e) => {
+			let t;
+			e.trim() !== "" && Number.isInteger(t = Number(e)) ? i.push(t) : i.push(e);
+		};
+		for (let t = 0; t < e.length; t++) {
+			let r = e[t];
+			r === "\\" ? a += e[++t] : r === n ? (o(a), a = "") : a += r;
+		}
+		return a && o(a), i;
+	}, u = (e, t) => t && typeof t.split == "function" ? t.split(e) : typeof e == "symbol" ? [e] : Array.isArray(e) ? e : c(e, t, () => l(e, t)), d = (e, t, r, a) => {
+		if (o(t), r === void 0) n(e, t);
+		else if (a && a.merge) {
+			let n = a.merge === "function" ? a.merge : Object.assign;
+			e[t] = n && i(e[t]) && i(r) ? n(e[t], r) : r;
+		} else e[t] = r;
+		return e;
+	}, f = (e, t, n, r) => {
+		if (!t || !a(e)) return e;
+		let i = u(t, r), s = e;
+		for (let e = 0; e < i.length; e++) {
+			let t = i[e], c = i[e + 1];
+			if (o(t), c === void 0) {
+				d(s, t, n, r);
+				break;
+			}
+			typeof c == "number" && !Array.isArray(s[t]) ? s = s[t] = [] : (a(s[t]) || (s[t] = {}), s = s[t]);
+		}
+		return e;
+	};
+	f.split = u, f.cache = /* @__PURE__ */ new Map(), f.clear = () => {
+		f.cache = /* @__PURE__ */ new Map();
+	}, t.exports = f;
+})))(), 1), on = (e) => ({
+	id: e.id,
+	type: e.type
+}), sn = (e) => {
+	let t = Object.keys(e.attributes).length > 0;
+	t || delete e.attributes;
+	let n = Object.keys(e.relationships).length > 0;
+	return n || delete e.relationships, !t && !n && !e.id.startsWith("temp-") ? null : e;
+}, cn = (e, t) => {
+	let n = [];
+	return e.forEach((e) => {
+		if (e.startsWith(`${t}.`)) {
+			let t = e.split(".");
+			t.shift(), n.push(t.join("."));
+		}
+	}), n;
+}, ln = (e, t, n) => {
+	let r = [], i = on(e);
+	i.attributes = {}, i.relationships = {}, Object.keys(e).forEach((a) => {
+		if (a !== "id" && a !== "type" && Object.hasOwn(n, a)) {
+			if (t.includes(a)) {
+				if (Array.isArray(e[a])) {
+					let o = [];
+					e[a].forEach((e, i) => {
+						if (n[a][i] !== void 0) {
+							let o = un(e, cn(t, a), n[a][i]);
+							r = r.concat(o);
+						}
+						o.push(on(e));
+					}), (0, Q.default)(i.relationships, a, { data: o });
+				} else {
+					let o = un(e[a], cn(t, a), n[a]), s = o.shift();
+					r = r.concat(o), (0, Q.default)(i.relationships, a, { data: s });
+				}
+			} else (0, Q.default)(i.attributes, a, e[a]);
+		}
+	});
+	let a = sn(i);
+	return a !== null && r.unshift(a), r;
+}, un = (e, t, n) => e.id.startsWith("temp-") ? ln(e, t, n) : n === void 0 ? [] : Object.keys(n).length <= 0 ? [on(e)] : ln(e, t, n), dn = (e) => {
+	let t = {};
+	return e.forEach((e) => {
+		let n = [];
+		e.split(".").forEach((e) => {
+			n.push(e), W(t, n.join(".")) === void 0 && (0, Q.default)(t, n.join("."), {});
+		});
+	}), t;
+}, er = (e, t, n) => {
+	let r = [];
+	if (t.length <= 0) return r;
+	let i = dn(t);
+	return Object.keys(i).forEach((t) => {
+		if (Object.hasOwn(e.relationships, t)) {
+			if (Array.isArray(e.relationships[t].data)) Object.keys(e.relationships[t].data).forEach((a) => {
+				let o = e.relationships[t].data[a];
+				if (o) {
+					let e = un(o, cn(n, t), i[t][a]);
+					r = r.concat(e);
+				}
+			});
+			else {
+				let a = e.relationships[t].data;
+				if (a) {
+					let e = un(a, cn(n, t), i[t]);
+					r = r.concat(e);
+				}
+			}
+		}
+	}), r.filter((e) => Object.keys(e).length > 2);
+}, tr = (e, t) => {
+	if (Object.hasOwn(e, t)) return delete e[t];
+	let n = t.split("."), r = n.pop(), i = e;
+	return n.forEach((e) => {
+		i = i[e];
+	}), delete i[r];
+}, nr = (e, t, n = "") => (Object.entries(e).forEach((e) => {
+	let [r, i] = e, a = n ? `${n}[${r}]` : r;
+	typeof i == "object" ? t = nr(i, t, a) : t.append(a, JSON.stringify(i));
+}), t), rr = (e, t, n, r, i, a, o = null, s = null) => {
+	let c = null;
+	if (e === "PUT" || e === "POST") {
+		let l = {
+			type: t,
+			attributes: {},
+			relationships: {},
+			meta: {}
+		};
+		e === "PUT" && n && (l.id = n);
+		let u = { ...r.row };
+		s && (u = s(u));
+		let d = Object.keys(r.files);
+		(e === "PUT" ? i : Object.keys(r.row)).forEach((e) => {
+			let t = e.replace(/\..+$/, "");
+			a.includes(t) ? l.relationships[t] = { data: W(u, t) } : a.includes(e) ? l.relationships[e] = { data: W(u, t) } : e.startsWith("meta.") ? (0, Q.default)(l, e, W(u, e)) : e === "meta" ? l.meta = u.meta : d.includes(e) ? tr(l.attributes, e) : (0, Q.default)(l.attributes, e, W(u, e));
+		}), c = { data: l };
+		let f = er(l, i, a);
+		f.length > 0 && (c.included = f), Object.keys(l.relationships).forEach((e) => {
+			typeof l.relationships[e].data == "string" && (l.relationships[e].data === "" ? l.relationships[e].data = null : l.relationships[e].data = JSON.parse(l.relationships[e].data)), l.relationships[e].data && (l.relationships[e].data = ((e) => Array.isArray(e) ? e.map((e) => on(e)) : on(e))(l.relationships[e].data));
+		}), o && (c = o(c, r.row)), Object.keys(l.attributes).length <= 0 && delete l.attributes, Object.keys(l.meta).length <= 0 && delete l.meta, Object.keys(l.relationships).length <= 0 && delete l.relationships;
+		let p = d.filter((e) => r.files[e] !== !1);
+		if (p.length > 0) {
+			let e = nr(c, new FormData());
+			e.append("meta[files]", JSON.stringify(p)), p.forEach((t) => {
+				Object.prototype.toString.call(r.files[t]) === "[object FileList]" ? Array.from(r.files[t]).forEach((n, r) => {
+					e.append(`${t}[${r}]`, n);
+				}) : e.append(t, r.files[t]);
+			}), c = e;
+		}
+	}
+	return c;
+}, 
+// node_modules/uuid/dist/stringify.js
+$ = [];
+for (let e = 0; e < 256; ++e) $.push((e + 256).toString(16).slice(1));
+function ir(e, t = 0) {
+	return ($[e[t + 0]] + $[e[t + 1]] + $[e[t + 2]] + $[e[t + 3]] + "-" + $[e[t + 4]] + $[e[t + 5]] + "-" + $[e[t + 6]] + $[e[t + 7]] + "-" + $[e[t + 8]] + $[e[t + 9]] + "-" + $[e[t + 10]] + $[e[t + 11]] + $[e[t + 12]] + $[e[t + 13]] + $[e[t + 14]] + $[e[t + 15]]).toLowerCase();
 }
-var st, Lt;
-function rn() {
-  return Lt || (Lt = 1, st = function(r) {
-    return r != null && typeof r == "object" && Array.isArray(r) === !1;
-  }), st;
+// node_modules/uuid/dist/rng.js
+var ar = /* @__PURE__ */ new Uint8Array(16);
+// node_modules/uuid/dist/v4.js
+function or(e, t, n) {
+	return !t && !e && crypto.randomUUID ? crypto.randomUUID() : function(e, t, n) {
+		e ||= {};
+		let r = e.random ?? e.rng?.() ?? crypto.getRandomValues(ar);
+		if (r.length < 16) throw Error("Random bytes length must be >= 16");
+		if (r[6] = r[6] & 15 | 64, r[8] = r[8] & 63 | 128, t) {
+			if ((n ||= 0) < 0 || n + 16 > t.length) throw RangeError(`UUID byte range ${n}:${n + 15} is out of buffer bounds`);
+			for (let e = 0; e < 16; ++e) t[n + e] = r[e];
+			return t;
+		}
+		return ir(r);
+	}(e, t, n);
 }
-var ot, Mt;
-function nn() {
-  if (Mt) return ot;
-  Mt = 1;
-  var t = rn();
-  function r(n) {
-    return t(n) === !0 && Object.prototype.toString.call(n) === "[object Object]";
-  }
-  return ot = function(s) {
-    var i, a;
-    return !(r(s) === !1 || (i = s.constructor, typeof i != "function") || (a = i.prototype, r(a) === !1) || a.hasOwnProperty("isPrototypeOf") === !1);
-  }, ot;
+// src/js/FormInner.jsx
+function sr({ afterNoSubmit: e = null, beforeSubmit: t = null, children: n = null, clearOnSubmit: r = !1, defaultRow: i = {}, errorMessageText: a = "", errorToastText: o = "", filterBody: s = null, filterValues: c = null, htmlId: l = "", id: u = "", method: d = null, params: f = "", path: p = null, preventEmptyRequest: m = !1, preventEmptyRequestText: g = "No changes to save.", relationshipNames: _ = [], showMessage: v = !0, successMessageText: y = "", successToastText: b = "", ...x }) {
+	let { formState: S, setFormState: C, getDirtyKeys: w } = h(H), { addToast: T } = h(Z);
+	return d && p && !Object.hasOwn(x, "onSubmit") && (x.onSubmit = (n) => {
+		n.preventDefault();
+		let l = w();
+		if (m && l.length <= 0) {
+			g && T(g), e && e();
+			return;
+		}
+		if (t && !t(n)) return;
+		let h = p;
+		u && (h = `${p}/${u}`), f && (h += `?${f}`);
+		let v = rr(d, p, u, S, l, _, s, c);
+		C({
+			...S,
+			alertClass: "",
+			alertText: "",
+			errors: {},
+			response: null,
+			toastClass: "",
+			toastText: ""
+		});
+		let x = v instanceof FormData ? v : JSON.stringify(v);
+		re.request(d, h, x).catch((e) => {
+			let t = typeof a == "function" ? a(e) : a, n = typeof o == "function" ? o(e) : o;
+			if (!t && !n && e.name === "TypeError" && (t = "Error connecting to server."), !Object.hasOwn(e, "errors") || !Array.isArray(e.errors)) throw C({
+				...S,
+				alertClass: "error",
+				alertText: t,
+				response: e,
+				toastClass: "error",
+				toastText: n,
+				uuid: or()
+			}), e;
+			let r = {}, i;
+			e.errors.forEach((e) => {
+				if (Object.hasOwn(e, "source")) {
+					if (i = e.source.pointer.replace("/data/attributes/", ""), i = i.replace("/data/meta/", "meta."), i.startsWith("/included/")) {
+						let e = i.replace(/^\/included\/(\d+)\/.+$/g, "$1"), t = v.included[parseInt(e, 10)];
+						i = i.replace(/^\/included\/(\d+)\//g, `included.${t.type}.${t.id}.`);
+					}
+					i = i.replace(/\//g, "."), document.querySelector(`[data-name="${i}"].formosa-field__error`) || (i = "");
+				} else i = "";
+				Object.hasOwn(r, i) || (r[i] = []), r[i].push(e.title);
+			}), C({
+				...S,
+				alertClass: "error",
+				alertText: t,
+				errors: r,
+				response: e,
+				toastClass: "error",
+				toastText: n,
+				uuid: or()
+			});
+		}).then((e) => {
+			if (!e) return;
+			let t = {
+				...S,
+				alertClass: "success",
+				alertText: typeof y == "function" ? y(e) : y,
+				errors: {},
+				response: e,
+				toastClass: "success",
+				toastText: typeof b == "function" ? b(e) : b,
+				uuid: or()
+			};
+			r ? (t.originalRow = JSON.parse(JSON.stringify(i)), t.row = JSON.parse(JSON.stringify(i)), S.setRow && S.setRow(t.row)) : t.originalRow = JSON.parse(JSON.stringify(S.row)), C(t);
+		});
+	}), l && (x.id = l), /* @__PURE__ */ j.jsxs("form", {
+		...x,
+		children: [v && S.alertText ? /* @__PURE__ */ j.jsx(M, {
+			type: S.alertClass,
+			children: S.alertText
+		}) : null, n]
+	});
 }
-var it, Dt;
-function sn() {
-  if (Dt) return it;
-  Dt = 1;
-  const { deleteProperty: t } = Reflect, r = tn(), n = nn(), s = (d) => typeof d == "object" && d !== null || typeof d == "function", i = (d) => d === "__proto__" || d === "constructor" || d === "prototype", a = (d) => {
-    if (!r(d))
-      throw new TypeError("Object keys must be strings or symbols");
-    if (i(d))
-      throw new Error(`Cannot set unsafe key: "${d}"`);
-  }, c = (d) => Array.isArray(d) ? d.flat().map(String).join(",") : d, u = (d, g) => {
-    if (typeof d != "string" || !g) return d;
-    let y = d + ";";
-    return g.arrays !== void 0 && (y += `arrays=${g.arrays};`), g.separator !== void 0 && (y += `separator=${g.separator};`), g.split !== void 0 && (y += `split=${g.split};`), g.merge !== void 0 && (y += `merge=${g.merge};`), g.preservePaths !== void 0 && (y += `preservePaths=${g.preservePaths};`), y;
-  }, j = (d, g, y) => {
-    const T = c(g ? u(d, g) : d);
-    a(T);
-    const P = w.cache.get(T) || y();
-    return w.cache.set(T, P), P;
-  }, l = (d, g = {}) => {
-    const y = g.separator || ".", T = y === "/" ? !1 : g.preservePaths;
-    if (typeof d == "string" && T !== !1 && /\//.test(d))
-      return [d];
-    const P = [];
-    let _ = "";
-    const S = (N) => {
-      let m;
-      N.trim() !== "" && Number.isInteger(m = Number(N)) ? P.push(m) : P.push(N);
-    };
-    for (let N = 0; N < d.length; N++) {
-      const m = d[N];
-      if (m === "\\") {
-        _ += d[++N];
-        continue;
-      }
-      if (m === y) {
-        S(_), _ = "";
-        continue;
-      }
-      _ += m;
-    }
-    return _ && S(_), P;
-  }, f = (d, g) => g && typeof g.split == "function" ? g.split(d) : typeof d == "symbol" ? [d] : Array.isArray(d) ? d : j(d, g, () => l(d, g)), b = (d, g, y, T) => {
-    if (a(g), y === void 0)
-      t(d, g);
-    else if (T && T.merge) {
-      const P = T.merge === "function" ? T.merge : Object.assign;
-      P && n(d[g]) && n(y) ? d[g] = P(d[g], y) : d[g] = y;
-    } else
-      d[g] = y;
-    return d;
-  }, w = (d, g, y, T) => {
-    if (!g || !s(d)) return d;
-    const P = f(g, T);
-    let _ = d;
-    for (let S = 0; S < P.length; S++) {
-      const N = P[S], m = P[S + 1];
-      if (a(N), m === void 0) {
-        b(_, N, y, T);
-        break;
-      }
-      if (typeof m == "number" && !Array.isArray(_[N])) {
-        _ = _[N] = [];
-        continue;
-      }
-      s(_[N]) || (_[N] = {}), _ = _[N];
-    }
-    return d;
-  };
-  return w.split = f, w.cache = /* @__PURE__ */ new Map(), w.clear = () => {
-    w.cache = /* @__PURE__ */ new Map();
-  }, it = w, it;
+// src/js/Form.jsx
+function cr({ afterSubmitFailure: e = null, afterSubmitSuccess: t = null, children: n = null, row: r = {}, setRow: a = null, showInlineErrors: s = !0, ...c }) {
+	let { addToast: l } = h(Z), [u, d] = o({
+		alertClass: "",
+		alertText: "",
+		errors: {},
+		files: {},
+		originalRow: JSON.parse(JSON.stringify(r)),
+		row: r,
+		response: null,
+		setOriginalValue: (e, t, n, r) => {
+			let i = { ...e.originalRow };
+			(0, Q.default)(i, n, r), t({
+				...e,
+				originalRow: JSON.parse(JSON.stringify(i))
+			});
+		},
+		setRow: a,
+		showInlineErrors: s,
+		toastClass: "",
+		toastText: "",
+		uuid: null
+	});
+	T(() => {
+		JSON.stringify(r) !== JSON.stringify(u.row) && d({
+			...u,
+			row: r
+		});
+	}), T(() => {
+		u.uuid && (u.toastText && l(u.toastText, u.toastClass), u.alertClass === "success" && t ? t(u.response, u, d) : u.alertClass === "error" && e && e(u.response, u, d));
+	}, [u.uuid]);
+	let f = (e, t) => {
+		let n = [];
+		return Object.keys(e).forEach((r) => {
+			let i = W(t, r), a = W(e, r);
+			if (Array.isArray(i) || Array.isArray(a)) {
+				let e;
+				Object.keys(a).forEach((t) => {
+					let o = i ? i.findIndex((e) => e.id === a[t].id) : -1;
+					e = f(a[t], o > -1 ? i[o] : {}), e = e.map((e) => `${r}.${t}.${e}`), n = n.concat(e);
+				});
+			}
+			typeof i != "string" && (i = JSON.stringify(i)), typeof a != "string" && (a = JSON.stringify(a)), a !== i && n.push(r);
+		}), n;
+	}, p = (e, t, n, r = null, i = null) => {
+		let a = { ...u.row };
+		if ((0, Q.default)(a, t, n), r) {
+			let t = r(e, a, n);
+			Object.keys(t).forEach((e) => {
+				(0, Q.default)(a, e, t[e]);
+			});
+		}
+		let o = {
+			...u,
+			row: a
+		};
+		i !== null && (0, Q.default)(o, `files.${t}`, i), d(o), u.setRow && u.setRow(a);
+	}, m = i(() => ({
+		formState: u,
+		setFormState: d,
+		clearAlert: () => d({
+			...u,
+			alertText: "",
+			alertClass: ""
+		}),
+		clearErrors: () => d({
+			...u,
+			errors: {}
+		}),
+		getDirtyKeys: () => f(u.row, u.originalRow),
+		setValues: p
+	}), [u]);
+	return /* @__PURE__ */ j.jsx(H.Provider, {
+		value: m,
+		children: /* @__PURE__ */ j.jsx(sr, {
+			...c,
+			children: n
+		})
+	});
 }
-var on = sn();
-const he = /* @__PURE__ */ Ut(on), Ne = (t) => ({
-  id: t.id,
-  type: t.type
-}), an = (t) => Array.isArray(t) ? t.map((r) => Ne(r)) : Ne(t), ln = (t) => {
-  const r = Object.keys(t.attributes).length > 0;
-  r || delete t.attributes;
-  const n = Object.keys(t.relationships).length > 0;
-  return n || delete t.relationships, !r && !n && !t.id.startsWith("temp-") ? null : t;
-}, We = (t, r) => {
-  const n = [];
-  return t.forEach((s) => {
-    if (s.startsWith(`${r}.`)) {
-      const i = s.split(".");
-      i.shift(), n.push(i.join("."));
-    }
-  }), n;
-}, Vt = (t, r, n) => {
-  let s = [];
-  const i = Ne(t);
-  i.attributes = {}, i.relationships = {}, Object.keys(t).forEach((c) => {
-    if (c !== "id" && c !== "type" && Object.hasOwn(n, c))
-      if (r.includes(c))
-        if (Array.isArray(t[c])) {
-          const u = [];
-          t[c].forEach((j, l) => {
-            if (typeof n[c][l] < "u") {
-              const f = Je(j, We(r, c), n[c][l]);
-              s = s.concat(f);
-            }
-            u.push(Ne(j));
-          }), he(i.relationships, c, { data: u });
-        } else {
-          const u = Je(t[c], We(r, c), n[c]), j = u.shift();
-          s = s.concat(u), he(i.relationships, c, { data: j });
-        }
-      else
-        he(i.attributes, c, t[c]);
-  });
-  const a = ln(i);
-  return a !== null && s.unshift(a), s;
-}, Je = (t, r, n) => t.id.startsWith("temp-") ? Vt(t, r, n) : typeof n > "u" ? [] : Object.keys(n).length <= 0 ? [Ne(t)] : Vt(t, r, n), cn = (t) => {
-  const r = {};
-  return t.forEach((n) => {
-    const s = [];
-    n.split(".").forEach((i) => {
-      s.push(i), typeof re(r, s.join(".")) > "u" && he(r, s.join("."), {});
-    });
-  }), r;
-}, fn = (t, r, n) => {
-  let s = [];
-  if (r.length <= 0)
-    return s;
-  const i = cn(r);
-  return Object.keys(i).forEach((a) => {
-    if (Object.hasOwn(t.relationships, a))
-      if (Array.isArray(t.relationships[a].data))
-        Object.keys(t.relationships[a].data).forEach((c) => {
-          const u = t.relationships[a].data[c];
-          if (u) {
-            const j = Je(
-              u,
-              We(n, a),
-              i[a][c]
-            );
-            s = s.concat(j);
-          }
-        });
-      else {
-        const c = t.relationships[a].data;
-        if (c) {
-          const u = Je(c, We(n, a), i[a]);
-          s = s.concat(u);
-        }
-      }
-  }), s.filter((a) => Object.keys(a).length > 2);
-}, un = (t, r) => {
-  if (Object.hasOwn(t, r))
-    return delete t[r];
-  const n = r.split("."), s = n.pop();
-  let i = t;
-  return n.forEach((a) => {
-    i = i[a];
-  }), delete i[s];
-}, lr = (t, r, n = "") => (Object.entries(t).forEach((s) => {
-  const [i, a] = s, c = n ? `${n}[${i}]` : i;
-  typeof a == "object" ? r = lr(a, r, c) : r.append(c, JSON.stringify(a));
-}), r), dn = (t, r, n, s, i, a, c = null, u = null) => {
-  let j = null;
-  if (t === "PUT" || t === "POST") {
-    const l = {
-      type: r,
-      attributes: {},
-      relationships: {},
-      meta: {}
-    };
-    t === "PUT" && n && (l.id = n);
-    let f = { ...s.row };
-    u && (f = u(f));
-    const b = Object.keys(s.files);
-    (t === "PUT" ? i : Object.keys(s.row)).forEach((y) => {
-      const T = y.replace(/\..+$/, "");
-      a.includes(T) ? l.relationships[T] = {
-        data: re(f, T)
-      } : a.includes(y) ? l.relationships[y] = {
-        data: re(f, T)
-      } : y.startsWith("meta.") ? he(l, y, re(f, y)) : y === "meta" ? l.meta = f.meta : b.includes(y) ? un(l.attributes, y) : he(l.attributes, y, re(f, y));
-    }), j = { data: l };
-    const d = fn(l, i, a);
-    d.length > 0 && (j.included = d), Object.keys(l.relationships).forEach((y) => {
-      typeof l.relationships[y].data == "string" && (l.relationships[y].data === "" ? l.relationships[y].data = null : l.relationships[y].data = JSON.parse(l.relationships[y].data)), l.relationships[y].data && (l.relationships[y].data = an(l.relationships[y].data));
-    }), c && (j = c(j, s.row)), Object.keys(l.attributes).length <= 0 && delete l.attributes, Object.keys(l.meta).length <= 0 && delete l.meta, Object.keys(l.relationships).length <= 0 && delete l.relationships;
-    const g = b.filter((y) => s.files[y] !== !1);
-    if (g.length > 0) {
-      const y = lr(j, new FormData());
-      y.append("meta[files]", JSON.stringify(g)), g.forEach((T) => {
-        Object.prototype.toString.call(s.files[T]) === "[object FileList]" ? Array.from(s.files[T]).forEach((P, _) => {
-          y.append(`${T}[${_}]`, P);
-        }) : y.append(T, s.files[T]);
-      }), j = y;
-    }
-  }
-  return j;
-}, ie = [];
-for (let t = 0; t < 256; ++t)
-  ie.push((t + 256).toString(16).slice(1));
-function pn(t, r = 0) {
-  return (ie[t[r + 0]] + ie[t[r + 1]] + ie[t[r + 2]] + ie[t[r + 3]] + "-" + ie[t[r + 4]] + ie[t[r + 5]] + "-" + ie[t[r + 6]] + ie[t[r + 7]] + "-" + ie[t[r + 8]] + ie[t[r + 9]] + "-" + ie[t[r + 10]] + ie[t[r + 11]] + ie[t[r + 12]] + ie[t[r + 13]] + ie[t[r + 14]] + ie[t[r + 15]]).toLowerCase();
+// src/js/FormAlert.jsx
+function lr({ ...e }) {
+	let { formState: t } = h(H);
+	return t.alertText ? /* @__PURE__ */ j.jsx(M, {
+		type: t.alertClass,
+		...e,
+		children: t.alertText
+	}) : null;
 }
-let at;
-const mn = new Uint8Array(16);
-function yn() {
-  if (!at) {
-    if (typeof crypto > "u" || !crypto.getRandomValues)
-      throw new Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");
-    at = crypto.getRandomValues.bind(crypto);
-  }
-  return at(mn);
+// src/js/Spinner.jsx
+function ur({ loadingText: e = "Loading..." }) {
+	let { promiseInProgress: t } = (0, ne.usePromiseTracker)();
+	return t ? /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-spinner formosa-spinner--fullscreen",
+		role: "status",
+		children: e
+	}) : null;
 }
-const hn = typeof crypto < "u" && crypto.randomUUID && crypto.randomUUID.bind(crypto), Wt = { randomUUID: hn };
-function gn(t, r, n) {
-  t = t || {};
-  const s = t.random ?? t.rng?.() ?? yn();
-  if (s.length < 16)
-    throw new Error("Random bytes length must be >= 16");
-  return s[6] = s[6] & 15 | 64, s[8] = s[8] & 63 | 128, pn(s);
+// src/js/Toast.jsx
+function dr({ className: e = "", id: t, milliseconds: n, text: r }) {
+	let { removeToast: i } = h(Z);
+	return /* @__PURE__ */ j.jsxs("div", {
+		"aria-live": "polite",
+		className: `formosa-toast ${e}`.trim(),
+		role: "alert",
+		style: { animationDuration: `${n}ms` },
+		children: [/* @__PURE__ */ j.jsx("div", {
+			className: "formosa-toast__text",
+			children: r
+		}), /* @__PURE__ */ j.jsxs("button", {
+			className: "formosa-toast__close",
+			onClick: () => i(t),
+			type: "button",
+			children: [/* @__PURE__ */ j.jsx(tt, {
+				"aria-hidden": "true",
+				className: "formosa-toast__close-icon",
+				height: 12,
+				width: 12
+			}), "Close"]
+		})]
+	});
 }
-function lt(t, r, n) {
-  return Wt.randomUUID && !t ? Wt.randomUUID() : gn(t);
+// src/js/ToastContainer.jsx
+function ei() {
+	let { toasts: e } = h(Z);
+	return /* @__PURE__ */ j.jsx("div", {
+		className: "formosa-toast-container",
+		children: Object.keys(e).map((t) => /* @__PURE__ */ j.jsx(dr, {
+			className: e[t].className,
+			id: t,
+			milliseconds: e[t].milliseconds,
+			text: e[t].text
+		}, t))
+	});
 }
-function cr({
-  afterNoSubmit: t = null,
-  beforeSubmit: r = null,
-  children: n = null,
-  clearOnSubmit: s = !1,
-  defaultRow: i = {},
-  errorMessageText: a = "",
-  errorToastText: c = "",
-  filterBody: u = null,
-  filterValues: j = null,
-  htmlId: l = "",
-  id: f = "",
-  method: b = null,
-  params: w = "",
-  path: d = null,
-  preventEmptyRequest: g = !1,
-  preventEmptyRequestText: y = "No changes to save.",
-  relationshipNames: T = [],
-  showMessage: P = !0,
-  successMessageText: _ = "",
-  successToastText: S = "",
-  ...N
-}) {
-  const { formState: m, setFormState: V, getDirtyKeys: H } = ae(fe), { addToast: U } = ae($e), Q = (ee) => {
-    ee.preventDefault();
-    const Z = H();
-    if (g && Z.length <= 0) {
-      y && U(y), t && t();
-      return;
-    }
-    if (r && !r(ee))
-      return;
-    let z = d;
-    f && (z = `${d}/${f}`), w && (z += `?${w}`);
-    const K = dn(b, d, f, m, Z, T, u, j);
-    V({
-      ...m,
-      alertClass: "",
-      alertText: "",
-      errors: {},
-      response: null,
-      toastClass: "",
-      toastText: ""
-    });
-    const J = K instanceof FormData ? K : JSON.stringify(K);
-    ce.request(b, z, J).catch((q) => {
-      let D = typeof a == "function" ? a(q) : a;
-      const Y = typeof c == "function" ? c(q) : c;
-      if (!D && !Y && q.name === "TypeError" && (D = "Error connecting to server."), !Object.hasOwn(q, "errors") || !Array.isArray(q.errors))
-        throw V({
-          ...m,
-          alertClass: "error",
-          alertText: D,
-          response: q,
-          toastClass: "error",
-          toastText: Y,
-          uuid: lt()
-        }), q;
-      const A = {};
-      let $;
-      q.errors.forEach((p) => {
-        if (Object.hasOwn(p, "source")) {
-          if ($ = p.source.pointer.replace("/data/attributes/", ""), $ = $.replace("/data/meta/", "meta."), $.startsWith("/included/")) {
-            const o = $.replace(/^\/included\/(\d+)\/.+$/g, "$1"), O = K.included[parseInt(o, 10)];
-            $ = $.replace(/^\/included\/(\d+)\//g, `included.${O.type}.${O.id}.`);
-          }
-          $ = $.replace(/\//g, "."), document.querySelector(`[data-name="${$}"].formosa-field__error`) || ($ = "");
-        } else
-          $ = "";
-        Object.hasOwn(A, $) || (A[$] = []), A[$].push(p.title);
-      }), V({
-        ...m,
-        alertClass: "error",
-        alertText: D,
-        errors: A,
-        response: q,
-        toastClass: "error",
-        toastText: Y,
-        uuid: lt()
-      });
-    }).then((q) => {
-      if (!q)
-        return;
-      const D = {
-        ...m,
-        alertClass: "success",
-        alertText: typeof _ == "function" ? _(q) : _,
-        errors: {},
-        response: q,
-        toastClass: "success",
-        toastText: typeof S == "function" ? S(q) : S,
-        uuid: lt()
-      };
-      s ? (D.originalRow = JSON.parse(JSON.stringify(i)), D.row = JSON.parse(JSON.stringify(i)), m.setRow && m.setRow(D.row)) : D.originalRow = JSON.parse(JSON.stringify(m.row)), V(D);
-    });
-  };
-  return b && d && !Object.hasOwn(N, "onSubmit") && (N.onSubmit = Q), l && (N.id = l), /* @__PURE__ */ h.jsxs("form", { ...N, children: [
-    P && m.alertText ? /* @__PURE__ */ h.jsx(ut, { type: m.alertClass, children: m.alertText }) : null,
-    n
-  ] });
+// src/js/FormContainer.jsx
+function ti({ children: e, loadingText: t = "Loading..." }) {
+	let [n, r] = o(!0), [a, s] = o({}), c = (e) => {
+		let t = { ...a };
+		Object.hasOwn(a, e) && (delete t[e], s(t));
+	}, l = (e, t = "", n = 5e3) => {
+		let r = (/* @__PURE__ */ new Date()).getTime(), i = {
+			className: t ? `formosa-toast--${t}` : "",
+			text: e,
+			milliseconds: n
+		}, o = {
+			...a,
+			[r]: i
+		};
+		s(o), setTimeout(() => {
+			c(r);
+		}, n);
+	}, u = () => {
+		r(!1);
+	}, d = () => {
+		r(!0);
+	}, f = i(() => ({
+		toasts: a,
+		showWarningPrompt: n,
+		addToast: l,
+		removeToast: c,
+		disableWarningPrompt: u,
+		enableWarningPrompt: d
+	}), [a, n]);
+	return /* @__PURE__ */ j.jsxs(Z.Provider, {
+		value: f,
+		children: [
+			e,
+			/* @__PURE__ */ j.jsx(ur, { loadingText: t }),
+			/* @__PURE__ */ j.jsx(ei, {})
+		]
+	});
 }
-cr.propTypes = {
-  afterNoSubmit: e.func,
-  beforeSubmit: e.func,
-  children: e.node,
-  clearOnSubmit: e.bool,
-  defaultRow: e.object,
-  errorMessageText: e.oneOfType([e.func, e.string]),
-  errorToastText: e.oneOfType([e.func, e.string]),
-  filterBody: e.func,
-  filterValues: e.func,
-  htmlId: e.string,
-  id: e.string,
-  method: e.string,
-  params: e.string,
-  path: e.string,
-  preventEmptyRequest: e.bool,
-  preventEmptyRequestText: e.oneOfType([e.bool, e.string]),
-  relationshipNames: e.array,
-  showMessage: e.bool,
-  successMessageText: e.oneOfType([e.func, e.string]),
-  successToastText: e.oneOfType([e.func, e.string])
+// src/js/Submit.jsx
+function ni({ className: e = "", label: t = "Submit", prefix: n = null, postfix: r = null, ...i }) {
+	return /* @__PURE__ */ j.jsxs("div", {
+		className: "formosa-field formosa-field--submit",
+		children: [/* @__PURE__ */ j.jsx("div", { className: "formosa-label-wrapper formosa-label-wrapper--submit" }), /* @__PURE__ */ j.jsxs("div", {
+			className: "formosa-input-wrapper formosa-input-wrapper--submit",
+			children: [
+				n,
+				/* @__PURE__ */ j.jsx("button", {
+					className: `formosa-button formosa-button--submit ${e}`.trim(),
+					type: "submit",
+					...i,
+					children: t
+				}),
+				r
+			]
+		})]
+	});
+}
+sr.propTypes = {
+	afterNoSubmit: A.default.func,
+	beforeSubmit: A.default.func,
+	children: A.default.node,
+	clearOnSubmit: A.default.bool,
+	defaultRow: A.default.object,
+	errorMessageText: A.default.oneOfType([A.default.func, A.default.string]),
+	errorToastText: A.default.oneOfType([A.default.func, A.default.string]),
+	filterBody: A.default.func,
+	filterValues: A.default.func,
+	htmlId: A.default.string,
+	id: A.default.string,
+	method: A.default.string,
+	params: A.default.string,
+	path: A.default.string,
+	preventEmptyRequest: A.default.bool,
+	preventEmptyRequestText: A.default.oneOfType([A.default.bool, A.default.string]),
+	relationshipNames: A.default.array,
+	showMessage: A.default.bool,
+	successMessageText: A.default.oneOfType([A.default.func, A.default.string]),
+	successToastText: A.default.oneOfType([A.default.func, A.default.string])
+}, cr.propTypes = {
+	afterSubmitFailure: A.default.func,
+	afterSubmitSuccess: A.default.func,
+	children: A.default.node,
+	row: A.default.object,
+	setRow: A.default.func,
+	showInlineErrors: A.default.bool
+}, ur.propTypes = { loadingText: A.default.string }, dr.propTypes = {
+	className: A.default.string,
+	id: A.default.string.isRequired,
+	milliseconds: A.default.number.isRequired,
+	text: A.default.string.isRequired
+}, ti.propTypes = {
+	children: A.default.node.isRequired,
+	loadingText: A.default.string
+}, ni.propTypes = {
+	className: A.default.string,
+	label: A.default.string,
+	postfix: A.default.node,
+	prefix: A.default.node
 };
-function bn({
-  afterSubmitFailure: t = null,
-  afterSubmitSuccess: r = null,
-  children: n = null,
-  row: s = {},
-  setRow: i = null,
-  showInlineErrors: a = !0,
-  ...c
-}) {
-  const { addToast: u } = ae($e), j = (g, y, T, P) => {
-    const _ = { ...g.originalRow };
-    he(_, T, P), y({
-      ...g,
-      originalRow: JSON.parse(JSON.stringify(_))
-      // Deep copy.
-    });
-  }, [l, f] = ne({
-    alertClass: "",
-    alertText: "",
-    errors: {},
-    files: {},
-    originalRow: JSON.parse(JSON.stringify(s)),
-    // Deep copy.
-    row: s,
-    response: null,
-    setOriginalValue: j,
-    setRow: i,
-    showInlineErrors: a,
-    toastClass: "",
-    toastText: "",
-    uuid: null
-  });
-  le(() => {
-    JSON.stringify(s) !== JSON.stringify(l.row) && f({
-      ...l,
-      row: s
-    });
-  }), le(() => {
-    l.uuid && (l.toastText && u(l.toastText, l.toastClass), l.alertClass === "success" && r ? r(l.response, l, f) : l.alertClass === "error" && t && t(l.response, l, f));
-  }, [l.uuid]);
-  const b = (g, y) => {
-    let T = [];
-    return Object.keys(g).forEach((P) => {
-      let _ = re(y, P), S = re(g, P);
-      if (Array.isArray(_) || Array.isArray(S)) {
-        let m;
-        Object.keys(S).forEach((V) => {
-          const H = _ ? _.findIndex((U) => U.id === S[V].id) : -1;
-          m = b(S[V], H > -1 ? _[H] : {}), m = m.map((U) => `${P}.${V}.${U}`), T = T.concat(m);
-        });
-      }
-      typeof _ != "string" && (_ = JSON.stringify(_)), typeof S != "string" && (S = JSON.stringify(S)), S !== _ && T.push(P);
-    }), T;
-  }, w = (g, y, T, P = null, _ = null) => {
-    const S = { ...l.row };
-    if (he(S, y, T), P) {
-      const m = P(g, S, T);
-      Object.keys(m).forEach((V) => {
-        he(S, V, m[V]);
-      });
-    }
-    const N = {
-      ...l,
-      row: S
-    };
-    _ !== null && he(N, `files.${y}`, _), f(N), l.setRow && l.setRow(S);
-  }, d = Jt(
-    () => ({
-      formState: l,
-      setFormState: f,
-      clearAlert: () => f({ ...l, alertText: "", alertClass: "" }),
-      clearErrors: () => f({ ...l, errors: {} }),
-      getDirtyKeys: () => b(l.row, l.originalRow),
-      setValues: w
-    }),
-    [l]
-  );
-  return /* @__PURE__ */ h.jsx(fe.Provider, { value: d, children: /* @__PURE__ */ h.jsx(cr, { ...c, children: n }) });
-}
-bn.propTypes = {
-  afterSubmitFailure: e.func,
-  afterSubmitSuccess: e.func,
-  children: e.node,
-  row: e.object,
-  setRow: e.func,
-  showInlineErrors: e.bool
-};
-function wn({ ...t }) {
-  const { formState: r } = ae(fe);
-  return r.alertText ? /* @__PURE__ */ h.jsx(ut, { type: r.alertClass, ...t, children: r.alertText }) : null;
-}
-function fr({ loadingText: t = "Loading..." }) {
-  const { promiseInProgress: r } = Yr();
-  return r ? /* @__PURE__ */ h.jsx("div", { className: "formosa-spinner formosa-spinner--fullscreen", role: "status", children: t }) : null;
-}
-fr.propTypes = {
-  loadingText: e.string
-};
-function ur({ className: t = "", id: r, milliseconds: n, text: s }) {
-  const { removeToast: i } = ae($e);
-  return /* @__PURE__ */ h.jsxs(
-    "div",
-    {
-      "aria-live": "polite",
-      className: `formosa-toast ${t}`.trim(),
-      role: "alert",
-      style: { animationDuration: `${n}ms` },
-      children: [
-        /* @__PURE__ */ h.jsx("div", { className: "formosa-toast__text", children: s }),
-        /* @__PURE__ */ h.jsxs("button", { className: "formosa-toast__close", onClick: () => i(r), type: "button", children: [
-          /* @__PURE__ */ h.jsx(ct, { "aria-hidden": "true", className: "formosa-toast__close-icon", height: 12, width: 12 }),
-          "Close"
-        ] })
-      ]
-    }
-  );
-}
-ur.propTypes = {
-  className: e.string,
-  id: e.string.isRequired,
-  milliseconds: e.number.isRequired,
-  text: e.string.isRequired
-};
-function vn() {
-  const { toasts: t } = ae($e);
-  return /* @__PURE__ */ h.jsx("div", { className: "formosa-toast-container", children: Object.keys(t).map((r) => /* @__PURE__ */ h.jsx(
-    ur,
-    {
-      className: t[r].className,
-      id: r,
-      milliseconds: t[r].milliseconds,
-      text: t[r].text
-    },
-    r
-  )) });
-}
-function jn({ children: t, loadingText: r = "Loading..." }) {
-  const [n, s] = ne(!0), [i, a] = ne({}), c = (b) => {
-    const w = { ...i };
-    Object.hasOwn(i, b) && (delete w[b], a(w));
-  }, u = (b, w = "", d = 5e3) => {
-    const g = (/* @__PURE__ */ new Date()).getTime(), y = {
-      className: w ? `formosa-toast--${w}` : "",
-      text: b,
-      milliseconds: d
-    }, T = {
-      ...i,
-      [g]: y
-    };
-    a(T), setTimeout(() => {
-      c(g);
-    }, d);
-  }, j = () => {
-    s(!1);
-  }, l = () => {
-    s(!0);
-  }, f = Jt(
-    () => ({
-      toasts: i,
-      showWarningPrompt: n,
-      addToast: u,
-      removeToast: c,
-      disableWarningPrompt: j,
-      enableWarningPrompt: l
-    }),
-    [i, n]
-  );
-  return /* @__PURE__ */ h.jsxs($e.Provider, { value: f, children: [
-    t,
-    /* @__PURE__ */ h.jsx(fr, { loadingText: r }),
-    /* @__PURE__ */ h.jsx(vn, {})
-  ] });
-}
-jn.propTypes = {
-  children: e.node.isRequired,
-  loadingText: e.string
-};
-function On({ className: t = "", label: r = "Submit", prefix: n = null, postfix: s = null, ...i }) {
-  return /* @__PURE__ */ h.jsxs("div", { className: "formosa-field formosa-field--submit", children: [
-    /* @__PURE__ */ h.jsx("div", { className: "formosa-label-wrapper formosa-label-wrapper--submit" }),
-    /* @__PURE__ */ h.jsxs("div", { className: "formosa-input-wrapper formosa-input-wrapper--submit", children: [
-      n,
-      /* @__PURE__ */ h.jsx(
-        "button",
-        {
-          className: `formosa-button formosa-button--submit ${t}`.trim(),
-          type: "submit",
-          ...i,
-          children: r
-        }
-      ),
-      s
-    ] })
-  ] });
-}
-On.propTypes = {
-  className: e.string,
-  label: e.string,
-  postfix: e.node,
-  prefix: e.node
-};
-export {
-  ut as Alert,
-  ce as Api,
-  Ht as CheckIcon,
-  Gt as Error,
-  en as Field,
-  bn as Form,
-  wn as FormAlert,
-  jn as FormContainer,
-  fe as FormContext,
-  Ir as FormosaConfig,
-  $e as FormosaContext,
-  Kr as Input,
-  ar as Label,
-  On as Submit
-};
+export { M as Alert, re as Api, V as CheckIcon, ie as Error, tn as Field, cr as Form, lr as FormAlert, ti as FormContainer, H as FormContext, I as FormosaConfig, Z as FormosaContext, en as Input, X as Label, ni as Submit };
